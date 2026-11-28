@@ -46,8 +46,9 @@ employer-specific system names, topology and deployment details.
 - [`AluraFood`](Java/AluraFood/) — Spring Boot / Spring Cloud microservices ecosystem with
   [`server`](Java/AluraFood/server/) (Eureka Discovery Server),
   [`gateway`](Java/AluraFood/gateway/) (Spring Cloud Gateway),
-  [`pagamentos`](Java/AluraFood/pagamentos/) (OpenFeign + Resilience4j Circuit Breaker) and
-  [`pedidos`](Java/AluraFood/pedidos/). See its [README](Java/AluraFood/README.md).
+  [`pagamentos`](Java/AluraFood/pagamentos/) (OpenFeign + Resilience4j Circuit Breaker),
+  [`pedidos`](Java/AluraFood/pedidos/) (with multi-stage Docker build), and
+  [`infra-aws`](Java/AluraFood/infra-aws/) (AWS CDK Java 21 infrastructure for VPC, ECR, ECS Fargate, RDS MySQL, Secrets Manager, Auto Scaling and CloudWatch/SNS). See its [README](Java/AluraFood/README.md).
 
 ### Other coursework
 
@@ -70,8 +71,9 @@ Each project has its own requirements and run instructions:
 - **Java `ForumHub` API:** configure MySQL and mail/OAuth environment variables in
   [`Java/ForumHub/src/main/resources/application.properties`](Java/ForumHub/src/main/resources/application.properties)
   and run `mvn spring-boot:run` from `Java/ForumHub`.
-- **Java `AluraFood` microservices:** follow the startup order (`server` -> `gateway` ->
-  `pagamentos` and `pedidos`) in [`Java/AluraFood/README.md`](Java/AluraFood/README.md).
+- **Java `AluraFood` microservices & AWS CDK:** follow the startup order (`server` -> `gateway` ->
+  `pagamentos` and `pedidos`) and AWS CDK commands in [`Java/AluraFood/README.md`](Java/AluraFood/README.md)
+  and [`Java/AluraFood/infra-aws/README.md`](Java/AluraFood/infra-aws/README.md).
 - **.NET CursosOnline API:** follow the setup and configuration steps in
   [`.NET/Alura/Carreira/README.md`](.NET/Alura/Carreira/README.md).
 - **Other coursework:** see the README in each project when available. Browser-based
