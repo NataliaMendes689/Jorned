@@ -1,13 +1,12 @@
 .classpath.txt
-target
+target/
 .classpath
 .project
-.idea
-.settings
-.vscode
+.idea/
+.settings/
+.vscode/
 *.iml
 
 # CDK asset staging directory
-.cdk.staging
-cdk.out
-
+.cdk.staging/
+cdk.out/
