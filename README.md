@@ -35,9 +35,19 @@ employer-specific system names, topology and deployment details.
 
 ### `Java`
 
-- [`ReservaSalas`](Java/ReservaSalas/) — Java 21 and Spring Boot REST API for
-  managing rooms, users and reservations. See its [README](Java/ReservaSalas/README.md)
-  for requirements, API routes and Docker instructions.
+- [`ReservaSalas`](Java/ReservaSalas/) — Java 21, Spring Boot WebFlux (reactive availability
+  and SSE), Spring Batch, Redis cache, OpenTelemetry/Jaeger, Quarkus
+  [`sugestao-horarios-service`](Java/ReservaSalas/sugestao-horarios-service/), Kubernetes
+  manifests, CI/CD, k6 load tests and JFR profiling. See its
+  [README](Java/ReservaSalas/README.md).
+- [`ForumHub`](Java/ForumHub/) — Java 21 and Spring Boot REST API with JWT authentication,
+  OAuth2 (GitHub/Google), and two-factor authentication (2FA via TOTP authenticator apps and
+  Email OTP).
+- [`AluraFood`](Java/AluraFood/) — Spring Boot / Spring Cloud microservices ecosystem with
+  [`server`](Java/AluraFood/server/) (Eureka Discovery Server),
+  [`gateway`](Java/AluraFood/gateway/) (Spring Cloud Gateway),
+  [`pagamentos`](Java/AluraFood/pagamentos/) (OpenFeign + Resilience4j Circuit Breaker) and
+  [`pedidos`](Java/AluraFood/pedidos/). See its [README](Java/AluraFood/README.md).
 
 ### Other coursework
 
@@ -53,8 +63,15 @@ employer-specific system names, topology and deployment details.
 
 Each project has its own requirements and run instructions:
 
-- **Java reservation API:** from `Java/ReservaSalas`, run `mvn spring-boot:run`.
-  Run its tests with `mvn test`.
+- **Java `ReservaSalas` ecosystem:** from `Java/ReservaSalas`, run `mvn spring-boot:run`
+  (`mvn test` for tests), run `mvn quarkus:dev` inside
+  `Java/ReservaSalas/sugestao-horarios-service`, or start the full stack (PostgreSQL,
+  Redis, Jaeger and both services) with `docker compose up --build`.
+- **Java `ForumHub` API:** configure MySQL and mail/OAuth environment variables in
+  [`Java/ForumHub/src/main/resources/application.properties`](Java/ForumHub/src/main/resources/application.properties)
+  and run `mvn spring-boot:run` from `Java/ForumHub`.
+- **Java `AluraFood` microservices:** follow the startup order (`server` -> `gateway` ->
+  `pagamentos` and `pedidos`) in [`Java/AluraFood/README.md`](Java/AluraFood/README.md).
 - **.NET CursosOnline API:** follow the setup and configuration steps in
   [`.NET/Alura/Carreira/README.md`](.NET/Alura/Carreira/README.md).
 - **Other coursework:** see the README in each project when available. Browser-based
