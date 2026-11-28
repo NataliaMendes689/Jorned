@@ -78,10 +78,14 @@ jobs:
       - name: Validate Kustomize manifests
         run: kubectl kustomize Java/ReservaSalas/k8s > /dev/null
       - name: Deploy to cluster
-        if: github.event_name == 'push' && secrets.KUBECONFIG_B64 != ''
+        if: github.event_name == 'push'
         env:
           KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
         run: |
+          if [ -z "$KUBECONFIG_B64" ]; then
+            echo "KUBECONFIG_B64 secret not set; skipping cluster deploy."
+            exit 0
+          fi
           mkdir -p ~/.kube
           echo "$KUBECONFIG_B64" | base64 -d > ~/.kube/config
           kubectl apply -k Java/ReservaSalas/k8s
