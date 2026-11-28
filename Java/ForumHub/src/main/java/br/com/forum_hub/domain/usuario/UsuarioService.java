@@ -6,6 +6,7 @@ import br.com.forum_hub.domain.perfil.PerfilRepository;
 import br.com.forum_hub.infra.email.EmailService;
 import br.com.forum_hub.infra.exception.RegraDeNegocioException;
 import br.com.forum_hub.infra.seguranca.HierarquiaService;
+import br.com.forum_hub.infra.seguranca.otp.OtpEmailService;
 import br.com.forum_hub.infra.seguranca.totp.TotpService;
 import jakarta.transaction.Transactional;
 import org.springframework.security.access.AccessDeniedException;
@@ -24,14 +25,16 @@ public class UsuarioService implements UserDetailsService {
     private final PerfilRepository perfilRepository;
     private final HierarquiaService hierarquiaService;
     private final TotpService totpService;
+    private final OtpEmailService otpEmailService;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, EmailService emailService, PerfilRepository perfilRepository, HierarquiaService hierarquiaService, TotpService totpService) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, EmailService emailService, PerfilRepository perfilRepository, HierarquiaService hierarquiaService, TotpService totpService, OtpEmailService otpEmailService) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.emailService = emailService;
         this.perfilRepository = perfilRepository;
         this.hierarquiaService = hierarquiaService;
         this.totpService = totpService;
+        this.otpEmailService = otpEmailService;
     }
 
     @Override
@@ -107,25 +110,71 @@ public class UsuarioService implements UserDetailsService {
 
     @Transactional
     public String gerarQrCode(Usuario logado) {
-        var secret = totpService.gerarSecret();
-        logado.gerarSecret(secret);
-        usuarioRepository.save(logado);
-
-        return totpService.gerarQrCode(logado);
+        return configurarA2f(TipoA2F.TOTP, logado);
     }
 
-    public void ativarA2f(String codigo, Usuario logado) {
-
-        if(logado.isA2fAtiva()){
+    @Transactional
+    public String configurarA2f(TipoA2F tipo, Usuario logado) {
+        var usuario = recarregarUsuario(logado);
+        if (usuario.isA2fAtiva()) {
             throw new RegraDeNegocioException("Sua autenticação de dois fatores já está ativada!");
         }
 
-        var codigoValido = totpService.verificarCodigo(codigo, logado);
-        if(!codigoValido){
-            throw new RegraDeNegocioException("Código inválido!");
+        TipoA2F metodo = (tipo != null) ? tipo : TipoA2F.TOTP;
+        if (metodo == TipoA2F.EMAIL) {
+            usuario.definirTipoA2f(TipoA2F.EMAIL);
+            String codigo = otpEmailService.gerarCodigo();
+            usuario.registrarCodigoOtpEmail(codigo, otpEmailService.calcularExpiracao());
+            usuarioRepository.save(usuario);
+            emailService.enviarEmailCodigoA2f(usuario, codigo);
+            return "Código de verificação enviado para o e-mail cadastrado.";
         }
 
-        logado.ativarA2f();
-        usuarioRepository.save(logado);
+        var secret = totpService.gerarSecret();
+        usuario.gerarSecret(secret);
+        usuarioRepository.save(usuario);
+        return totpService.gerarQrCode(usuario);
+    }
+
+    @Transactional
+    public void ativarA2f(String codigo, Usuario logado) {
+        ativarA2f(codigo, null, logado);
+    }
+
+    @Transactional
+    public void ativarA2f(String codigo, TipoA2F tipo, Usuario logado) {
+        var usuario = recarregarUsuario(logado);
+        if (usuario.isA2fAtiva()) {
+            throw new RegraDeNegocioException("Sua autenticação de dois fatores já está ativada!");
+        }
+
+        TipoA2F metodo = (tipo != null)
+                ? tipo
+                : (usuario.getTipoA2f() != null ? usuario.getTipoA2f() : TipoA2F.TOTP);
+
+        if (metodo == TipoA2F.EMAIL) {
+            if (!otpEmailService.verificarCodigo(codigo, usuario)) {
+                throw new RegraDeNegocioException("Código inválido ou expirado!");
+            }
+            usuario.ativarA2f(TipoA2F.EMAIL);
+        } else {
+            if (usuario.getSecret() == null) {
+                throw new RegraDeNegocioException("Configure o autenticador antes de ativar o A2F!");
+            }
+            var codigoValido = totpService.verificarCodigo(codigo, usuario);
+            if (!codigoValido) {
+                throw new RegraDeNegocioException("Código inválido!");
+            }
+            usuario.ativarA2f(TipoA2F.TOTP);
+        }
+
+        usuarioRepository.save(usuario);
+    }
+
+    private Usuario recarregarUsuario(Usuario logado) {
+        if (logado.getId() != null) {
+            return usuarioRepository.findById(logado.getId()).orElse(logado);
+        }
+        return logado;
     }
 }

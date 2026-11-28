@@ -5,6 +5,7 @@ import br.com.forum_hub.domain.usuario.DadosAlteracaoSenha;
 import br.com.forum_hub.domain.usuario.DadosCadastroUsuario;
 import br.com.forum_hub.domain.usuario.DadosEdicaoUsuario;
 import br.com.forum_hub.domain.usuario.DadosListagemUsuario;
+import br.com.forum_hub.domain.usuario.TipoA2F;
 import br.com.forum_hub.domain.usuario.Usuario;
 import br.com.forum_hub.domain.usuario.UsuarioService;
 import jakarta.validation.Valid;
@@ -79,15 +80,20 @@ public class UsuarioController {
         return ResponseEntity.ok(new DadosListagemUsuario(usuario));
     }
 
-    @PatchMapping("configurar-a2f")
-    public ResponseEntity<String> gerarQrCode(@AuthenticationPrincipal Usuario logado){
-        var url = usuarioService.gerarQrCode(logado);
-        return ResponseEntity.ok(url);
+    @PatchMapping("/configurar-a2f")
+    public ResponseEntity<String> configurarA2f(
+            @RequestParam(defaultValue = "TOTP") TipoA2F tipo,
+            @AuthenticationPrincipal Usuario logado){
+        var resposta = usuarioService.configurarA2f(tipo, logado);
+        return ResponseEntity.ok(resposta);
     }
 
-    @PatchMapping("ativar-a2f")
-    public ResponseEntity<Void> ativarA2f(@RequestParam String codigo, @AuthenticationPrincipal Usuario logado){
-        usuarioService.ativarA2f(codigo, logado);
+    @PatchMapping("/ativar-a2f")
+    public ResponseEntity<Void> ativarA2f(
+            @RequestParam String codigo,
+            @RequestParam(required = false) TipoA2F tipo,
+            @AuthenticationPrincipal Usuario logado){
+        usuarioService.ativarA2f(codigo, tipo, logado);
         return ResponseEntity.noContent().build();
     }
 }

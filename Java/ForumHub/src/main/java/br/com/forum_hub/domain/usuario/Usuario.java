@@ -2,6 +2,8 @@ package br.com.forum_hub.domain.usuario;
 import br.com.forum_hub.domain.perfil.Perfil;
 import br.com.forum_hub.infra.exception.RegraDeNegocioException;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -38,6 +40,10 @@ public class Usuario implements UserDetails {
     private Boolean ativo;
     private String secret;
     private Boolean a2fAtiva;
+    @Enumerated(EnumType.STRING)
+    private TipoA2F tipoA2f;
+    private String codigoOtpEmail;
+    private LocalDateTime expiracaoOtpEmail;
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "usuarios_perfis",
                 joinColumns = @JoinColumn(name = "usuario_id"),
@@ -58,6 +64,7 @@ public class Usuario implements UserDetails {
         this.token = UUID.randomUUID().toString();
         this.expiracaoToken = LocalDateTime.now().plusMinutes(30);
         this.ativo = false;
+        this.a2fAtiva = false;
         this.perfis.add(perfil);
     }
 
@@ -141,6 +148,8 @@ public class Usuario implements UserDetails {
 
     public void gerarSecret(String secret) {
         this.secret = secret;
+        this.tipoA2f = TipoA2F.TOTP;
+        limparCodigoOtpEmail();
     }
 
     public String getSecret() {
@@ -148,10 +157,48 @@ public class Usuario implements UserDetails {
     }
 
     public boolean isA2fAtiva() {
-        return this.a2fAtiva;
+        return Boolean.TRUE.equals(this.a2fAtiva);
     }
 
     public void ativarA2f() {
+        ativarA2f(this.tipoA2f != null ? this.tipoA2f : TipoA2F.TOTP);
+    }
+
+    public void ativarA2f(TipoA2F tipo) {
         this.a2fAtiva = true;
+        this.tipoA2f = tipo;
+        if (tipo == TipoA2F.EMAIL) {
+            limparCodigoOtpEmail();
+        }
+    }
+
+    public TipoA2F getTipoA2f() {
+        return this.tipoA2f;
+    }
+
+    public String getCodigoOtpEmail() {
+        return this.codigoOtpEmail;
+    }
+
+    public LocalDateTime getExpiracaoOtpEmail() {
+        return this.expiracaoOtpEmail;
+    }
+
+    public void definirTipoA2f(TipoA2F tipoA2f) {
+        this.tipoA2f = tipoA2f;
+    }
+
+    public void registrarCodigoOtpEmail(String codigo, LocalDateTime expiracao) {
+        this.codigoOtpEmail = codigo;
+        this.expiracaoOtpEmail = expiracao;
+    }
+
+    public void limparCodigoOtpEmail() {
+        this.codigoOtpEmail = null;
+        this.expiracaoOtpEmail = null;
+    }
+
+    public boolean usaA2fPorEmail() {
+        return isA2fAtiva() && this.tipoA2f == TipoA2F.EMAIL;
     }
 }

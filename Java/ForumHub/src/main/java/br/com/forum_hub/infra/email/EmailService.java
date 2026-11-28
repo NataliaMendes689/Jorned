@@ -51,6 +51,19 @@ public class EmailService {
         enviarEmail(usuario.getUsername(), assunto, conteudo);
     }
 
+    public void enviarEmailCodigoA2f(Usuario usuario, String codigo) {
+        String assunto = "Seu código de autenticação em dois fatores (A2F)";
+        String nome = usuario.getNomeCompleto() != null ? usuario.getNomeCompleto() : usuario.getUsername();
+        String conteudo = "Olá " + nome + ",<br>"
+                + "Use o código abaixo para concluir sua autenticação em dois fatores:<br>"
+                + "<h3>" + codigo + "</h3>"
+                + "Este código expira em 5 minutos.<br><br>"
+                + "Obrigado,<br>"
+                + "Fórum Hub :).";
+
+        enviarEmail(usuario.getUsername(), assunto, conteudo);
+    }
+
     private String gerarConteudoEmail(String template, String nome, String url) {
         return template.replace("[[name]]", nome).replace("[[URL]]", url);
     }
