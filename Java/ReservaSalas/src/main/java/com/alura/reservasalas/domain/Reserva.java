@@ -45,7 +45,13 @@ public class Reserva {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private StatusReserva status; // CANCELADA permanece no histórico, mas não ocupa a sala.
+    private StatusReserva status; // CANCELADA e EXPIRADA permanecem no histórico, mas não ocupam a sala.
+
+    @Column(nullable = false)
+    private boolean lembreteEnviado = false; // Evita envio duplicado de lembretes pelo job batch.
+
+    @Column
+    private LocalDateTime expiradaEm; // Instante em que a rotina batch marcou a reserva como expirada.
 
     protected Reserva() {
     }
@@ -57,11 +63,15 @@ public class Reserva {
         this.inicio = inicio;
         this.fim = fim;
         this.status = StatusReserva.ATIVA;
+        this.lembreteEnviado = false;
     }
 
     public void atualizar(Sala sala, Usuario usuario, LocalDateTime inicio, LocalDateTime fim) {
         if (status == StatusReserva.CANCELADA) {
             throw new ConflitoDominioException("Uma reserva cancelada não pode ser alterada.");
+        }
+        if (status == StatusReserva.EXPIRADA) {
+            throw new ConflitoDominioException("Uma reserva expirada não pode ser alterada.");
         }
         validarPeriodo(inicio, fim);
         this.sala = sala;
@@ -74,7 +84,22 @@ public class Reserva {
         if (status == StatusReserva.CANCELADA) {
             throw new ConflitoDominioException("A reserva já está cancelada.");
         }
+        if (status == StatusReserva.EXPIRADA) {
+            throw new ConflitoDominioException("Uma reserva expirada não pode ser cancelada.");
+        }
         status = StatusReserva.CANCELADA;
+    }
+
+    public void expirar(LocalDateTime agora) {
+        if (status != StatusReserva.ATIVA) {
+            throw new ConflitoDominioException("Somente reservas ativas podem ser expiradas.");
+        }
+        this.status = StatusReserva.EXPIRADA;
+        this.expiradaEm = agora != null ? agora : LocalDateTime.now();
+    }
+
+    public void marcarLembreteEnviado() {
+        this.lembreteEnviado = true;
     }
 
     public boolean conflitaCom(Reserva outra) {
@@ -116,5 +141,13 @@ public class Reserva {
 
     public StatusReserva getStatus() {
         return status;
+    }
+
+    public boolean isLembreteEnviado() {
+        return lembreteEnviado;
+    }
+
+    public LocalDateTime getExpiradaEm() {
+        return expiradaEm;
     }
 }

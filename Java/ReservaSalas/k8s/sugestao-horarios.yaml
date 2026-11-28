@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sugestao-horarios
+  namespace: reserva-salas
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sugestao-horarios
+  template:
+    metadata:
+      labels:
+        app: sugestao-horarios
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/q/metrics"
+        prometheus.io/port: "8081"
+    spec:
+      containers:
+        - name: sugestao-horarios
+          image: ghcr.io/nataliamendes689/sugestao-horarios:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+          env:
+            - name: SUGESTAO_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: reserva-salas-config
+                  key: SUGESTAO_PORT
+            - name: RESERVA_SALAS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: reserva-salas-config
+                  key: RESERVA_SALAS_URL
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: reserva-salas-config
+                  key: QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /q/health/live
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sugestao-horarios
+  namespace: reserva-salas
+spec:
+  selector:
+    app: sugestao-horarios
+  ports:
+    - port: 8081
+      targetPort: 8081

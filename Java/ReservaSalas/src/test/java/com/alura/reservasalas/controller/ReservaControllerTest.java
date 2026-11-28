@@ -1,68 +1,78 @@
 package com.alura.reservasalas.controller;
 
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.alura.reservasalas.config.ReativoConfig;
 import com.alura.reservasalas.exception.ApiExceptionHandler;
 import com.alura.reservasalas.exception.ConflitoDominioException;
 import com.alura.reservasalas.exception.RecursoNaoEncontradoException;
 import com.alura.reservasalas.service.ReservaService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.reactive.server.WebTestClient;
 
-@WebMvcTest(ReservaController.class)
-@Import(ApiExceptionHandler.class)
+@WebFluxTest(ReservaController.class)
+@Import({ApiExceptionHandler.class, ReativoConfig.class})
+@ActiveProfiles("test")
 class ReservaControllerTest {
 
     @Autowired
-    private MockMvc mockMvc;
+    private WebTestClient webTestClient;
 
     @MockitoBean
     private ReservaService reservaService;
 
     @Test
-    void retornaCampoInvalidoComHttp400() throws Exception {
-        mockMvc.perform(post("/api/v1/reservas")
-                        .contentType("application/json")
-                        .content("""
-                                {
-                                  "salaId": 1,
-                                  "usuarioId": null,
-                                  "inicio": "2026-11-27T09:00:00",
-                                  "fim": "2026-11-27T10:00:00"
-                                }
-                                """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.campo").value("usuarioId"));
+    void retornaCampoInvalidoComHttp400() {
+        webTestClient.post()
+                .uri("/api/v1/reservas")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("""
+                        {
+                          "salaId": 1,
+                          "usuarioId": null,
+                          "inicio": "2026-11-27T09:00:00",
+                          "fim": "2026-11-27T10:00:00"
+                        }
+                        """)
+                .exchange()
+                .expectStatus().isBadRequest()
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(400)
+                .jsonPath("$.campo").isEqualTo("usuarioId");
     }
 
     @Test
-    void retornaHttp404QuandoReservaNaoExiste() throws Exception {
+    void retornaHttp404QuandoReservaNaoExiste() {
         when(reservaService.buscar(99L))
                 .thenThrow(new RecursoNaoEncontradoException("Reserva", 99L));
 
-        mockMvc.perform(get("/api/v1/reservas/99"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.status").value(404))
-                .andExpect(jsonPath("$.mensagem").value("Reserva com id 99 não foi encontrado."));
+        webTestClient.get()
+                .uri("/api/v1/reservas/99")
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(404)
+                .jsonPath("$.mensagem").isEqualTo("Reserva com id 99 não foi encontrado.");
     }
 
     @Test
-    void retornaHttp409ParaConflitoDeDominio() throws Exception {
+    void retornaHttp409ParaConflitoDeDominio() {
         when(reservaService.buscar(3L))
                 .thenThrow(new ConflitoDominioException("A sala já está ocupada."));
 
-        mockMvc.perform(get("/api/v1/reservas/3"))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.status").value(409))
-                .andExpect(jsonPath("$.mensagem").value("A sala já está ocupada."));
+        webTestClient.get()
+                .uri("/api/v1/reservas/3")
+                .exchange()
+                .expectStatus().isEqualTo(HttpStatus.CONFLICT)
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(409)
+                .jsonPath("$.mensagem").isEqualTo("A sala já está ocupada.");
     }
 }

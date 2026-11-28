@@ -13,6 +13,25 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+
   api:
     build: .
     environment:
@@ -21,11 +40,37 @@ services:
       DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-reservas}
       DB_USERNAME: ${POSTGRES_USER:-reservas}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-reservas-local}
+      CACHE_PROVIDER: redis
+      CACHE_NAMESPACE: reserva-salas
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      OTEL_EXPORT_ENABLED: "true"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     ports:
       - "${SERVER_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+
+  sugestao-horarios:
+    build:
+      context: ./sugestao-horarios-service
+      dockerfile: Dockerfile.jvm
+    environment:
+      SUGESTAO_PORT: 8081
+      RESERVA_SALAS_URL: http://api:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+    ports:
+      - "${SUGESTAO_PORT:-8081}:8081"
+    depends_on:
+      api:
+        condition: service_started
+      jaeger:
+        condition: service_started
 
 volumes:
   postgres-data:

@@ -32,15 +32,27 @@ public class Sala {
     @Column(nullable = false)
     private boolean ativa; // Salas inativas não podem receber novas reservas.
 
+    @Size(max = 120)
+    @Column(nullable = false, length = 120)
+    private String localizacao = "Sede Principal"; // Localização física para filtros e sugestões.
+
     protected Sala() {
     }
 
     public Sala(String nome, int capacidade) {
-        atualizar(nome, capacidade);
+        this(nome, capacidade, "Sede Principal");
+    }
+
+    public Sala(String nome, int capacidade, String localizacao) {
+        atualizar(nome, capacidade, localizacao);
         this.ativa = true;
     }
 
     public void atualizar(String nome, int capacidade) {
+        atualizar(nome, capacidade, this.localizacao);
+    }
+
+    public void atualizar(String nome, int capacidade, String localizacao) {
         if (nome == null || nome.isBlank()) {
             throw new ValidacaoDominioException("O nome da sala é obrigatório.");
         }
@@ -50,8 +62,15 @@ public class Sala {
         if (capacidade < 1) {
             throw new ValidacaoDominioException("A capacidade da sala deve ser positiva.");
         }
+        String localNormalizado = (localizacao == null || localizacao.isBlank())
+                ? "Sede Principal"
+                : localizacao.trim();
+        if (localNormalizado.length() > 120) {
+            throw new ValidacaoDominioException("A localização da sala deve ter no máximo 120 caracteres.");
+        }
         this.nome = nome.trim();
         this.capacidade = capacidade;
+        this.localizacao = localNormalizado;
     }
 
     public void definirAtiva(boolean ativa) {
@@ -72,5 +91,9 @@ public class Sala {
 
     public boolean isAtiva() {
         return ativa;
+    }
+
+    public String getLocalizacao() {
+        return localizacao;
     }
 }

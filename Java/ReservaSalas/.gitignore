@@ -1,4 +1,6 @@
 target/
+sugestao-horarios-service/target/
+profiling/*.jfr
 .idea/
 .vscode/
 *.iml
