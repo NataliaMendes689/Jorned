@@ -1,0 +1,172 @@
+@host = https://localhost:7001
+@adminEmail = admin@cursosonline.local
+@adminPassword = a-mesma-senha-do-seu-user-secrets
+
+### Login do admin. Guarda o token para as chamadas seguintes.
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+@adminToken = {{login.response.body.accessToken}}
+@refreshToken = {{login.response.body.refreshToken}}
+
+### Registra uma estudante. Devolve o id usado para criar o perfil.
+# @name registro
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "ana@exemplo.com",
+  "password": "Ana@202611"
+}
+
+@anaUserId = {{registro.response.body.id}}
+
+### Troca o refresh token por um par novo. O anterior e revogado.
+POST {{host}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Cria um curso. Exige Admin ou Instructor.
+# @name novoCurso
+POST {{host}}/api/courses
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "title": "ASP.NET Core na pratica",
+  "description": "Construcao de APIs REST com autenticacao.",
+  "category": "Backend",
+  "workloadHours": 60
+}
+
+@courseId = {{novoCurso.response.body.id}}
+
+### Lista cursos. Anonimo permitido.
+GET {{host}}/api/courses?page=1&pageSize=10
+
+### Lista filtrando por categoria e ordenando por titulo.
+GET {{host}}/api/courses?category=Backend&sortBy=title&desc=false
+
+### Busca por parte do titulo.
+GET {{host}}/api/courses?search=Core
+
+### Detalha um curso.
+GET {{host}}/api/courses/{{courseId}}
+
+### Atualiza um curso.
+PUT {{host}}/api/courses/{{courseId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "title": "ASP.NET Core do zero",
+  "description": "Construcao de APIs REST com autenticacao e autorizacao.",
+  "category": "Backend",
+  "workloadHours": 80
+}
+
+### Cria o perfil de estudante. Exige Admin.
+# @name novoEstudante
+POST {{host}}/api/students
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "userId": "{{anaUserId}}",
+  "fullName": "Ana Souza",
+  "email": "ana@exemplo.com"
+}
+
+@studentId = {{novoEstudante.response.body.id}}
+
+### Lista estudantes. Exige Admin.
+GET {{host}}/api/students?page=1&pageSize=10
+Authorization: Bearer {{adminToken}}
+
+### Login da estudante.
+# @name loginAna
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ana@exemplo.com",
+  "password": "Ana@202611"
+}
+
+@anaToken = {{loginAna.response.body.accessToken}}
+
+### Perfil do usuario autenticado.
+GET {{host}}/api/students/me
+Authorization: Bearer {{anaToken}}
+
+### Atualiza o proprio perfil.
+PUT {{host}}/api/students/{{studentId}}
+Content-Type: application/json
+Authorization: Bearer {{anaToken}}
+
+{
+  "fullName": "Ana Souza Lima",
+  "email": "ana.lima@exemplo.com"
+}
+
+### A estudante se matricula. Nao envia studentId.
+# @name matricula
+POST {{host}}/api/enrollments
+Content-Type: application/json
+Authorization: Bearer {{anaToken}}
+
+{
+  "courseId": {{courseId}}
+}
+
+@enrollmentId = {{matricula.response.body.id}}
+
+### Repetir a mesma matricula devolve 409.
+POST {{host}}/api/enrollments
+Content-Type: application/json
+Authorization: Bearer {{anaToken}}
+
+{
+  "courseId": {{courseId}}
+}
+
+### Admin matricula alguem, informando o studentId.
+POST {{host}}/api/enrollments
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "courseId": {{courseId}},
+  "studentId": {{studentId}}
+}
+
+### Matriculas do estudante. Admin ou o proprio.
+GET {{host}}/api/students/{{studentId}}/enrollments?status=1
+Authorization: Bearer {{anaToken}}
+
+### Cancela a matricula.
+DELETE {{host}}/api/enrollments/{{enrollmentId}}
+Authorization: Bearer {{anaToken}}
+
+### Desativa a estudante. Exige Admin.
+DELETE {{host}}/api/students/{{studentId}}
+Authorization: Bearer {{adminToken}}
+
+### Remover curso com matricula devolve 409.
+DELETE {{host}}/api/courses/{{courseId}}
+Authorization: Bearer {{adminToken}}
+
+### Sem token: 401 em ProblemDetails.
+GET {{host}}/api/students/me
+
+### Rota inexistente: 404 em ProblemDetails.
+GET {{host}}/api/nao-existe
