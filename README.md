@@ -137,6 +137,11 @@ employer-specific system names, topology and deployment details.
   streaming (`/audits/stream`), Micrometer/Prometheus (`/metrics`), OpenAPI (`/api-docs`),
   SmallRye Health, and `@QuarkusTest` concurrency tests. See its
   [README](Java/BankingAudit/README.md).
+- [`CodeChella`](Java/CodeChella/) — Java 21 and Spring Boot WebFlux reactive API using
+  Project Reactor (`Mono`/`Flux`/`Sinks.Many` SSE), Spring Data R2DBC + PostgreSQL,
+  Flyway migrations, transactional ticket inventory control, non-blocking DeepL translation
+  via `WebClient`, Docker Compose, and `WebTestClient` + `StepVerifier` automated tests. See
+  its [README](Java/CodeChella/README.md).
 
 ### `Go`
 
@@ -200,6 +205,10 @@ Each project has its own requirements and run instructions:
   or start PostgreSQL (`:5434`) via
   [`Java/BankingAudit/docker-compose.yaml`](Java/BankingAudit/docker-compose.yaml)
   ([`Java/BankingAudit/README.md`](Java/BankingAudit/README.md)).
+- **Java `CodeChella` reactive API:** run `mvn -B clean test package` inside `Java/CodeChella`,
+  or start PostgreSQL 16 and the WebFlux API via
+  [`Java/CodeChella/docker-compose.yml`](Java/CodeChella/docker-compose.yml)
+  ([`Java/CodeChella/README.md`](Java/CodeChella/README.md)).
 - **Go `IntegracaoContinua` API:** start PostgreSQL via
   [`Go/IntegracaoContinua/docker-compose.yml`](Go/IntegracaoContinua/docker-compose.yml) and
   run `go test -v ./...` or `go run main.go` from `Go/IntegracaoContinua`
