@@ -1,0 +1,12 @@
+{
+  "name": "logica-js-melhorando-repos",
+  "version": "1.0.0",
+  "description": "Solucoes modernas em ES Modules para os desafios de logica de programacao e Jogo do Numero Secreto, com testes em node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

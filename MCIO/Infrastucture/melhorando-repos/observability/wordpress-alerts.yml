@@ -1,0 +1,18 @@
+groups:
+  - name: wordpress-lamp-alerts
+    rules:
+      - alert: WordPressNodeDown
+        expr: up{job="wordpress-nodes"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instancia WordPress indisponivel"
+
+      - alert: HighCpuUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso de CPU acima de 85% por 5 minutos"

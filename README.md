@@ -96,12 +96,18 @@ employer-specific system names, topology and deployment details.
 ### Other coursework
 
 - [`Lógica de Programação - JavaScript`](Lógica%20de%20Programação%20-%20JavaScript/) —
-  programming logic and browser projects using HTML, CSS and JavaScript.
+  programming logic and browser projects using HTML, CSS and JavaScript, plus a modular ES
+  rewrite with `node:test` in [`melhorando-repos/`](Lógica%20de%20Programação%20-%20JavaScript/melhorando-repos/README.md).
 - [`Programação Orientada a Objetos - Java`](Programação%20Orientada%20a%20Objetos%20-%20Java/) —
-  introductory Java exercises. This coursework currently sits at the repository root,
-  separate from the `Java` project collection.
-- [`SQL`](SQL/) — introductory SQL exercises using Oracle-style types and syntax.
-- [`MCIO`](MCIO/) — infrastructure learning materials.
+  introductory Java exercises kept alongside a Java 21 + Maven + JUnit 5 rewrite (`sealed`,
+  `record`s, `BigDecimal`, `switch` pattern matching, Sieve of Eratosthenes) in
+  [`melhorando-repos/`](Programação%20Orientada%20a%20Objetos%20-%20Java/melhorando-repos/README.md).
+- [`SQL`](SQL/) — introductory SQL exercises using Oracle-style types and syntax, plus a
+  normalized 3NF schema, `CHECK`/`FK` constraints, CTEs, Window Functions and executable
+  `sqlite3` suite in [`melhorando-repos/`](SQL/melhorando-repos/README.md).
+- [`MCIO`](MCIO/) — infrastructure learning materials, plus modular AWS Terraform IaC
+  (VPC, ALB, ASG with IMDSv2/SSM, encrypted Multi-AZ RDS + Secrets Manager), Prometheus/Grafana
+  observability and policy-as-code tests in [`Infrastucture/melhorando-repos/`](MCIO/Infrastucture/melhorando-repos/README.md).
 
 ## Running projects
 
@@ -148,6 +154,11 @@ Each project has its own requirements and run instructions:
   ([`Go/IntegracaoContinua/README.md`](Go/IntegracaoContinua/README.md)).
 - **.NET CursosOnline API:** follow the setup and configuration steps in
   [`.NET/Alura/Carreira/README.md`](.NET/Alura/Carreira/README.md).
+- **`melhorando-repos/` (JS, Java POO, SQL & MCIO IaC):**
+  - JS (`Lógica de Programação - JavaScript/melhorando-repos`): `npm test`
+  - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`
+  - SQL 3NF & Window Functions (`SQL/melhorando-repos`): `python -m unittest discover -v`
+  - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
 

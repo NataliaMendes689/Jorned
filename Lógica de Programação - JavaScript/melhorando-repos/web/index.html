@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo do Numero Secreto — Versao Modular</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <p class="badge">ES Modules + Teste Automatizado</p>
+      <h1 id="game-title">Jogo do Numero Secreto</h1>
+      <p id="game-subtitle" class="subtitle" aria-live="polite">
+        Escolha um numero entre 1 e 100.
+      </p>
+    </header>
+
+    <section class="controls">
+      <label for="difficulty-select">Dificuldade</label>
+      <select id="difficulty-select">
+        <option value="10">Facil (1 a 10 — 5 tentativas)</option>
+        <option value="100" selected>Padrao (1 a 100 — 10 tentativas)</option>
+        <option value="500">Desafio (1 a 500 — 12 tentativas)</option>
+      </select>
+    </section>
+
+    <form id="guess-form" class="guess-form">
+      <label class="sr-only" for="guess-input">Seu palpite</label>
+      <input id="guess-input" type="number" min="1" max="100" required placeholder="Digite seu palpite...">
+      <button id="submit-btn" type="submit">Chutar</button>
+      <button id="restart-btn" type="button" class="secondary">Novo jogo</button>
+    </form>
+
+    <div class="stats">
+      <span>Tentativas: <strong id="attempts-value">0</strong></span>
+      <span>Restantes: <strong id="remaining-value">10</strong></span>
+      <span>Pontuacao: <strong id="score-value">0</strong></span>
+    </div>
+
+    <ul id="history-list" class="history" aria-label="Historico de palpites"></ul>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

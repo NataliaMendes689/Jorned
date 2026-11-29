@@ -1,0 +1,23 @@
+services:
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: mcio-node-exporter
+    ports:
+      - "9100:9100"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: mcio-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./wordpress-alerts.yml:/etc/prometheus/wordpress-alerts.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: mcio-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus

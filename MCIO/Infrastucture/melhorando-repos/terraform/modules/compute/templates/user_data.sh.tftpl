@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+
+dnf update -y
+dnf install -y httpd php php-mysqlnd jq awscli
+
+cat <<'ENV' > /etc/wordpress-db.env
+WORDPRESS_DB_HOST=${db_endpoint}
+WORDPRESS_DB_NAME=${db_name}
+WORDPRESS_DB_SECRET_ARN=${db_secret_arn}
+ENV
+chmod 600 /etc/wordpress-db.env
+
+systemctl enable --now httpd

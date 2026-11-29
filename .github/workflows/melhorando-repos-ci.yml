@@ -1,0 +1,75 @@
+name: Melhorando Repos CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Lógica de Programação - JavaScript/melhorando-repos/**"
+      - "Programação Orientada a Objetos - Java/melhorando-repos/**"
+      - "SQL/melhorando-repos/**"
+      - "MCIO/Infrastucture/melhorando-repos/**"
+      - ".github/workflows/melhorando-repos-ci.yml"
+  pull_request:
+    paths:
+      - "Lógica de Programação - JavaScript/melhorando-repos/**"
+      - "Programação Orientada a Objetos - Java/melhorando-repos/**"
+      - "SQL/melhorando-repos/**"
+      - "MCIO/Infrastucture/melhorando-repos/**"
+      - ".github/workflows/melhorando-repos-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  js-logica-melhorando:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run JS unit tests
+        working-directory: Lógica de Programação - JavaScript/melhorando-repos
+        run: npm test
+
+  java-poo-melhorando:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run Java POO tests
+        working-directory: Programação Orientada a Objetos - Java/melhorando-repos
+        run: mvn -B test
+
+  sql-melhorando:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run SQL sqlite3 test suite
+        working-directory: SQL/melhorando-repos
+        run: python -m unittest discover -v
+
+  mcio-iac-melhorando:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Run IaC policy tests
+        working-directory: MCIO/Infrastucture/melhorando-repos
+        run: python -m unittest discover -s tests -v
+      - name: Terraform fmt check and validate
+        working-directory: MCIO/Infrastucture/melhorando-repos/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
