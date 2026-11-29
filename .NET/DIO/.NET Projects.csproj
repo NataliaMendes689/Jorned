@@ -6,6 +6,7 @@
     <RootNamespace>_NET_Projects</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Estacionamento/**</DefaultItemExcludes>
   </PropertyGroup>
 
 </Project>
