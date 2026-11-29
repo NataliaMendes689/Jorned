@@ -64,15 +64,18 @@ employer-specific system names, topology and deployment details.
   across REST updates/deletes and Kafka Avro removal), Mutiny `Multi` SSE streaming
   (`/agencias/stream`), SmallRye Kafka + Confluent Avro Schema Registry, Bean Validation,
   RESTEasy Reactive exception mapping, GraalVM Native Image (AoT) readiness
-  (`@RegisterForReflection`, `@JsonCreator`, build-time Avro initialization), OpenAPI
-  (`/api-docs`), SmallRye Health (`/q/health`), Prometheus (`/metrics`), and
-  Mutiny/RestAssured concurrency tests. See its [README](Java/BankingService/README.md).
+  (`@RegisterForReflection`, `@JsonCreator`, build-time Avro initialization), full
+  observability (`quarkus-logging-json`, `X-Correlation-Id`/MDC, OpenTelemetry tracing ->
+  OTEL Collector/Jaeger, Micrometer/Prometheus `/metrics`, Loki & Grafana), OpenAPI
+  (`/api-docs`), SmallRye Health (`/q/health`), and Mutiny/RestAssured concurrency tests. See
+  its [README](Java/BankingService/README.md).
 - [`BankingValidation`](Java/BankingValidation/) — Java 21 and Quarkus 3.15 reactive
   situational-status service integrated with `BankingService`, using Hibernate Reactive
   Panache + PostgreSQL, Mutiny `Multi` SSE streaming (`/situacao-cadastral/stream`), SmallRye
   Kafka & Vert.x Kafka Avro producers, Bean Validation, GraalVM Native Image (AoT)
-  readiness (`@RegisterForReflection` and build-time Avro initialization), OpenAPI
-  (`/api-docs`), Health, Prometheus (`/metrics`), and concurrent `@QuarkusTest` coverage. See
+  readiness (`@RegisterForReflection` and build-time Avro initialization), structured JSON
+  logs (`X-Correlation-Id`/MDC), OpenTelemetry distributed tracing, Micrometer/Prometheus
+  (`/metrics`), OpenAPI (`/api-docs`), Health, and concurrent `@QuarkusTest` coverage. See
   its [README](Java/BankingValidation/README.md).
 
 ### `Go`
@@ -117,8 +120,9 @@ Each project has its own requirements and run instructions:
   tests ([`Java/ApiMarketPlace/README.md`](Java/ApiMarketPlace/README.md)).
 - **Java `BankingService` reactive API:** run `mvn -B test package` (or
   `mvn -B package -Pnative -DskipTests` / `-Dquarkus.native.container-build=true` for a
-  GraalVM native executable) inside `Java/BankingService`, or start PostgreSQL, Redis and
-  Prometheus via [`Java/BankingService/docker-compose.yml`](Java/BankingService/docker-compose.yml)
+  GraalVM native executable) inside `Java/BankingService`, or start PostgreSQL, Redis,
+  OpenTelemetry Collector, Jaeger, Prometheus, Loki and Grafana via
+  [`Java/BankingService/docker-compose.yml`](Java/BankingService/docker-compose.yml)
   ([`Java/BankingService/README.md`](Java/BankingService/README.md)).
 - **Java `BankingValidation` reactive API:** run `mvn -B test package` (or
   `mvn -B package -Pnative -DskipTests` / `-Dquarkus.native.container-build=true` for a
