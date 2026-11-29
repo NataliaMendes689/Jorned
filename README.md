@@ -6,6 +6,7 @@ Oracle Next Education (ONE) and MCIO.
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
 ## WCS architecture and engineering experience
@@ -58,6 +59,18 @@ employer-specific system names, topology and deployment details.
   multi-module API (`domain`, `infra`, `application`, `iandt`) focused on MapStruct mappers,
   JUnit 5 (`@Nested`, `@ParameterizedTest`), AssertJ custom assertions, Testcontainers and
   WireMock. See its [README](Java/ApiMarketPlace/README.md).
+- [`BankingService`](Java/BankingService/) — Java 21 and Quarkus 3.15 reactive API with
+  Hibernate Reactive Panache + PostgreSQL, SmallRye Kafka + Confluent Avro Schema Registry,
+  Bean Validation, RESTEasy Reactive exception mapping, OpenAPI (`/api-docs`), SmallRye
+  Health (`/q/health`), Prometheus (`/metrics`), and Mutiny/RestAssured tests. See its
+  [README](Java/BankingService/README.md).
+
+### `Go`
+
+- [`IntegracaoContinua`](Go/IntegracaoContinua/) — Go 1.22 REST API with Gin, GORM and
+  PostgreSQL, input validation, `/health` endpoint, HTTP/DB automated tests with `httptest`,
+  multi-stage Docker build, Docker Compose, and GitHub Actions CI. See its
+  [README](Go/IntegracaoContinua/README.md).
 
 ### Other coursework
 
@@ -92,6 +105,14 @@ Each project has its own requirements and run instructions:
   `mvn -B clean verify` for unit, mapper, JPA and MockMvc tests, or
   `mvn -B test -DintegrationTests=true` with Docker running for Testcontainers integration
   tests ([`Java/ApiMarketPlace/README.md`](Java/ApiMarketPlace/README.md)).
+- **Java `BankingService` reactive API:** run `mvn -B test package` inside
+  `Java/BankingService`, or start PostgreSQL, Kafka, Zookeeper and Schema Registry via
+  [`Java/BankingService/docker-compose.yml`](Java/BankingService/docker-compose.yml)
+  ([`Java/BankingService/README.md`](Java/BankingService/README.md)).
+- **Go `IntegracaoContinua` API:** start PostgreSQL via
+  [`Go/IntegracaoContinua/docker-compose.yml`](Go/IntegracaoContinua/docker-compose.yml) and
+  run `go test -v ./...` or `go run main.go` from `Go/IntegracaoContinua`
+  ([`Go/IntegracaoContinua/README.md`](Go/IntegracaoContinua/README.md)).
 - **.NET CursosOnline API:** follow the setup and configuration steps in
   [`.NET/Alura/Carreira/README.md`](.NET/Alura/Carreira/README.md).
 - **Other coursework:** see the README in each project when available. Browser-based
