@@ -40,15 +40,24 @@ employer-specific system names, topology and deployment details.
   [`sugestao-horarios-service`](Java/ReservaSalas/sugestao-horarios-service/), Kubernetes
   manifests, CI/CD, k6 load tests and JFR profiling. See its
   [README](Java/ReservaSalas/README.md).
+- [`ReservaSalasMicrosservicos`](Java/ReservaSalasMicrosservicos/) — Java 21 and Spring Boot
+  microservices decomposition (`user-service`, `room-service`, `booking-service`) with JWT
+  security, local TOTP 2FA, RabbitMQ + Kafka messaging, OpenAPI `/api-docs`, WireMock and
+  Testcontainers. See its [README](Java/ReservaSalasMicrosservicos/README.md).
 - [`ForumHub`](Java/ForumHub/) — Java 21 and Spring Boot REST API with JWT authentication,
   OAuth2 (GitHub/Google), and two-factor authentication (2FA via TOTP authenticator apps and
   Email OTP).
 - [`AluraFood`](Java/AluraFood/) — Spring Boot / Spring Cloud microservices ecosystem with
   [`server`](Java/AluraFood/server/) (Eureka Discovery Server),
   [`gateway`](Java/AluraFood/gateway/) (Spring Cloud Gateway),
-  [`pagamentos`](Java/AluraFood/pagamentos/) (OpenFeign + Resilience4j Circuit Breaker),
-  [`pedidos`](Java/AluraFood/pedidos/) (with multi-stage Docker build), and
+  [`pagamentos`](Java/AluraFood/pagamentos/) (OpenFeign + Resilience4j Circuit Breaker + RabbitMQ publisher),
+  [`pedidos`](Java/AluraFood/pedidos/) (RabbitMQ consumer with DLX/DLQ + multi-stage Docker build),
+  [`avaliacao`](Java/AluraFood/avaliacao/) (RabbitMQ fanout consumer with retry, DLQ and evaluation API), and
   [`infra-aws`](Java/AluraFood/infra-aws/) (AWS CDK Java 21 infrastructure for VPC, ECR, ECS Fargate, RDS MySQL, Secrets Manager, Auto Scaling and CloudWatch/SNS). See its [README](Java/AluraFood/README.md).
+- [`ApiMarketPlace`](Java/ApiMarketPlace/) — Java 21 and Spring Boot 3.4.6 hexagonal
+  multi-module API (`domain`, `infra`, `application`, `iandt`) focused on MapStruct mappers,
+  JUnit 5 (`@Nested`, `@ParameterizedTest`), AssertJ custom assertions, Testcontainers and
+  WireMock. See its [README](Java/ApiMarketPlace/README.md).
 
 ### Other coursework
 
@@ -68,12 +77,21 @@ Each project has its own requirements and run instructions:
   (`mvn test` for tests), run `mvn quarkus:dev` inside
   `Java/ReservaSalas/sugestao-horarios-service`, or start the full stack (PostgreSQL,
   Redis, Jaeger and both services) with `docker compose up --build`.
+- **Java `ReservaSalasMicrosservicos`:** run `mvn -B test` from
+  `Java/ReservaSalasMicrosservicos`, or build jars and start the stack via
+  [`Java/ReservaSalasMicrosservicos/docker-compose.yml`](Java/ReservaSalasMicrosservicos/docker-compose.yml).
 - **Java `ForumHub` API:** configure MySQL and mail/OAuth environment variables in
   [`Java/ForumHub/src/main/resources/application.properties`](Java/ForumHub/src/main/resources/application.properties)
   and run `mvn spring-boot:run` from `Java/ForumHub`.
-- **Java `AluraFood` microservices & AWS CDK:** follow the startup order (`server` -> `gateway` ->
-  `pagamentos` and `pedidos`) and AWS CDK commands in [`Java/AluraFood/README.md`](Java/AluraFood/README.md)
-  and [`Java/AluraFood/infra-aws/README.md`](Java/AluraFood/infra-aws/README.md).
+- **Java `AluraFood` microservices & AWS CDK:** start MySQL and RabbitMQ via
+  `docker compose up -d` in `Java/AluraFood`, then follow the service startup order
+  (`server` -> `gateway` -> `pagamentos`, `pedidos` and `avaliacao`) and AWS CDK commands in
+  [`Java/AluraFood/README.md`](Java/AluraFood/README.md) and
+  [`Java/AluraFood/infra-aws/README.md`](Java/AluraFood/infra-aws/README.md).
+- **Java `ApiMarketPlace` multi-module API:** from `Java/ApiMarketPlace`, run
+  `mvn -B clean verify` for unit, mapper, JPA and MockMvc tests, or
+  `mvn -B test -DintegrationTests=true` with Docker running for Testcontainers integration
+  tests ([`Java/ApiMarketPlace/README.md`](Java/ApiMarketPlace/README.md)).
 - **.NET CursosOnline API:** follow the setup and configuration steps in
   [`.NET/Alura/Carreira/README.md`](.NET/Alura/Carreira/README.md).
 - **Other coursework:** see the README in each project when available. Browser-based
