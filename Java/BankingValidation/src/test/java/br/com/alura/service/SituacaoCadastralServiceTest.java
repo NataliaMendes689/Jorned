@@ -1,0 +1,106 @@
+package br.com.alura.service;
+
+import br.com.alura.domain.Agencia;
+import br.com.alura.messaging.InativarAgenciaProducer;
+import br.com.alura.repository.SituacaoCadastralRepository;
+import io.quarkus.hibernate.reactive.panache.PanacheQuery;
+import io.smallrye.mutiny.Uni;
+import io.smallrye.mutiny.helpers.test.AssertSubscriber;
+import io.smallrye.mutiny.helpers.test.UniAssertSubscriber;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@ExtendWith(MockitoExtension.class)
+class SituacaoCadastralServiceTest {
+
+    @Mock
+    SituacaoCadastralRepository repository;
+
+    @Mock
+    InativarAgenciaProducer producer;
+
+    @Mock
+    PanacheQuery<Agencia> panacheQuery;
+
+    private SituacaoCadastralService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new SituacaoCadastralService(repository, producer);
+    }
+
+    @Test
+    void deveCadastrarEBuscarAgencias() {
+        Agencia agencia = criarAgencia("ATIVO");
+        Mockito.when(repository.persist(agencia)).thenReturn(Uni.createFrom().item(agencia));
+        Mockito.when(repository.findAll()).thenReturn(panacheQuery);
+        Mockito.when(panacheQuery.list()).thenReturn(Uni.createFrom().item(List.of(agencia)));
+        Mockito.when(repository.findByCnpj("15130254000100")).thenReturn(Uni.createFrom().item(agencia));
+
+        service.cadastrar(agencia)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted();
+
+        List<Agencia> todas = service.buscarTodos()
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+        assertEquals(1, todas.size());
+
+        List<Agencia> stream = service.buscarTodosStream()
+                .subscribe().withSubscriber(AssertSubscriber.create(10))
+                .assertCompleted()
+                .getItems();
+        assertEquals(1, stream.size());
+
+        Agencia encontrada = service.buscarPorCnpj("15130254000100")
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+        assertEquals("Agencia BSB", encontrada.getNome());
+    }
+
+    @Test
+    void devePublicarEventoQuandoAlterarAgenciaExistente() {
+        Agencia agencia = criarAgencia("INATIVO");
+        Mockito.when(repository.update(Mockito.anyString(), Mockito.any(Object[].class)))
+                .thenReturn(Uni.createFrom().item(1));
+        Mockito.when(producer.enviarMensagemSmallRyeMutinyEmitter(agencia))
+                .thenReturn(Uni.createFrom().voidItem());
+
+        Integer atualizadas = service.alterar(agencia)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+
+        assertEquals(1, atualizadas);
+        Mockito.verify(producer).enviarMensagemSmallRyeMutinyEmitter(agencia);
+    }
+
+    @Test
+    void naoDevePublicarEventoQuandoNenhumRegistroForAlterado() {
+        Agencia agencia = criarAgencia("INATIVO");
+        Mockito.when(repository.update(Mockito.anyString(), Mockito.any(Object[].class)))
+                .thenReturn(Uni.createFrom().item(0));
+
+        Integer atualizadas = service.alterar(agencia)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+
+        assertEquals(0, atualizadas);
+        Mockito.verifyNoInteractions(producer);
+    }
+
+    private Agencia criarAgencia(String situacao) {
+        return new Agencia(1L, "Agencia BSB", "Asa Norte AGENCIA BSB", "15130254000100", situacao);
+    }
+}

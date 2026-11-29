@@ -1,0 +1,27 @@
+name: BankingValidation CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Java/BankingValidation/**"
+      - ".github/workflows/banking-validation-ci.yml"
+  pull_request:
+    paths:
+      - "Java/BankingValidation/**"
+      - ".github/workflows/banking-validation-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Test and package BankingValidation
+        working-directory: Java/BankingValidation
+        run: mvn -B test package
