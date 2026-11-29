@@ -32,11 +32,28 @@ services:
       QUARKUS_KAFKA_HOST: ${QUARKUS_KAFKA_HOST:host.docker.internal}
       QUARKUS_KAFKA_PORT: ${QUARKUS_KAFKA_PORT:9092}
       QUARKUS_SCHEMA_REGISTRY_URL: ${QUARKUS_SCHEMA_REGISTRY_URL:http://host.docker.internal:8081}
+      QUARKUS_REDIS_HOSTS: ${QUARKUS_REDIS_HOSTS:redis://redis:6379}
     ports:
       - "8080:8080"
     depends_on:
       postgres-db-alura-banking-service:
         condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: banking-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   prometheus:
     image: prom/prometheus
@@ -48,3 +65,4 @@ services:
 
 volumes:
   banking_postgres_data:
+  redis_data:

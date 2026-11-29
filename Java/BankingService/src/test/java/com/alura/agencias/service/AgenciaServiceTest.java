@@ -5,9 +5,12 @@ import com.alura.agencias.domain.Endereco;
 import com.alura.agencias.domain.http.AgenciaHttp;
 import com.alura.agencias.exception.AgenciaNaoAtivaOuNaoEncontradaException;
 import com.alura.agencias.repository.AgenciaRepository;
+import com.alura.agencias.service.cache.RedisCacheService;
 import com.alura.agencias.service.http.SituacaoCadastralHttpService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import io.smallrye.mutiny.Uni;
+import io.smallrye.mutiny.helpers.test.AssertSubscriber;
 import io.smallrye.mutiny.helpers.test.UniAssertSubscriber;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,13 +33,18 @@ class AgenciaServiceTest {
     @Mock
     AgenciaRepository agenciaRepository;
 
+    @Mock
+    RedisCacheService redisCacheService;
+
     private SimpleMeterRegistry meterRegistry;
+    private ObjectMapper objectMapper;
     private AgenciaService agenciaService;
 
     @BeforeEach
     void setUp() {
         meterRegistry = new SimpleMeterRegistry();
-        agenciaService = new AgenciaService(agenciaRepository, meterRegistry);
+        objectMapper = new ObjectMapper();
+        agenciaService = new AgenciaService(agenciaRepository, meterRegistry, redisCacheService, objectMapper);
         agenciaService.situacaoCadastralHttpService = situacaoCadastralHttpService;
     }
 
@@ -94,13 +102,86 @@ class AgenciaServiceTest {
     }
 
     @Test
-    void deveListarBuscarAlterarEDeletarAgencia() {
+    void deveBuscarPorIdNoCacheRedisQuandoPresente() throws Exception {
+        Agencia agencia = criarAgencia();
+        String json = objectMapper.writeValueAsString(agencia);
+        Mockito.when(redisCacheService.get("agencia_1")).thenReturn(Uni.createFrom().item(json));
+
+        Agencia resultado = agenciaService.buscarPorId(1L)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+
+        assertEquals("123", resultado.getCnpj());
+        Mockito.verify(agenciaRepository, Mockito.never()).findById(1L);
+        assertEquals(1.0, meterRegistry.counter("agencia_busca_cache_count").count());
+        assertEquals(1.0, meterRegistry.counter("agencia_cache_hit_count").count());
+    }
+
+    @Test
+    void deveBuscarNoBancoEPopularCacheQuandoCacheEstiverVazio() {
+        Agencia agencia = criarAgencia();
+        Mockito.when(redisCacheService.get("agencia_1")).thenReturn(Uni.createFrom().nullItem());
+        Mockito.when(agenciaRepository.findById(1L)).thenReturn(Uni.createFrom().item(agencia));
+        Mockito.when(redisCacheService.set(Mockito.eq("agencia_1"), Mockito.anyString(), Mockito.eq(3600)))
+                .thenReturn(Uni.createFrom().voidItem());
+
+        Agencia resultado = agenciaService.buscarPorId(1L)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+
+        assertEquals("123", resultado.getCnpj());
+        Mockito.verify(agenciaRepository).findById(1L);
+        Mockito.verify(redisCacheService).set(Mockito.eq("agencia_1"), Mockito.anyString(), Mockito.eq(3600));
+        assertEquals(1.0, meterRegistry.counter("agencia_busca_cache_count").count());
+        assertEquals(0.0, meterRegistry.counter("agencia_cache_hit_count").count());
+    }
+
+    @Test
+    void deveFazerFallbackParaBancoQuandoRedisFalhar() {
+        Agencia agencia = criarAgencia();
+        Mockito.when(redisCacheService.get("agencia_1"))
+                .thenReturn(Uni.createFrom().failure(new RuntimeException("Redis indisponivel")));
+        Mockito.when(agenciaRepository.findById(1L)).thenReturn(Uni.createFrom().item(agencia));
+        Mockito.when(redisCacheService.set(Mockito.eq("agencia_1"), Mockito.anyString(), Mockito.eq(3600)))
+                .thenReturn(Uni.createFrom().failure(new RuntimeException("Redis indisponivel")));
+
+        Agencia resultado = agenciaService.buscarPorId(1L)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted()
+                .getItem();
+
+        assertEquals("123", resultado.getCnpj());
+        Mockito.verify(agenciaRepository).findById(1L);
+    }
+
+    @Test
+    void deveEmitirAgenciasViaMultiStream() {
         Agencia agencia = criarAgencia();
         Mockito.when(agenciaRepository.listAll()).thenReturn(Uni.createFrom().item(List.of(agencia)));
+
+        List<Agencia> itens = agenciaService.listarComoStream()
+                .subscribe().withSubscriber(AssertSubscriber.create(10))
+                .assertCompleted()
+                .getItems();
+
+        assertEquals(1, itens.size());
+        assertEquals("123", itens.get(0).getCnpj());
+    }
+
+    @Test
+    void deveListarBuscarAlterarEDeletarComInvalidacaoDeCache() {
+        Agencia agencia = criarAgencia();
+        Mockito.when(agenciaRepository.listAll()).thenReturn(Uni.createFrom().item(List.of(agencia)));
+        Mockito.when(redisCacheService.get("agencia_1")).thenReturn(Uni.createFrom().nullItem());
         Mockito.when(agenciaRepository.findById(1L)).thenReturn(Uni.createFrom().item(agencia));
+        Mockito.when(redisCacheService.set(Mockito.eq("agencia_1"), Mockito.anyString(), Mockito.eq(3600)))
+                .thenReturn(Uni.createFrom().voidItem());
         Mockito.when(agenciaRepository.update(Mockito.anyString(), Mockito.any(Object[].class)))
                 .thenReturn(Uni.createFrom().item(1));
         Mockito.when(agenciaRepository.deleteById(1L)).thenReturn(Uni.createFrom().item(true));
+        Mockito.when(redisCacheService.del("agencia_1")).thenReturn(Uni.createFrom().voidItem());
 
         List<Agencia> todas = agenciaService.listarTodas()
                 .subscribe().withSubscriber(UniAssertSubscriber.create())
@@ -125,6 +206,8 @@ class AgenciaServiceTest {
                 .assertCompleted()
                 .getItem();
         assertTrue(deletado);
+
+        Mockito.verify(redisCacheService, Mockito.times(2)).del("agencia_1");
     }
 
     private Agencia criarAgencia() {

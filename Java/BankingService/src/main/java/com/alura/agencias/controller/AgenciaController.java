@@ -3,10 +3,12 @@ package com.alura.agencias.controller;
 import com.alura.agencias.domain.Agencia;
 import com.alura.agencias.service.AgenciaService;
 import io.smallrye.common.annotation.NonBlocking;
+import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.UriInfo;
 import org.jboss.resteasy.reactive.RestResponse;
 
@@ -32,6 +34,14 @@ public class AgenciaController {
     @NonBlocking
     public Uni<RestResponse<List<Agencia>>> listarTodas() {
         return this.agenciaService.listarTodas().map(RestResponse::ok);
+    }
+
+    @GET
+    @Path("/stream")
+    @Produces(MediaType.SERVER_SENT_EVENTS)
+    @NonBlocking
+    public Multi<Agencia> listarComoStream() {
+        return this.agenciaService.listarComoStream();
     }
 
     @GET

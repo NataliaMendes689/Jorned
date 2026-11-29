@@ -7,15 +7,22 @@ import com.alura.agencias.service.AgenciaService;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
+import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @QuarkusTest
 class AgenciaControllerTest {
@@ -130,6 +137,37 @@ class AgenciaControllerTest {
                 .when().delete("/agencias/999")
                 .then()
                 .statusCode(404);
+    }
+
+    @Test
+    void deveTransmitirAgenciasViaStreamSse() {
+        Mockito.when(agenciaService.listarComoStream())
+                .thenReturn(Multi.createFrom().item(criarAgencia()));
+
+        given()
+                .when().get("/agencias/stream")
+                .then()
+                .statusCode(200)
+                .body(containsString("12345678000199"));
+    }
+
+    @Test
+    void deveProcessarRequisicoesSimultaneasSemBloqueio() {
+        Mockito.when(agenciaService.listarTodas())
+                .thenAnswer(inv -> Uni.createFrom().item(List.of(criarAgencia())));
+
+        try (ExecutorService pool = Executors.newFixedThreadPool(10)) {
+            List<CompletableFuture<Integer>> chamadas = new ArrayList<>();
+            for (int i = 0; i < 20; i++) {
+                chamadas.add(CompletableFuture.supplyAsync(
+                        () -> given().when().get("/agencias").statusCode(),
+                        pool
+                ));
+            }
+            for (CompletableFuture<Integer> chamada : chamadas) {
+                assertEquals(200, chamada.join());
+            }
+        }
     }
 
     @Test
