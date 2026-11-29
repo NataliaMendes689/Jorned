@@ -1,0 +1,58 @@
+name: Go Integracao Continua CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Go/IntegracaoContinua/**"
+      - ".github/workflows/go-integracao-continua-ci.yml"
+  pull_request:
+    paths:
+      - "Go/IntegracaoContinua/**"
+      - ".github/workflows/go-integracao-continua-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: root
+          POSTGRES_PASSWORD: root
+          POSTGRES_DB: root
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U root -d root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      DB_HOST: localhost
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: root
+      DB_PORT: 5432
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache-dependency-path: Go/IntegracaoContinua/go.sum
+      - name: Run go vet
+        working-directory: Go/IntegracaoContinua
+        run: go vet ./...
+      - name: Run tests
+        working-directory: Go/IntegracaoContinua
+        run: go test -v ./...
+      - name: Build binary
+        working-directory: Go/IntegracaoContinua
+        run: mkdir -p bin && go build -o bin/api-go-gin main.go
+      - name: Upload compiled binary
+        uses: actions/upload-artifact@v7
+        with:
+          name: go-api-alunos
+          path: Go/IntegracaoContinua/bin/api-go-gin
