@@ -5,7 +5,9 @@ import br.com.alura.messaging.InativarAgenciaProducer;
 import br.com.alura.repository.SituacaoCadastralRepository;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.StatusCode;
 import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Scope;
 import io.quarkus.hibernate.reactive.panache.common.WithSession;
 import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.quarkus.logging.Log;
@@ -75,10 +77,18 @@ public class SituacaoCadastralService {
                 .call(atualizadas -> (atualizadas != null && atualizadas > 0)
                         ? producer.enviarMensagemSmallRyeMutinyEmitter(agencia)
                         : Uni.createFrom().voidItem())
-                .invoke(atualizadas -> registrarMetricasETraceAlteracao(agencia, atualizadas, span))
+                .invoke(atualizadas -> {
+                    try (Scope ignored = span.makeCurrent()) {
+                        registrarMetricasETraceAlteracao(agencia, atualizadas, span);
+                    }
+                })
                 .onFailure().invoke(ex -> {
-                    span.recordException(ex);
-                    Log.errorf(ex, "Erro ao alterar situacao cadastral CNPJ=%s", agencia.getCnpj());
+                    try (Scope ignored = span.makeCurrent()) {
+                        String message = ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName();
+                        span.setStatus(StatusCode.ERROR, message);
+                        span.recordException(ex);
+                        Log.errorf(ex, "Erro ao alterar situacao cadastral CNPJ=%s", agencia.getCnpj());
+                    }
                 })
                 .eventually((Runnable) span::end);
     }
@@ -88,6 +98,7 @@ public class SituacaoCadastralService {
         span.setAttribute("agencia.registros_atualizados", registros);
         if (registros == 0) {
             meterRegistry.counter("situacao_cadastral_nao_encontrada_count").increment();
+            span.addEvent("situacao_cadastral.nao_encontrada");
             Log.warnf("Agencia CNPJ=%s nao encontrada para alteracao de situacao", agencia.getCnpj());
             return;
         }
@@ -95,6 +106,7 @@ public class SituacaoCadastralService {
         if ("INATIVO".equalsIgnoreCase(agencia.getSituacaoCadastral())) {
             meterRegistry.counter("situacao_cadastral_inativada_count").increment();
         }
+        span.addEvent("situacao_cadastral.atualizada");
         Log.infof("Situacao cadastral CNPJ=%s atualizada (%d registros)", agencia.getCnpj(), registros);
     }
 }
