@@ -49,3 +49,12 @@ mvn -B package -Pnative -DskipTests
 # Via container Docker sem GraalVM local:
 mvn -B package -Pnative -Dquarkus.native.container-build=true -DskipTests
 ```
+
+## Profiling (VisualVM, Java Flight Recorder & JDK Mission Control)
+
+- **Evento JFR de negócio ([`AgenciaJfrEvent`](src/main/java/com/alura/agencias/observability/AgenciaJfrEvent.java)):** grava `com.alura.banking.AgenciaOperation` (categoria `BankingService / Business`) sem overhead de stack trace, capturando operação, CNPJ/ID, `cacheHit`, `outcome`, `errorType` e thread de execução em [`AgenciaService`](src/main/java/com/alura/agencias/service/AgenciaService.java).
+- **Testes automatizados de profiling:** [`JfrProfilingTest`](src/test/java/com/alura/agencias/profiling/JfrProfilingTest.java) e [`AgenciaProfilingTest`](src/test/java/com/alura/agencias/profiling/AgenciaProfilingTest.java) executam rajadas concorrentes gravando `.jfr` em `target/profiling/` e validando eventos JFR reais da JVM e da aplicação.
+- **Scripts de execução e captura sob demanda:**
+  - Startup produtivo com JFR + log de GC (e `-EnableJmx` opcional para VisualVM/JMC): [`start-with-jfr.ps1`](profiling/start-with-jfr.ps1) / [`start-with-jfr.sh`](profiling/start-with-jfr.sh).
+  - Gravação dinâmica via `jcmd JFR.start`, `jstat -gcutil`, `Thread.print` e relatórios `jfr view`: [`profile-jfr.ps1`](profiling/profile-jfr.ps1) / [`profile-jfr.sh`](profiling/profile-jfr.sh).
+- **Relatório e diagnóstico completo:** veja métricas reais medidas no JDK 21, passo a passo para **VisualVM**, **JDK Mission Control** (*Flame Graphs*, *TLAB Allocations*, *Thread Contention*) e insights de gargalos em [`profiling/PROFILING_REPORT.md`](profiling/PROFILING_REPORT.md).

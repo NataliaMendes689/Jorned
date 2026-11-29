@@ -34,6 +34,7 @@ services:
       QUARKUS_SCHEMA_REGISTRY_URL: ${QUARKUS_SCHEMA_REGISTRY_URL:http://host.docker.internal:8081}
       QUARKUS_REDIS_HOSTS: ${QUARKUS_REDIS_HOSTS:redis://redis:6379}
       QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      JAVA_OPTS_APPEND: "-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager ${JAVA_PROFILING_OPTS:-}"
     ports:
       - "8080:8080"
     depends_on:

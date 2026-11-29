@@ -66,8 +66,10 @@ employer-specific system names, topology and deployment details.
   RESTEasy Reactive exception mapping, GraalVM Native Image (AoT) readiness
   (`@RegisterForReflection`, `@JsonCreator`, build-time Avro initialization), full
   observability (`quarkus-logging-json`, `X-Correlation-Id`/MDC, OpenTelemetry tracing ->
-  OTEL Collector/Jaeger, Micrometer/Prometheus `/metrics`, Loki & Grafana), OpenAPI
-  (`/api-docs`), SmallRye Health (`/q/health`), and Mutiny/RestAssured concurrency tests. See
+  OTEL Collector/Jaeger, Micrometer/Prometheus `/metrics`, Loki & Grafana), profiling com
+  **VisualVM**, **Java Flight Recorder (JFR)** (`AgenciaJfrEvent`, scripts de captura e
+  [`PROFILING_REPORT.md`](Java/BankingService/profiling/PROFILING_REPORT.md)) e **JDK Mission Control**,
+  OpenAPI (`/api-docs`), SmallRye Health (`/q/health`), and Mutiny/RestAssured concurrency tests. See
   its [README](Java/BankingService/README.md).
 - [`BankingValidation`](Java/BankingValidation/) — Java 21 and Quarkus 3.15 reactive
   situational-status service integrated with `BankingService`, using Hibernate Reactive

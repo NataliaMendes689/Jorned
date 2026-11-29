@@ -34,3 +34,14 @@ mvn -B package -Pnative -DskipTests
 # Via container Docker sem GraalVM local:
 mvn -B package -Pnative -Dquarkus.native.container-build=true -DskipTests
 ```
+
+## Profiling (VisualVM, Java Flight Recorder & JMC)
+
+Para monitorar CPU, Heap, Threads e GC no VisualVM ou coletar gravações `.jfr` para análise no JDK Mission Control (seguindo o mesmo roteiro documentado em [`BankingService/profiling/PROFILING_REPORT.md`](../BankingService/profiling/PROFILING_REPORT.md)):
+
+```powershell
+mvn -B package -DskipTests
+java -XX:StartFlightRecording=name=banking-validation,settings=default,disk=true,maxsize=100m,dumponexit=true,filename=banking-validation.jfr `
+     -Djava.util.logging.manager=org.jboss.logmanager.LogManager `
+     -jar target\quarkus-app\quarkus-run.jar
+```

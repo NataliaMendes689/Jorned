@@ -4,6 +4,7 @@ import com.alura.agencias.domain.Agencia;
 import com.alura.agencias.domain.http.AgenciaHttp;
 import com.alura.agencias.domain.http.SituacaoCadastral;
 import com.alura.agencias.exception.AgenciaNaoAtivaOuNaoEncontradaException;
+import com.alura.agencias.observability.AgenciaJfrEvent;
 import com.alura.agencias.repository.AgenciaRepository;
 import com.alura.agencias.service.cache.RedisCacheService;
 import com.alura.agencias.service.http.SituacaoCadastralHttpService;
@@ -58,6 +59,10 @@ public class AgenciaService {
         Span span = tracer.spanBuilder("cadastrarAgencia")
                 .setAttribute("agencia.cnpj", agencia.getCnpj())
                 .startSpan();
+        AgenciaJfrEvent jfrEvent = new AgenciaJfrEvent();
+        jfrEvent.operation = "cadastrar";
+        jfrEvent.cnpj = agencia.getCnpj();
+        jfrEvent.begin();
         Log.debugf("Iniciando cadastro da agencia CNPJ=%s", agencia.getCnpj());
 
         return situacaoCadastralHttpService.buscarPorCnpj(agencia.getCnpj())
@@ -76,8 +81,16 @@ public class AgenciaService {
                 })
                 .onItem().transformToUni(agenciaHttp ->
                         persistirSeAtiva(agenciaHttp, agencia, naoAdicionadaCounter, span))
-                .onFailure().invoke(ex -> registrarErroNoSpan(span, ex, "Erro ao cadastrar agencia CNPJ=%s", agencia.getCnpj()))
-                .eventually((Runnable) span::end);
+                .invoke(() -> jfrEvent.outcome = "SUCCESS")
+                .onFailure().invoke(ex -> {
+                    jfrEvent.outcome = "ERROR";
+                    jfrEvent.errorType = ex.getClass().getSimpleName();
+                    registrarErroNoSpan(span, ex, "Erro ao cadastrar agencia CNPJ=%s", agencia.getCnpj());
+                })
+                .eventually(() -> {
+                    jfrEvent.finish("CANCELLED");
+                    span.end();
+                });
     }
 
     private Uni<Void> persistirSeAtiva(
@@ -118,10 +131,15 @@ public class AgenciaService {
         Span span = tracer.spanBuilder("buscarAgenciaPorId")
                 .setAttribute("agencia.id", id != null ? id : -1L)
                 .startSpan();
+        AgenciaJfrEvent jfrEvent = new AgenciaJfrEvent();
+        jfrEvent.operation = "buscarPorId";
+        jfrEvent.agenciaId = id != null ? id : -1L;
+        jfrEvent.begin();
 
         return buscarNoCache(key)
                 .invoke(cached -> {
                     if (cached != null) {
+                        jfrEvent.cacheHit = true;
                         try (Scope ignored = span.makeCurrent()) {
                             span.setAttribute("cache.hit", true);
                             span.addEvent("cache.hit");
@@ -129,14 +147,23 @@ public class AgenciaService {
                     }
                 })
                 .onItem().ifNull().switchTo(() -> {
+                    jfrEvent.cacheHit = false;
                     try (Scope ignored = span.makeCurrent()) {
                         span.setAttribute("cache.hit", false);
                         span.addEvent("cache.miss");
                     }
                     return buscarNoBanco(key, id);
                 })
-                .onFailure().invoke(ex -> registrarErroNoSpan(span, ex, "Erro ao buscar agencia id=%s", id))
-                .eventually((Runnable) span::end);
+                .invoke(ignored -> jfrEvent.outcome = "SUCCESS")
+                .onFailure().invoke(ex -> {
+                    jfrEvent.outcome = "ERROR";
+                    jfrEvent.errorType = ex.getClass().getSimpleName();
+                    registrarErroNoSpan(span, ex, "Erro ao buscar agencia id=%s", id);
+                })
+                .eventually(() -> {
+                    jfrEvent.finish("CANCELLED");
+                    span.end();
+                });
     }
 
     private Uni<Agencia> buscarNoCache(String key) {
