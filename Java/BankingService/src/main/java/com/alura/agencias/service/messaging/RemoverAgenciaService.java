@@ -3,6 +3,7 @@ package com.alura.agencias.service.messaging;
 import br.com.alura.Agencia;
 import com.alura.agencias.domain.messaging.AgenciaMessage;
 import com.alura.agencias.repository.AgenciaRepository;
+import com.alura.agencias.service.cache.RedisCacheService;
 import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.quarkus.logging.Log;
 import io.smallrye.mutiny.Uni;
@@ -13,9 +14,11 @@ import org.eclipse.microprofile.reactive.messaging.Incoming;
 public class RemoverAgenciaService {
 
     private final AgenciaRepository agenciaRepository;
+    private final RedisCacheService redisCacheService;
 
-    public RemoverAgenciaService(AgenciaRepository agenciaRepository) {
+    public RemoverAgenciaService(AgenciaRepository agenciaRepository, RedisCacheService redisCacheService) {
         this.agenciaRepository = agenciaRepository;
+        this.redisCacheService = redisCacheService;
     }
 
     @WithTransaction
@@ -40,7 +43,13 @@ public class RemoverAgenciaService {
                         Log.infof("Agencia cnpj=%s nao encontrada para remocao", agenciaMessage.getCnpj());
                         return Uni.createFrom().voidItem();
                     }
-                    return agenciaRepository.deleteById(agencia.getId()).replaceWithVoid();
+                    Long agenciaId = agencia.getId();
+                    return agenciaRepository.deleteById(agenciaId)
+                            .call(deletado -> Boolean.TRUE.equals(deletado) && agenciaId != null
+                                    ? redisCacheService.del(RedisCacheService.agenciaKey(agenciaId))
+                                            .onFailure().recoverWithNull()
+                                    : Uni.createFrom().voidItem())
+                            .replaceWithVoid();
                 });
     }
 }

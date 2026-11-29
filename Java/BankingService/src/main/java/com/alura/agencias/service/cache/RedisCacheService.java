@@ -15,6 +15,10 @@ public class RedisCacheService {
         this.redisClient = redisClient;
     }
 
+    public static String agenciaKey(Long id) {
+        return "agencia_" + id;
+    }
+
     public Uni<Void> set(String key, String value, int ttlSeconds) {
         return redisClient.send(Request.cmd(Command.SETEX).arg(key).arg(ttlSeconds).arg(value))
                 .replaceWithVoid();

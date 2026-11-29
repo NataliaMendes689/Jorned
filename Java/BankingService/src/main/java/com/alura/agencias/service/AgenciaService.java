@@ -23,7 +23,6 @@ import java.util.List;
 @ApplicationScoped
 public class AgenciaService {
 
-    private static final String CACHE_PREFIX = "agencia_";
     private static final int CACHE_TTL_SECONDS = 3600;
 
     private final AgenciaRepository agenciaRepository;
@@ -85,7 +84,7 @@ public class AgenciaService {
 
     @WithSession
     public Uni<Agencia> buscarPorId(Long id) {
-        String key = CACHE_PREFIX + id;
+        String key = RedisCacheService.agenciaKey(id);
         return buscarNoCache(key)
                 .onItem().ifNull().switchTo(() -> buscarNoBanco(key, id));
     }
@@ -127,7 +126,7 @@ public class AgenciaService {
         if (id == null) {
             return Uni.createFrom().voidItem();
         }
-        return redisCacheService.del(CACHE_PREFIX + id)
+        return redisCacheService.del(RedisCacheService.agenciaKey(id))
                 .onFailure().recoverWithNull();
     }
 
