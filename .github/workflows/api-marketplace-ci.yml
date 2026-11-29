@@ -1,0 +1,63 @@
+name: ApiMarketPlace CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Java/ApiMarketPlace/**"
+      - ".github/workflows/api-marketplace-ci.yml"
+  pull_request:
+    paths:
+      - "Java/ApiMarketPlace/**"
+      - ".github/workflows/api-marketplace-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run unit and slice tests
+        working-directory: Java/ApiMarketPlace
+        run: mvn -B test
+      - name: Run Testcontainers integration tests
+        working-directory: Java/ApiMarketPlace
+        run: mvn -B test -DintegrationTests=true
+      - name: Package application skipping redundant tests
+        working-directory: Java/ApiMarketPlace
+        run: mvn -B package -DskipTests
+      - name: Upload application JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-market-place-jar
+          path: Java/ApiMarketPlace/application/target/api-market-place.application-0.0.1-SNAPSHOT.jar
+
+  docker-publish:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download application JAR
+        uses: actions/download-artifact@v8
+        with:
+          name: api-market-place-jar
+          path: Java/ApiMarketPlace/application/target
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and push Docker image to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "Docker Hub secrets not configured; skipping publish."
+            exit 0
+          fi
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker build -t "$DOCKERHUB_USERNAME/api-market-place:latest" -f Java/ApiMarketPlace/Dockerfile Java/ApiMarketPlace
+          docker push "$DOCKERHUB_USERNAME/api-market-place:latest"
