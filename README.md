@@ -69,6 +69,11 @@ employer-specific system names, topology and deployment details.
   </tr>
 </table>
 
+<p align="center">
+  <a href=".NET/DIO/Estacionamento/"><img src="docs/capas/13-estacionamento-dotnet.png" width="49%" alt="Estacionamento .NET" /></a><br/>
+  <b>Estacionamento .NET</b> — C#, .NET 10, Mercosul Plates, Pricing Policies &amp; xUnit
+</p>
+
 ## Repository structure
 
 ### `.NET`
@@ -76,8 +81,10 @@ employer-specific system names, topology and deployment details.
 - [`Alura`](.NET/Alura/) — course projects, including `Carreira`, `PetShop`,
   `ScreenSound`, `VideoFlix` and `AluraFilmes`. The [Carreira README](.NET/Alura/Carreira/README.md)
   documents the CursosOnline API.
-- [`DIO`](.NET/DIO/) — C# study projects and examples. See the
-  [examples guide](.NET/DIO/Examples/README.md).
+- [`DIO`](.NET/DIO/) — C# study examples ([examples guide](.NET/DIO/Examples/README.md)) and
+  [`Estacionamento`](.NET/DIO/Estacionamento/README.md) (DIO parking challenge + layered
+  `.NET 10` rewrite in `melhorando-repos/` with Mercosul/legacy plate validation, pricing
+  strategies, JSON persistence and 17 xUnit tests).
 
 ### `Java`
 
@@ -199,6 +206,9 @@ Each project has its own requirements and run instructions:
   ([`Go/IntegracaoContinua/README.md`](Go/IntegracaoContinua/README.md)).
 - **.NET CursosOnline API:** follow the setup and configuration steps in
   [`.NET/Alura/Carreira/README.md`](.NET/Alura/Carreira/README.md).
+- **.NET DIO `Estacionamento`:** run `dotnet run --project .NET/DIO/Estacionamento/DesafioFundamentos/DesafioFundamentos.csproj`
+  for the challenge submission, or `dotnet test .NET/DIO/Estacionamento/melhorando-repos/ParkingSystem.slnx -c Release`
+  for the layered `.NET 10` version ([`.NET/DIO/Estacionamento/README.md`](.NET/DIO/Estacionamento/README.md)).
 - **`melhorando-repos/` (JS, Java POO, SQL & MCIO IaC):**
   - JS (`Lógica de Programação - JavaScript/melhorando-repos`): `npm test`
   - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`

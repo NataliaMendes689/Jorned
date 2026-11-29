@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ParkingSystem.Domain/ParkingSystem.Domain.csproj" />
+    <Project Path="src/ParkingSystem.Application/ParkingSystem.Application.csproj" />
+    <Project Path="src/ParkingSystem.Cli/ParkingSystem.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ParkingSystem.Tests/ParkingSystem.Tests.csproj" />
+  </Folder>
+</Solution>

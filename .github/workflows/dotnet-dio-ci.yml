@@ -1,0 +1,32 @@
+name: DotNet DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".NET/DIO/**"
+      - ".github/workflows/dotnet-dio-ci.yml"
+  pull_request:
+    paths:
+      - ".NET/DIO/**"
+      - ".github/workflows/dotnet-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build DIO examples project
+        run: dotnet build ".NET/DIO/.NET Projects.csproj" -c Release
+      - name: Build Estacionamento first delivery
+        run: dotnet build ".NET/DIO/Estacionamento/DesafioFundamentos/DesafioFundamentos.csproj" -c Release
+      - name: Restore, build with warnaserror, and test ParkingSystem
+        working-directory: .NET/DIO/Estacionamento/melhorando-repos
+        run: |
+          dotnet restore ParkingSystem.slnx
+          dotnet build ParkingSystem.slnx -c Release --no-restore -warnaserror
+          dotnet test ParkingSystem.slnx -c Release --no-build --verbosity normal
