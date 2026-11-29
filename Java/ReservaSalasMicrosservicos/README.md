@@ -1,5 +1,7 @@
 # ReservaSalas Microsserviços — Checkpoint Back-End Java (Nível 2)
 
+![ReservaSalas](../../docs/capas/02-reservasalas-microservices.png)
+
 Evolução do projeto de **Reserva de Salas** para uma arquitetura de microsserviços em **Java 21** e **Spring Boot 3.4.6**, cobrindo as 6 etapas do desafio do Nível 2 da Carreira Back-End Java:
 
 ```mermaid

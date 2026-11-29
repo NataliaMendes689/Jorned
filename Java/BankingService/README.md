@@ -1,5 +1,7 @@
 # BankingService — Quarkus Reativo, Redis, Kafka + Avro, Multi SSE e Observabilidade
 
+![Banking Ecosystem](../../docs/capas/01-banking-ecosystem-quarkus.png)
+
 Serviço reativo não bloqueante em **Java 21** e **Quarkus 3.15.1** (`RESTEasy Reactive`, `Hibernate Reactive Panache`, `PostgreSQL`, `Vert.x Mutiny Redis Client`, `SmallRye Kafka` com schema **Avro** / Confluent Schema Registry, `Micrometer/Prometheus`, `OpenAPI` e `SmallRye Health`), integrando com o serviço [`BankingValidation`](../BankingValidation/).
 
 ## Principais funcionalidades e melhorias

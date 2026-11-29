@@ -1,5 +1,7 @@
 # AluraFood — Microsserviços com Service Discovery, API Gateway, OpenFeign, Circuit Breaker, Mensageria RabbitMQ e AWS CDK
 
+![AluraFood](../../docs/capas/03-alurafood-spring-cloud-aws.png)
+
 Ecossistema completo de microsserviços em **Spring Boot (2.6.7 / 2.7.3)** e **Spring Cloud 2021.0.2**, com mensageria assíncrona via **RabbitMQ** e infraestrutura como código em **AWS CDK v2 (Java 21)**:
 
 - [`server`](server/) — **Eureka Discovery Server** (`@EnableEurekaServer`) na porta `8081`.

@@ -1,5 +1,7 @@
 # API de Alunos em Go (Gin + GORM + PostgreSQL + Integração Contínua)
 
+![Go Alunos API](../../docs/capas/07-go-alunos-ci.png)
+
 API REST e páginas HTML construídas em **Go 1.22** com **Gin** e **GORM/PostgreSQL**, evoluída a partir da base `3983-integracao-continua-main` com correções de status HTTP, tratamento de erros, `healthcheck`, `Dockerfile` multi-stage e pipeline CI completo.
 
 ## Principais melhorias aplicadas

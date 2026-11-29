@@ -24,6 +24,51 @@ supporting services, working with:
 This overview describes general engineering experience and intentionally omits
 employer-specific system names, topology and deployment details.
 
+## Featured Projects
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Java/BankingService/"><img src="docs/capas/01-banking-ecosystem-quarkus.png" width="100%" alt="Banking Ecosystem" /></a><br/>
+      <b>Banking Ecosystem</b> — Quarkus, Kafka Avro, Redis, OpenTelemetry &amp; JFR
+    </td>
+    <td width="50%" align="center">
+      <a href="Java/ReservaSalasMicrosservicos/"><img src="docs/capas/02-reservasalas-microservices.png" width="100%" alt="ReservaSalas Microsserviços" /></a><br/>
+      <b>ReservaSalas</b> — Spring Boot, JWT/2FA, RabbitMQ, Kafka &amp; K8s
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Java/AluraFood/"><img src="docs/capas/03-alurafood-spring-cloud-aws.png" width="100%" alt="AluraFood" /></a><br/>
+      <b>AluraFood</b> — Spring Cloud, RabbitMQ DLQ &amp; AWS CDK
+    </td>
+    <td width="50%" align="center">
+      <a href="Java/ForumHub/"><img src="docs/capas/04-forumhub-spring-security.png" width="100%" alt="ForumHub API" /></a><br/>
+      <b>ForumHub API</b> — Spring Security, OAuth2, JWT &amp; 2FA
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href=".NET/Alura/Carreira/"><img src="docs/capas/05-cursosonline-dotnet.png" width="100%" alt="CursosOnline API" /></a><br/>
+      <b>CursosOnline API</b> — C#, .NET, EF Core &amp; Docker
+    </td>
+    <td width="50%" align="center">
+      <a href="Java/ApiMarketPlace/"><img src="docs/capas/06-apimarketplace-hexagonal.png" width="100%" alt="ApiMarketPlace" /></a><br/>
+      <b>ApiMarketPlace</b> — Hexagonal Architecture, MapStruct &amp; Testcontainers
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Go/IntegracaoContinua/"><img src="docs/capas/07-go-alunos-ci.png" width="100%" alt="Go Alunos API" /></a><br/>
+      <b>Go Alunos API</b> — Go 1.22, Gin, GORM, PostgreSQL &amp; CI
+    </td>
+    <td width="50%" align="center">
+      <a href="SQL/melhorando-repos/"><img src="docs/capas/11-sql-3fn-analytics.png" width="100%" alt="SQL 3FN Analytics" /></a><br/>
+      <b>SQL 3FN Analytics</b> — Normalized 3NF, CTEs &amp; Window Functions
+    </td>
+  </tr>
+</table>
+
 ## Repository structure
 
 ### `.NET`

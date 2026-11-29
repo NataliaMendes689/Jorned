@@ -1,5 +1,7 @@
 # ApiMarketPlace — Arquitetura Hexagonal, Mappers (MapStruct) e Testes em Java
 
+![ApiMarketPlace](../../docs/capas/06-apimarketplace-hexagonal.png)
+
 API multi-módulo em **Java 21** e **Spring Boot 3.4.6** para cadastro e consulta de produtos no marketplace, estruturada em **Arquitetura Limpa / Hexagonal** com foco em testes unitários, de mapeamento, de camada web/persistência e de integração.
 
 ## Estrutura de Módulos

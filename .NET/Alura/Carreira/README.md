@@ -1,5 +1,7 @@
 # CursosOnline.Api
 
+![CursosOnline API](../../../docs/capas/05-cursosonline-dotnet.png)
+
 API REST para gerenciamento de uma plataforma de cursos online: cursos, estudantes e matrículas, com autenticação por JWT e controle de acesso por papéis.
 
 Projeto do desafio prático de backend .NET (Alura).
