@@ -43,8 +43,8 @@ employer-specific system names, topology and deployment details.
       <b>AluraFood</b> — Spring Cloud, RabbitMQ DLQ &amp; AWS CDK
     </td>
     <td width="50%" align="center">
-      <a href="Java/ForumHub/"><img src="docs/capas/04-forumhub-spring-security.png" width="100%" alt="ForumHub API" /></a><br/>
-      <b>ForumHub API</b> — Spring Security, OAuth2, JWT &amp; 2FA
+      <a href="Java/ApiMarketPlace/"><img src="docs/capas/06-apimarketplace-hexagonal.png" width="100%" alt="ApiMarketPlace" /></a><br/>
+      <b>ApiMarketPlace</b> — Hexagonal Architecture, MapStruct &amp; Testcontainers
     </td>
   </tr>
   <tr>
@@ -53,25 +53,25 @@ employer-specific system names, topology and deployment details.
       <b>CursosOnline API</b> — C#, .NET, EF Core &amp; Docker
     </td>
     <td width="50%" align="center">
-      <a href="Java/ApiMarketPlace/"><img src="docs/capas/06-apimarketplace-hexagonal.png" width="100%" alt="ApiMarketPlace" /></a><br/>
-      <b>ApiMarketPlace</b> — Hexagonal Architecture, MapStruct &amp; Testcontainers
+      <a href="Java/ForumHub/"><img src="docs/capas/04-forumhub-spring-security.png" width="100%" alt="ForumHub API" /></a><br/>
+      <b>ForumHub API</b> — Spring Security, OAuth2, JWT &amp; 2FA
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="Go/IntegracaoContinua/"><img src="docs/capas/07-go-alunos-ci.png" width="100%" alt="Go Alunos API" /></a><br/>
-      <b>Go Alunos API</b> — Go 1.22, Gin, GORM, PostgreSQL &amp; CI
+      <a href=".NET/DIO/Estacionamento/"><img src="docs/capas/13-estacionamento-dotnet.png" width="100%" alt="Estacionamento .NET" /></a><br/>
+      <b>Estacionamento .NET 10</b> — Mercosul Plates, Pricing Policies &amp; xUnit
     </td>
     <td width="50%" align="center">
-      <a href="SQL/melhorando-repos/"><img src="docs/capas/11-sql-3fn-analytics.png" width="100%" alt="SQL 3FN Analytics" /></a><br/>
-      <b>SQL 3FN Analytics</b> — Normalized 3NF, CTEs &amp; Window Functions
+      <a href="Go/IntegracaoContinua/"><img src="docs/capas/07-go-alunos-ci.png" width="100%" alt="Go Alunos API" /></a><br/>
+      <b>Go Alunos API</b> — Go 1.22, Gin, GORM, PostgreSQL &amp; CI
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <a href=".NET/DIO/Estacionamento/"><img src="docs/capas/13-estacionamento-dotnet.png" width="49%" alt="Estacionamento .NET" /></a><br/>
-  <b>Estacionamento .NET</b> — C#, .NET 10, Mercosul Plates, Pricing Policies &amp; xUnit
+  <a href="SQL/melhorando-repos/"><img src="docs/capas/11-sql-3fn-analytics.png" width="49%" alt="SQL 3FN Analytics" /></a><br/>
+  <b>SQL 3FN Analytics</b> — Normalized 3NF, CTEs &amp; Window Functions
 </p>
 
 ## Repository structure
