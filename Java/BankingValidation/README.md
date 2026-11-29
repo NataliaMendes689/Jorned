@@ -15,3 +15,16 @@ Serviço reativo complementar ao [`BankingService`](../BankingService/), desenvo
 ```powershell
 mvn -B clean test package
 ```
+
+## Imagem Nativa (GraalVM / AoT)
+
+- **Registro explícito e construtor público:** [`Agencia`](src/main/java/br/com/alura/domain/Agencia.java) anotada com `@RegisterForReflection` e construtor público sem argumentos.
+- **Inicialização em build-time (AoT) para Avro/Schema Registry:** `quarkus.native.additional-build-args` em [`application.properties`](src/main/resources/application.properties) com `--initialize-at-build-time` para `ReflectData`, `ReflectData$AllowNull`, `ProcessHandleImpl` e `AvroSchemaUtils`.
+
+```powershell
+# Com GraalVM instalado localmente:
+mvn -B package -Pnative -DskipTests
+
+# Via container Docker sem GraalVM local:
+mvn -B package -Pnative -Dquarkus.native.container-build=true -DskipTests
+```

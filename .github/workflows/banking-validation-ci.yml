@@ -11,6 +11,12 @@ on:
       - "Java/BankingValidation/**"
       - ".github/workflows/banking-validation-ci.yml"
   workflow_dispatch:
+    inputs:
+      build_native:
+        description: "Compilar imagem nativa GraalVM AoT (-Pnative)"
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   build-and-test:
@@ -25,3 +31,19 @@ jobs:
       - name: Test and package BankingValidation
         working-directory: Java/BankingValidation
         run: mvn -B test package
+
+  native-build:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_native == true }}
+    needs: [build-and-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: "21"
+          distribution: "graalvm"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: "maven"
+      - name: Build GraalVM Native executable
+        working-directory: Java/BankingValidation
+        run: mvn -B package -Pnative -DskipTests
