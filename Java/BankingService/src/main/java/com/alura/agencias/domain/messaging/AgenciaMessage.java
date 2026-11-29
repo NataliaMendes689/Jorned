@@ -1,5 +1,8 @@
 package com.alura.agencias.domain.messaging;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+@RegisterForReflection
 public class AgenciaMessage {
 
     public AgenciaMessage() {

@@ -1,8 +1,19 @@
 package com.alura.agencias.domain.http;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+@RegisterForReflection
 public class AgenciaHttp {
 
-    public AgenciaHttp(String nome, String razaoSocial, String cnpj, String situacaoCadastral) {
+    @JsonCreator
+    public AgenciaHttp(
+            @JsonProperty("nome") String nome,
+            @JsonProperty("razaoSocial") String razaoSocial,
+            @JsonProperty("cnpj") String cnpj,
+            @JsonProperty("situacaoCadastral") String situacaoCadastral
+    ) {
         this.nome = nome;
         this.razaoSocial = razaoSocial;
         this.cnpj = cnpj;
@@ -30,4 +41,3 @@ public class AgenciaHttp {
         return situacaoCadastral;
     }
 }
-

@@ -1,5 +1,6 @@
 package com.alura.agencias.domain;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,9 +9,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
+@RegisterForReflection
 public class Endereco {
 
-    Endereco() {
+    public Endereco() {
     }
 
     public Endereco(Long id, String rua, String logradouro, String complemento, Integer numero) {

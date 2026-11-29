@@ -16,3 +16,29 @@ Serviço reativo não bloqueante em **Java 21** e **Quarkus 3.15.1** (`RESTEasy 
 ```powershell
 mvn -B clean test package
 ```
+
+## Imagem Nativa (GraalVM / AoT) vs JVM (JIT)
+
+| Aspecto | JVM Tradicional (JIT) | Imagem Nativa GraalVM (AoT) |
+|---|---|---|
+| Compilação | Bytecode compilado sob demanda em runtime pelo JIT | Binário nativo compilado antecipadamente (AoT) em build |
+| Startup | Centenas de ms a vários segundos (classloading + JIT) | Dezenas de ms (heap snapshot pré-inicializado) |
+| Uso de memória | Maior (metadados da JVM, code cache JIT, GC) | Bem menor (sem compilador JIT em runtime) |
+| Reflection / Mundo Fechado | Dinâmica livre em runtime | Requer análise estática e registro explícito (`@RegisterForReflection`, `@JsonCreator`) |
+| Tempo de build | Rápido | Mais lento e com maior consumo de CPU/RAM durante o `native-image` |
+
+### Ajustes realizados para AoT e redução de reflection
+
+- **Registro explícito (`@RegisterForReflection`):** entidades [`Agencia`](src/main/java/com/alura/agencias/domain/Agencia.java) e [`Endereco`](src/main/java/com/alura/agencias/domain/Endereco.java) (com construtores públicos sem argumentos para Jackson/Hibernate) e DTOs [`AgenciaHttp`](src/main/java/com/alura/agencias/domain/http/AgenciaHttp.java), [`SituacaoCadastral`](src/main/java/com/alura/agencias/domain/http/SituacaoCadastral.java) e [`AgenciaMessage`](src/main/java/com/alura/agencias/domain/messaging/AgenciaMessage.java).
+- **Desserialização sem nomes de parâmetro em runtime:** [`AgenciaHttp`](src/main/java/com/alura/agencias/domain/http/AgenciaHttp.java) anotado com `@JsonCreator` e `@JsonProperty`.
+- **Inicialização em build-time para Avro/Schema Registry:** `quarkus.native.additional-build-args` em [`application.properties`](src/main/resources/application.properties) configurando `--initialize-at-build-time` para `ReflectData`, `ReflectData$AllowNull`, `ProcessHandleImpl` e `AvroSchemaUtils`.
+
+### Como gerar o executável nativo
+
+```powershell
+# Com GraalVM instalado localmente:
+mvn -B package -Pnative -DskipTests
+
+# Via container Docker sem GraalVM local:
+mvn -B package -Pnative -Dquarkus.native.container-build=true -DskipTests
+```

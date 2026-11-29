@@ -1,14 +1,16 @@
 package com.alura.agencias.domain;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
+@RegisterForReflection
 public class Agencia {
 
-    Agencia() {
+    public Agencia() {
     }
 
     public Agencia(Long id, String nome, String razaoSocial, String cnpj, Endereco endereco) {
