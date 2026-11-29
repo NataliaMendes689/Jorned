@@ -19,9 +19,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.blankOrNullString;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @QuarkusTest
@@ -168,6 +170,24 @@ class AgenciaControllerTest {
                 assertEquals(200, chamada.join());
             }
         }
+    }
+
+    @Test
+    void devePropagarOuGerarCorrelationIdHeader() {
+        Mockito.when(agenciaService.listarTodas()).thenReturn(Uni.createFrom().item(List.of()));
+
+        given()
+                .header("X-Correlation-Id", "req-trace-123")
+                .when().get("/agencias")
+                .then()
+                .statusCode(200)
+                .header("X-Correlation-Id", equalTo("req-trace-123"));
+
+        given()
+                .when().get("/agencias")
+                .then()
+                .statusCode(200)
+                .header("X-Correlation-Id", not(blankOrNullString()));
     }
 
     @Test

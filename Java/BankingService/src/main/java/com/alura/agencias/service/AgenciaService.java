@@ -10,6 +10,8 @@ import com.alura.agencias.service.http.SituacaoCadastralHttpService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.Tracer;
 import io.quarkus.hibernate.reactive.panache.common.WithSession;
 import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.quarkus.logging.Log;
@@ -29,6 +31,7 @@ public class AgenciaService {
     private final MeterRegistry meterRegistry;
     private final RedisCacheService redisCacheService;
     private final ObjectMapper objectMapper;
+    private final Tracer tracer;
 
     @RestClient
     SituacaoCadastralHttpService situacaoCadastralHttpService;
@@ -37,32 +40,56 @@ public class AgenciaService {
             AgenciaRepository agenciaRepository,
             MeterRegistry meterRegistry,
             RedisCacheService redisCacheService,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            Tracer tracer
     ) {
         this.agenciaRepository = agenciaRepository;
         this.meterRegistry = meterRegistry;
         this.redisCacheService = redisCacheService;
         this.objectMapper = objectMapper;
+        this.tracer = tracer;
     }
 
     @WithTransaction
     public Uni<Void> cadastrar(Agencia agencia) {
         Counter naoAdicionadaCounter = this.meterRegistry.counter("agencia_nao_adicionada_count");
+        Span span = tracer.spanBuilder("cadastrarAgencia")
+                .setAttribute("agencia.cnpj", agencia.getCnpj())
+                .startSpan();
+        Log.debugf("Iniciando cadastro da agencia CNPJ=%s", agencia.getCnpj());
+
         return situacaoCadastralHttpService.buscarPorCnpj(agencia.getCnpj())
                 .onItem()
                 .ifNull().failWith(() -> {
                     naoAdicionadaCounter.increment();
+                    Log.warnf("Agencia CNPJ=%s nao encontrada na consulta cadastral", agencia.getCnpj());
                     return new AgenciaNaoAtivaOuNaoEncontradaException();
                 })
-                .invoke(a -> Log.infof("Agencia com CNPJ %s encontrada na consulta cadastral", a.getCnpj()))
-                .onItem().transformToUni(agenciaHttp -> persistirSeAtiva(agenciaHttp, agencia, naoAdicionadaCounter));
+                .invoke(a -> {
+                    span.addEvent("consulta_cadastral.concluida");
+                    span.setAttribute("agencia.situacao", a.getSituacaoCadastral().name());
+                    Log.infof("Agencia com CNPJ %s encontrada na consulta cadastral", a.getCnpj());
+                })
+                .onItem().transformToUni(agenciaHttp ->
+                        persistirSeAtiva(agenciaHttp, agencia, naoAdicionadaCounter, span))
+                .onFailure().invoke(ex -> {
+                    span.recordException(ex);
+                    Log.errorf(ex, "Erro ao cadastrar agencia CNPJ=%s", agencia.getCnpj());
+                })
+                .eventually((Runnable) span::end);
     }
 
-    private Uni<Void> persistirSeAtiva(AgenciaHttp agenciaHttp, Agencia agencia, Counter naoAdicionadaCounter) {
+    private Uni<Void> persistirSeAtiva(
+            AgenciaHttp agenciaHttp,
+            Agencia agencia,
+            Counter naoAdicionadaCounter,
+            Span span
+    ) {
         if (SituacaoCadastral.ATIVO.equals(agenciaHttp.getSituacaoCadastral())) {
             return agenciaRepository.persist(agencia)
                     .invoke(() -> {
                         this.meterRegistry.counter("agencia_adicionada_count").increment();
+                        span.addEvent("agencia.persistida");
                         Log.infof("Agencia com CNPJ %s foi adicionada", agencia.getCnpj());
                     })
                     .replaceWithVoid();
@@ -91,6 +118,7 @@ public class AgenciaService {
 
     private Uni<Agencia> buscarNoCache(String key) {
         this.meterRegistry.counter("agencia_busca_cache_count").increment();
+        Log.debugf("Consultando cache Redis para key=%s", key);
         return redisCacheService.get(key)
                 .onFailure().recoverWithNull()
                 .onItem().ifNotNull().transform(json -> {
@@ -138,6 +166,7 @@ public class AgenciaService {
                         : Uni.createFrom().voidItem())
                 .invoke(deletado -> {
                     if (Boolean.TRUE.equals(deletado)) {
+                        this.meterRegistry.counter("agencia_deletada_count").increment();
                         Log.infof("Agencia id=%d deletada", id);
                     }
                 });
@@ -155,6 +184,11 @@ public class AgenciaService {
                 .call(atualizadas -> (atualizadas != null && atualizadas > 0)
                         ? invalidarCache(agencia.getId())
                         : Uni.createFrom().voidItem())
-                .invoke(atualizadas -> Log.infof("Agencia CNPJ=%s atualizada (%d registros)", agencia.getCnpj(), atualizadas));
+                .invoke(atualizadas -> {
+                    if (atualizadas != null && atualizadas > 0) {
+                        this.meterRegistry.counter("agencia_alterada_count").increment();
+                    }
+                    Log.infof("Agencia CNPJ=%s atualizada (%d registros)", agencia.getCnpj(), atualizadas);
+                });
     }
 }

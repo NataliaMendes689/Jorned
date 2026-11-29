@@ -9,6 +9,7 @@ import com.alura.agencias.service.cache.RedisCacheService;
 import com.alura.agencias.service.http.SituacaoCadastralHttpService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import io.opentelemetry.api.OpenTelemetry;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.helpers.test.AssertSubscriber;
 import io.smallrye.mutiny.helpers.test.UniAssertSubscriber;
@@ -44,7 +45,13 @@ class AgenciaServiceTest {
     void setUp() {
         meterRegistry = new SimpleMeterRegistry();
         objectMapper = new ObjectMapper();
-        agenciaService = new AgenciaService(agenciaRepository, meterRegistry, redisCacheService, objectMapper);
+        agenciaService = new AgenciaService(
+                agenciaRepository,
+                meterRegistry,
+                redisCacheService,
+                objectMapper,
+                OpenTelemetry.noop().getTracer("test")
+        );
         agenciaService.situacaoCadastralHttpService = situacaoCadastralHttpService;
     }
 
@@ -207,6 +214,8 @@ class AgenciaServiceTest {
                 .getItem();
         assertTrue(deletado);
 
+        assertEquals(1.0, meterRegistry.counter("agencia_alterada_count").count());
+        assertEquals(1.0, meterRegistry.counter("agencia_deletada_count").count());
         Mockito.verify(redisCacheService, Mockito.times(2)).del("agencia_1");
     }
 

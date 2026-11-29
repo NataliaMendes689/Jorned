@@ -9,7 +9,14 @@ Serviço reativo não bloqueante em **Java 21** e **Quarkus 3.15.1** (`RESTEasy 
 - **Métricas e tratamento reativo de erros ([`AgenciaExceptionMapper`](src/main/java/com/alura/agencias/exception/AgenciaExceptionMapper.java)):** Bean Validation (`@Valid`, `@NotBlank`, `@NotNull`), retorno `404` quando recurso não existe, mapeamento de `AgenciaNaoAtivaOuNaoEncontradaException` para HTTP `422`, OpenAPI em `/api-docs` e Health em `/q/health`.
 - **Consumer Avro/Kafka limpo ([`RemoverAgenciaService`](src/main/java/com/alura/agencias/service/messaging/RemoverAgenciaService.java)):** validação de payload Avro e cadeia Mutiny reativa para remoção automática ao receber eventos de inativação.
 - **Testes unitários, reativos e concorrentes:** [`AgenciaServiceTest`](src/test/java/com/alura/agencias/service/AgenciaServiceTest.java), [`RemoverAgenciaServiceTest`](src/test/java/com/alura/agencias/service/messaging/RemoverAgenciaServiceTest.java) e [`AgenciaControllerTest`](src/test/java/com/alura/agencias/controller/AgenciaControllerTest.java) (incluindo SSE `/agencias/stream` e 20 requisições simultâneas sem bloqueio).
-- **Docker Compose e CI:** [`docker-compose.yml`](docker-compose.yml) com `postgres:16-alpine`, `redis:7-alpine`, Prometheus e [`.github/workflows/banking-service-ci.yml`](../../.github/workflows/banking-service-ci.yml).
+- **Docker Compose e CI:** [`docker-compose.yml`](docker-compose.yml) com `postgres:16-alpine`, `redis:7-alpine`, `otel-collector`, `jaeger` (`16686`), `prometheus` (`9090`), `loki` (`3100`), `grafana` (`3000`) e [`.github/workflows/banking-service-ci.yml`](../../.github/workflows/banking-service-ci.yml).
+
+## Observabilidade (Logs JSON, Métricas Prometheus & Tracing OpenTelemetry)
+
+- **Logs estruturados e contexto ([`CorrelationIdFilter`](src/main/java/com/alura/agencias/observability/CorrelationIdFilter.java)):** `quarkus-logging-json` com campo adicional `service=banking-service`, níveis `DEBUG`/`INFO`/`WARN`/`ERROR` configurados e propagação de `X-Correlation-Id` via `MDC` (`correlationId`) + atributo `correlation.id` no span ativo (além de `traceId`/`spanId` do OpenTelemetry).
+- **Métricas de negócio (Micrometer + [`prometheus.yml`](prometheus.yml)):** contadores `agencia_adicionada_count`, `agencia_nao_adicionada_count`, `agencia_alterada_count`, `agencia_deletada_count`, `agencia_busca_cache_count` e `agencia_cache_hit_count` expostos em `/metrics`.
+- **Tracing distribuído ([`otel-collector-config.yaml`](otel-collector-config.yaml) & `AgenciaService`):** `quarkus-opentelemetry` exportando via OTLP HTTP (`4318`) para o OpenTelemetry Collector -> Jaeger, com span customizado `cadastrarAgencia`, eventos e registro de exceções sem bloquear o Event Loop Vert.x.
+- **Centralização e dashboards ([`docker-compose.yml`](docker-compose.yml)):** Prometheus (`:9090` coletando `/metrics` de `BankingService` e `BankingValidation`), Jaeger UI (`:16686`), Loki (`:3100`) e Grafana (`:3000`).
 
 ## Verificação local
 
