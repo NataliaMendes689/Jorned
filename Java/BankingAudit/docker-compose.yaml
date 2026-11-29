@@ -1,0 +1,22 @@
+services:
+  postgres-db-alura-audit:
+    image: postgres:16-alpine
+    container_name: postgres-db-alura-audit-container
+    environment:
+      POSTGRES_USER: ${QUARKUS_DATASOURCE_USERNAME:joao}
+      POSTGRES_PASSWORD: ${QUARKUS_DATASOURCE_PASSWORD:joao}
+      POSTGRES_DB: audit
+    ports:
+      - "5434:5432"
+    volumes:
+      - banking_audit_postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${QUARKUS_DATASOURCE_USERNAME:joao} -d audit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  banking_audit_postgres_data:
+    driver: local

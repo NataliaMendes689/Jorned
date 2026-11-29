@@ -79,6 +79,12 @@ employer-specific system names, topology and deployment details.
   logs (`X-Correlation-Id`/MDC), OpenTelemetry distributed tracing, Micrometer/Prometheus
   (`/metrics`), OpenAPI (`/api-docs`), Health, and concurrent `@QuarkusTest` coverage. See
   its [README](Java/BankingValidation/README.md).
+- [`BankingAudit`](Java/BankingAudit/) — Java 21 and Quarkus 3.29 reactive audit service
+  complementing `BankingService` and `BankingValidation` for messaging workflows, using
+  Hibernate Reactive Panache + PostgreSQL (`:5434`), Bean Validation, Mutiny `Multi` SSE
+  streaming (`/audits/stream`), Micrometer/Prometheus (`/metrics`), OpenAPI (`/api-docs`),
+  SmallRye Health, and `@QuarkusTest` concurrency tests. See its
+  [README](Java/BankingAudit/README.md).
 
 ### `Go`
 
@@ -132,6 +138,10 @@ Each project has its own requirements and run instructions:
   Zookeeper, Schema Registry and Redis via
   [`Java/BankingValidation/docker-compose.yml`](Java/BankingValidation/docker-compose.yml)
   ([`Java/BankingValidation/README.md`](Java/BankingValidation/README.md)).
+- **Java `BankingAudit` reactive API:** run `mvn -B test package` inside `Java/BankingAudit`,
+  or start PostgreSQL (`:5434`) via
+  [`Java/BankingAudit/docker-compose.yaml`](Java/BankingAudit/docker-compose.yaml)
+  ([`Java/BankingAudit/README.md`](Java/BankingAudit/README.md)).
 - **Go `IntegracaoContinua` API:** start PostgreSQL via
   [`Go/IntegracaoContinua/docker-compose.yml`](Go/IntegracaoContinua/docker-compose.yml) and
   run `go test -v ./...` or `go run main.go` from `Go/IntegracaoContinua`
