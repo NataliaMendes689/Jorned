@@ -10,6 +10,12 @@ Serviço reativo complementar ao [`BankingService`](../BankingService/), desenvo
 - **Testes unitários e `@QuarkusTest` concorrentes:** suíte com `SituacaoCadastralServiceTest`, `InativarAgenciaProducerTest` e `SituacaoCadastralControllerTest` (incluindo SSE e 20 requisições simultâneas sem bloqueio).
 - **CI dedicado:** [`.github/workflows/banking-validation-ci.yml`](../../.github/workflows/banking-validation-ci.yml).
 
+## Observabilidade (Logs JSON, Métricas Micrometer & Tracing OpenTelemetry)
+
+- **Logs estruturados e contexto ([`CorrelationIdFilter`](src/main/java/br/com/alura/observability/CorrelationIdFilter.java)):** `quarkus-logging-json` com `service=banking-validation`, níveis `DEBUG`/`INFO`/`WARN`/`ERROR` e propagação de `X-Correlation-Id` no `MDC` + atributo `correlation.id` no span OpenTelemetry.
+- **Métricas de negócio e Prometheus (`/metrics`):** contadores `situacao_cadastral_cadastrada_count`, `situacao_cadastral_alterada_count`, `situacao_cadastral_inativada_count` e `situacao_cadastral_nao_encontrada_count` em [`SituacaoCadastralService`](src/main/java/br/com/alura/service/SituacaoCadastralService.java).
+- **Tracing distribuído (OpenTelemetry):** `quarkus-opentelemetry` exportando spans via OTLP HTTP para o collector e span customizado `alterarSituacaoCadastral` com atributos de CNPJ, status e quantidade de registros atualizados.
+
 ## Verificação local
 
 ```powershell

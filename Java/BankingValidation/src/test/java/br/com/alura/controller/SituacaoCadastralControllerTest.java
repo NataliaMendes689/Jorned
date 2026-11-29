@@ -17,9 +17,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.blankOrNullString;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @QuarkusTest
@@ -122,6 +124,24 @@ class SituacaoCadastralControllerTest {
                 assertEquals(200, chamada.join());
             }
         }
+    }
+
+    @Test
+    void devePropagarOuGerarCorrelationIdHeader() {
+        Mockito.when(service.buscarTodos()).thenReturn(Uni.createFrom().item(List.of()));
+
+        given()
+                .header("X-Correlation-Id", "val-trace-456")
+                .when().get("/situacao-cadastral")
+                .then()
+                .statusCode(200)
+                .header("X-Correlation-Id", equalTo("val-trace-456"));
+
+        given()
+                .when().get("/situacao-cadastral")
+                .then()
+                .statusCode(200)
+                .header("X-Correlation-Id", not(blankOrNullString()));
     }
 
     @Test

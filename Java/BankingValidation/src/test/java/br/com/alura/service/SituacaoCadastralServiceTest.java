@@ -3,6 +3,8 @@ package br.com.alura.service;
 import br.com.alura.domain.Agencia;
 import br.com.alura.messaging.InativarAgenciaProducer;
 import br.com.alura.repository.SituacaoCadastralRepository;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import io.opentelemetry.api.OpenTelemetry;
 import io.quarkus.hibernate.reactive.panache.PanacheQuery;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.helpers.test.AssertSubscriber;
@@ -30,11 +32,18 @@ class SituacaoCadastralServiceTest {
     @Mock
     PanacheQuery<Agencia> panacheQuery;
 
+    private SimpleMeterRegistry meterRegistry;
     private SituacaoCadastralService service;
 
     @BeforeEach
     void setUp() {
-        service = new SituacaoCadastralService(repository, producer);
+        meterRegistry = new SimpleMeterRegistry();
+        service = new SituacaoCadastralService(
+                repository,
+                producer,
+                meterRegistry,
+                OpenTelemetry.noop().getTracer("test")
+        );
     }
 
     @Test
@@ -66,6 +75,7 @@ class SituacaoCadastralServiceTest {
                 .assertCompleted()
                 .getItem();
         assertEquals("Agencia BSB", encontrada.getNome());
+        assertEquals(1.0, meterRegistry.counter("situacao_cadastral_cadastrada_count").count());
     }
 
     @Test
@@ -82,6 +92,8 @@ class SituacaoCadastralServiceTest {
                 .getItem();
 
         assertEquals(1, atualizadas);
+        assertEquals(1.0, meterRegistry.counter("situacao_cadastral_alterada_count").count());
+        assertEquals(1.0, meterRegistry.counter("situacao_cadastral_inativada_count").count());
         Mockito.verify(producer).enviarMensagemSmallRyeMutinyEmitter(agencia);
     }
 
@@ -97,6 +109,7 @@ class SituacaoCadastralServiceTest {
                 .getItem();
 
         assertEquals(0, atualizadas);
+        assertEquals(1.0, meterRegistry.counter("situacao_cadastral_nao_encontrada_count").count());
         Mockito.verifyNoInteractions(producer);
     }
 
