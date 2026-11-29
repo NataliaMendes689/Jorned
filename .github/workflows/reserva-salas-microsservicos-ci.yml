@@ -1,0 +1,37 @@
+name: ReservaSalas Microsservicos CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Java/ReservaSalasMicrosservicos/**"
+      - ".github/workflows/reserva-salas-microsservicos-ci.yml"
+  pull_request:
+    paths:
+      - "Java/ReservaSalasMicrosservicos/**"
+      - ".github/workflows/reserva-salas-microsservicos-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run unit and integration tests (Testcontainers)
+        working-directory: Java/ReservaSalasMicrosservicos
+        run: mvn -B test
+      - name: Package jars skipping redundant tests
+        working-directory: Java/ReservaSalasMicrosservicos
+        run: mvn -B package -DskipTests
+      - name: Upload service artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: reserva-salas-microsservicos-jars
+          path: |
+            Java/ReservaSalasMicrosservicos/*/target/*.jar
+            !Java/ReservaSalasMicrosservicos/*/target/*.jar.original
