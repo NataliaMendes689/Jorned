@@ -1,5 +1,6 @@
 package br.com.alurafood.pagamentos.service;
 
+import br.com.alurafood.pagamentos.amqp.PagamentoEventPublisher;
 import br.com.alurafood.pagamentos.dto.PagamentoDto;
 import br.com.alurafood.pagamentos.http.PedidoClient;
 import br.com.alurafood.pagamentos.model.Pagamento;
@@ -26,6 +27,9 @@ public class PagamentoService {
     @Autowired
     private PedidoClient pedido;
 
+    @Autowired
+    private PagamentoEventPublisher eventPublisher;
+
 
     public Page<PagamentoDto> obterTodos(Pageable paginacao) {
         return repository
@@ -43,9 +47,11 @@ public class PagamentoService {
     public PagamentoDto criarPagamento(PagamentoDto dto) {
         Pagamento pagamento = modelMapper.map(dto, Pagamento.class);
         pagamento.setStatus(Status.CRIADO);
-        repository.save(pagamento);
+        Pagamento salvo = repository.save(pagamento);
 
-        return modelMapper.map(pagamento, PagamentoDto.class);
+        PagamentoDto salvoDto = modelMapper.map(salvo, PagamentoDto.class);
+        eventPublisher.publicarPagamento(salvoDto);
+        return salvoDto;
     }
 
     public PagamentoDto atualizarPagamento(Long id, PagamentoDto dto) {
@@ -66,9 +72,11 @@ public class PagamentoService {
             throw new EntityNotFoundException();
         }
 
-        pagamento.get().setStatus(Status.CONFIRMADO);
-        repository.save(pagamento.get());
-        pedido.atualizaPagamento(pagamento.get().getPedidoId());
+        Pagamento entidade = pagamento.get();
+        entidade.setStatus(Status.CONFIRMADO);
+        repository.save(entidade);
+        pedido.atualizaPagamento(entidade.getPedidoId());
+        eventPublisher.publicarPagamento(modelMapper.map(entidade, PagamentoDto.class));
     }
 
 
@@ -79,8 +87,10 @@ public class PagamentoService {
             throw new EntityNotFoundException();
         }
 
-        pagamento.get().setStatus(Status.CONFIRMADO_SEM_INTEGRACAO);
-        repository.save(pagamento.get());
+        Pagamento entidade = pagamento.get();
+        entidade.setStatus(Status.CONFIRMADO_SEM_INTEGRACAO);
+        repository.save(entidade);
+        eventPublisher.publicarPagamento(modelMapper.map(entidade, PagamentoDto.class));
 
     }
 }

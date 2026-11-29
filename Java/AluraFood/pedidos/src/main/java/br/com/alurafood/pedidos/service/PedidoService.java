@@ -6,6 +6,7 @@ import br.com.alurafood.pedidos.model.Pedido;
 import br.com.alurafood.pedidos.model.Status;
 import br.com.alurafood.pedidos.repository.PedidoRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PedidoService {
@@ -73,5 +75,23 @@ public class PedidoService {
 
         pedido.setStatus(Status.PAGO);
         repository.atualizaStatus(Status.PAGO, pedido);
+    }
+
+    public boolean aprovaPagamentoPedidoSePendente(Long id) {
+        Pedido pedido = repository.porIdComItens(id);
+
+        if (pedido == null) {
+            throw new EntityNotFoundException("Pedido nao encontrado: " + id);
+        }
+
+        if (pedido.getStatus() == Status.PAGO) {
+            log.info("Pedido {} ja estava com status PAGO; evento ignorado de forma idempotente", id);
+            return false;
+        }
+
+        pedido.setStatus(Status.PAGO);
+        repository.atualizaStatus(Status.PAGO, pedido);
+        log.info("Status do pedido {} atualizado para PAGO via evento assincrono", id);
+        return true;
     }
 }
