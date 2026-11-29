@@ -4,6 +4,11 @@ import com.alura.agencias.domain.Agencia;
 import com.alura.agencias.domain.Endereco;
 import com.alura.agencias.repository.AgenciaRepository;
 import com.alura.agencias.service.cache.RedisCacheService;
+import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanBuilder;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Scope;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.helpers.test.UniAssertSubscriber;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,7 +31,11 @@ class RemoverAgenciaServiceTest {
 
     @BeforeEach
     void setUp() {
-        removerAgenciaService = new RemoverAgenciaService(agenciaRepository, redisCacheService);
+        removerAgenciaService = new RemoverAgenciaService(
+                agenciaRepository,
+                redisCacheService,
+                OpenTelemetry.noop().getTracer("test")
+        );
     }
 
     @Test
@@ -86,6 +95,39 @@ class RemoverAgenciaServiceTest {
 
         Mockito.verify(agenciaRepository, Mockito.never()).deleteById(Mockito.anyLong());
         Mockito.verifyNoInteractions(redisCacheService);
+    }
+
+    @Test
+    void deveRegistrarSpanComScopeAoProcessarMensagemKafka() {
+        Tracer tracerMock = Mockito.mock(Tracer.class);
+        SpanBuilder spanBuilderMock = Mockito.mock(SpanBuilder.class);
+        Span spanMock = Mockito.mock(Span.class);
+        Scope scopeMock = Mockito.mock(Scope.class);
+
+        Mockito.when(tracerMock.spanBuilder("removerAgenciaKafkaAvro")).thenReturn(spanBuilderMock);
+        Mockito.when(spanBuilderMock.startSpan()).thenReturn(spanMock);
+        Mockito.when(spanMock.makeCurrent()).thenReturn(scopeMock);
+
+        RemoverAgenciaService serviceComTracer = new RemoverAgenciaService(
+                agenciaRepository,
+                redisCacheService,
+                tracerMock
+        );
+
+        Agencia agencia = criarAgencia();
+        br.com.alura.Agencia avro = criarMensagemAvro("12345678000199");
+        Mockito.when(agenciaRepository.findByCnpj("12345678000199")).thenReturn(Uni.createFrom().item(agencia));
+        Mockito.when(agenciaRepository.deleteById(10L)).thenReturn(Uni.createFrom().item(true));
+        Mockito.when(redisCacheService.del("agencia_10")).thenReturn(Uni.createFrom().voidItem());
+
+        serviceComTracer.consumirMensagem(avro)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted();
+
+        Mockito.verify(spanMock).setAttribute("agencia.cnpj", "12345678000199");
+        Mockito.verify(spanMock).makeCurrent();
+        Mockito.verify(spanMock).addEvent("agencia.removida");
+        Mockito.verify(spanMock).end();
     }
 
     private Agencia criarAgencia() {

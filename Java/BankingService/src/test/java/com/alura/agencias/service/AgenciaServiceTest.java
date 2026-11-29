@@ -10,6 +10,11 @@ import com.alura.agencias.service.http.SituacaoCadastralHttpService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.SpanBuilder;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Scope;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.helpers.test.AssertSubscriber;
 import io.smallrye.mutiny.helpers.test.UniAssertSubscriber;
@@ -217,6 +222,48 @@ class AgenciaServiceTest {
         assertEquals(1.0, meterRegistry.counter("agencia_alterada_count").count());
         assertEquals(1.0, meterRegistry.counter("agencia_deletada_count").count());
         Mockito.verify(redisCacheService, Mockito.times(2)).del("agencia_1");
+    }
+
+    @Test
+    void deveCriarEFinalizarSpansComScopeEmSucessoEErro() {
+        Tracer tracerMock = Mockito.mock(Tracer.class);
+        SpanBuilder spanBuilderMock = Mockito.mock(SpanBuilder.class);
+        Span spanMock = Mockito.mock(Span.class);
+        Scope scopeMock = Mockito.mock(Scope.class);
+
+        Mockito.when(tracerMock.spanBuilder("cadastrarAgencia")).thenReturn(spanBuilderMock);
+        Mockito.when(spanBuilderMock.setAttribute(Mockito.anyString(), Mockito.anyString())).thenReturn(spanBuilderMock);
+        Mockito.when(spanBuilderMock.startSpan()).thenReturn(spanMock);
+        Mockito.when(spanMock.makeCurrent()).thenReturn(scopeMock);
+
+        AgenciaService serviceComTracer = new AgenciaService(
+                agenciaRepository,
+                meterRegistry,
+                redisCacheService,
+                objectMapper,
+                tracerMock
+        );
+        serviceComTracer.situacaoCadastralHttpService = situacaoCadastralHttpService;
+
+        Agencia agencia = criarAgencia();
+        Mockito.when(situacaoCadastralHttpService.buscarPorCnpj("123"))
+                .thenReturn(Uni.createFrom().item(new AgenciaHttp("Agencia Teste", "Razao social", "123", "ATIVO")))
+                .thenReturn(Uni.createFrom().failure(new RuntimeException("Falha consulta externa")));
+        Mockito.when(agenciaRepository.persist(agencia)).thenReturn(Uni.createFrom().item(agencia));
+
+        serviceComTracer.cadastrar(agencia)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertCompleted();
+
+        serviceComTracer.cadastrar(agencia)
+                .subscribe().withSubscriber(UniAssertSubscriber.create())
+                .assertFailedWith(RuntimeException.class);
+
+        Mockito.verify(spanMock).addEvent("agencia.persistida");
+        Mockito.verify(spanMock).setStatus(StatusCode.ERROR, "Falha consulta externa");
+        Mockito.verify(spanMock).recordException(Mockito.any(RuntimeException.class));
+        Mockito.verify(spanMock, Mockito.atLeast(2)).makeCurrent();
+        Mockito.verify(spanMock, Mockito.times(2)).end();
     }
 
     private Agencia criarAgencia() {

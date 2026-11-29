@@ -11,7 +11,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.StatusCode;
 import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Scope;
 import io.quarkus.hibernate.reactive.panache.common.WithSession;
 import io.quarkus.hibernate.reactive.panache.common.WithTransaction;
 import io.quarkus.logging.Log;
@@ -66,16 +68,15 @@ public class AgenciaService {
                     return new AgenciaNaoAtivaOuNaoEncontradaException();
                 })
                 .invoke(a -> {
-                    span.addEvent("consulta_cadastral.concluida");
-                    span.setAttribute("agencia.situacao", a.getSituacaoCadastral().name());
-                    Log.infof("Agencia com CNPJ %s encontrada na consulta cadastral", a.getCnpj());
+                    try (Scope ignored = span.makeCurrent()) {
+                        span.addEvent("consulta_cadastral.concluida");
+                        span.setAttribute("agencia.situacao", a.getSituacaoCadastral().name());
+                        Log.infof("Agencia com CNPJ %s encontrada na consulta cadastral", a.getCnpj());
+                    }
                 })
                 .onItem().transformToUni(agenciaHttp ->
                         persistirSeAtiva(agenciaHttp, agencia, naoAdicionadaCounter, span))
-                .onFailure().invoke(ex -> {
-                    span.recordException(ex);
-                    Log.errorf(ex, "Erro ao cadastrar agencia CNPJ=%s", agencia.getCnpj());
-                })
+                .onFailure().invoke(ex -> registrarErroNoSpan(span, ex, "Erro ao cadastrar agencia CNPJ=%s", agencia.getCnpj()))
                 .eventually((Runnable) span::end);
     }
 
@@ -89,8 +90,10 @@ public class AgenciaService {
             return agenciaRepository.persist(agencia)
                     .invoke(() -> {
                         this.meterRegistry.counter("agencia_adicionada_count").increment();
-                        span.addEvent("agencia.persistida");
-                        Log.infof("Agencia com CNPJ %s foi adicionada", agencia.getCnpj());
+                        try (Scope ignored = span.makeCurrent()) {
+                            span.addEvent("agencia.persistida");
+                            Log.infof("Agencia com CNPJ %s foi adicionada", agencia.getCnpj());
+                        }
                     })
                     .replaceWithVoid();
         }
@@ -112,8 +115,28 @@ public class AgenciaService {
     @WithSession
     public Uni<Agencia> buscarPorId(Long id) {
         String key = RedisCacheService.agenciaKey(id);
+        Span span = tracer.spanBuilder("buscarAgenciaPorId")
+                .setAttribute("agencia.id", id != null ? id : -1L)
+                .startSpan();
+
         return buscarNoCache(key)
-                .onItem().ifNull().switchTo(() -> buscarNoBanco(key, id));
+                .invoke(cached -> {
+                    if (cached != null) {
+                        try (Scope ignored = span.makeCurrent()) {
+                            span.setAttribute("cache.hit", true);
+                            span.addEvent("cache.hit");
+                        }
+                    }
+                })
+                .onItem().ifNull().switchTo(() -> {
+                    try (Scope ignored = span.makeCurrent()) {
+                        span.setAttribute("cache.hit", false);
+                        span.addEvent("cache.miss");
+                    }
+                    return buscarNoBanco(key, id);
+                })
+                .onFailure().invoke(ex -> registrarErroNoSpan(span, ex, "Erro ao buscar agencia id=%s", id))
+                .eventually((Runnable) span::end);
     }
 
     private Uni<Agencia> buscarNoCache(String key) {
@@ -190,5 +213,14 @@ public class AgenciaService {
                     }
                     Log.infof("Agencia CNPJ=%s atualizada (%d registros)", agencia.getCnpj(), atualizadas);
                 });
+    }
+
+    private void registrarErroNoSpan(Span span, Throwable ex, String template, Object arg) {
+        try (Scope ignored = span.makeCurrent()) {
+            String message = ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName();
+            span.setStatus(StatusCode.ERROR, message);
+            span.recordException(ex);
+            Log.errorf(ex, template, arg);
+        }
     }
 }
