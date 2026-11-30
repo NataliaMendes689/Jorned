@@ -83,7 +83,10 @@ employer-specific system names, topology and deployment details.
       <a href="HTML/DIO/WebsiteBasico/"><img src="docs/capas/15-website-html.png" width="100%" alt="Website HTML" /></a><br/>
       <b>Website HTML</b> — Semantic HTML5, Accessibility &amp; node:test Audit
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Java/DIO/Sudoku/"><img src="docs/capas/16-sudoku-java.png" width="100%" alt="Sudoku Java" /></a><br/>
+      <b>Sudoku Java 21</b> — Sealed Records, Backtracking Solver &amp; JUnit 5
+    </td>
   </tr>
 </table>
 
@@ -166,6 +169,12 @@ employer-specific system names, topology and deployment details.
   via `WebClient`, Docker Compose, and `WebTestClient` + `StepVerifier` automated tests. See
   its [README](Java/CodeChella/README.md).
 
+- [`DIO/Sudoku`](Java/DIO/Sudoku/) — DIO terminal Sudoku challenge (official 8-option menu,
+  board passed as `col,row;value,fixed` arguments) + Java 21 rewrite in `melhorando-repos/`
+  with `sealed` cells, immutable copy-on-write boards, a strict argument parser, a
+  most-constrained-cell backtracking solver with hints, console ports for scripted tests,
+  `-Xlint:all -Werror` and 37 JUnit 5 tests. See its [README](Java/DIO/Sudoku/README.md).
+
 ### `Go`
 
 - [`IntegracaoContinua`](Go/IntegracaoContinua/) — Go 1.22 REST API with Gin, GORM and
@@ -244,6 +253,10 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **Java DIO `Sudoku`:** run `mvn -B verify` inside `Java/DIO/Sudoku/DesafioSudoku` for the
+  challenge submission (pass the board from `Java/DIO/Sudoku/sample-board.txt` as program
+  arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21
+  rewrite ([`Java/DIO/Sudoku/README.md`](Java/DIO/Sudoku/README.md)).
 - **HTML DIO `WebsiteBasico`:** open `HTML/DIO/WebsiteBasico/DesafioWebsite/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/WebsiteBasico/melhorando-repos` for the semantic HTML5 version
