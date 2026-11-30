@@ -93,7 +93,10 @@ employer-specific system names, topology and deployment details.
       <a href=".NET/DIO/Celular/"><img src="docs/capas/17-celular-dotnet.png" width="100%" alt="Celular .NET" /></a><br/>
       <b>Celular .NET 10</b> — Polymorphism, IMEI Validation &amp; xUnit
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/ClinicaMedica/"><img src="docs/capas/18-clinica-html.png" width="100%" alt="Clinica HTML" /></a><br/>
+      <b>Clínica HTML</b> — Forms, Tables, Accessibility &amp; node:test Audit
+    </td>
   </tr>
 </table>
 
@@ -120,7 +123,10 @@ employer-specific system names, topology and deployment details.
 - [`DIO`](HTML/DIO/) — [`WebsiteBasico`](HTML/DIO/WebsiteBasico/README.md) (DIO HTML module 1
   challenge using every required tag + semantic HTML5 rewrite in `melhorando-repos/` with
   accessible CSS themes, `<font>` replaced by CSS, and a zero-dependency HTML auditor covered
-  by 21 `node:test` tests).
+  by 21 `node:test` tests) and [`ClinicaMedica`](HTML/DIO/ClinicaMedica/README.md) (DIO module 2
+  four-page clinic site with menu, tables, iframe map and contact form + accessible rewrite in
+  `melhorando-repos/` with a 21-rule auditor, form/table/iframe checks, cross-page consistency
+  tests and 44 `node:test` tests).
 
 ### `Java`
 
@@ -274,6 +280,10 @@ Each project has its own requirements and run instructions:
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/WebsiteBasico/melhorando-repos` for the semantic HTML5 version
   ([`HTML/DIO/WebsiteBasico/README.md`](HTML/DIO/WebsiteBasico/README.md)).
+- **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
+  challenge submission, or run `npm test` and `npm run audit` in
+  `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version
+  ([`HTML/DIO/ClinicaMedica/README.md`](HTML/DIO/ClinicaMedica/README.md)).
 - **`melhorando-repos/` (JS, Java POO, SQL & MCIO IaC):**
   - JS (`Lógica de Programação - JavaScript/melhorando-repos`): `npm test`
   - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`

@@ -1,0 +1,13 @@
+{
+  "name": "html-dio-clinica-melhorando-repos",
+  "version": "1.0.0",
+  "description": "Site de clínica do desafio DIO reescrito com HTML5 semântico, formulário acessível e auditoria automatizada com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

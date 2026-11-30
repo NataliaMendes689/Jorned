@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t">
+  <title id="t">Estetoscópio e coração ilustrados</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3f8c"/><stop offset="1" stop-color="#c45a85"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M430 70 v70 a60 60 0 0 0 120 0 v-70" />
+    <path d="M490 200 v20 a70 70 0 0 0 140 0 v-30" opacity="0.95"/>
+  </g>
+  <circle cx="630" cy="170" r="26" fill="none" stroke="#ffd166" stroke-width="10"/>
+  <circle cx="430" cy="62" r="10" fill="#ffffff"/><circle cx="550" cy="62" r="10" fill="#ffffff"/>
+  <path d="M850 210 c-60 -40 -90 -70 -90 -105 a45 45 0 0 1 90 -10 a45 45 0 0 1 90 10 c0 35 -30 65 -90 105z" fill="#ff8fa3" opacity="0.92"/>
+  <path d="M770 140 h40 l15 -30 l25 55 l15 -25 h45" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="40" r="10" fill="#ffffff" opacity="0.1"/><circle cx="220" cy="93" r="16" fill="#ffffff" opacity="0.1"/><circle cx="360" cy="146" r="22" fill="#ffffff" opacity="0.1"/><circle cx="500" cy="199" r="10" fill="#ffffff" opacity="0.1"/><circle cx="640" cy="252" r="16" fill="#ffffff" opacity="0.1"/><circle cx="780" cy="85" r="22" fill="#ffffff" opacity="0.1"/><circle cx="920" cy="138" r="10" fill="#ffffff" opacity="0.1"/><circle cx="1060" cy="191" r="16" fill="#ffffff" opacity="0.1"/><circle cx="1200" cy="244" r="22" fill="#ffffff" opacity="0.1"/>
+</svg>

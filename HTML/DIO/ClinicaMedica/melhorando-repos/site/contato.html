@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Telefones, endereço, mapa e formulário de contato da Clínica Vida Plena.">
+  <title>Contato | Clínica Vida Plena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <p class="brand">Clínica Vida Plena</p>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="index.html">Página Principal</a></li>
+          <li><a href="sobre.html">Sobre a clínica</a></li>
+          <li><a href="horarios.html">Horário de Atendimento</a></li>
+          <li><a href="contato.html" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+    <img class="hero" src="img/header-contato.svg" alt="Ilustração de telefone e mapa de localização" width="1200" height="300">
+  </header>
+  <main id="conteudo" class="wrap">
+    <h1>Contato</h1>
+    <div class="grid">
+      <section aria-labelledby="canais">
+        <h2 id="canais">Canais de atendimento</h2>
+        <ul>
+          <li>Celular: <a href="tel:+5511900000000">(11) 90000-0000</a></li>
+          <li>WhatsApp: <a href="tel:+5511900000001">(11) 90000-0001</a></li>
+        </ul>
+        <h3>Endereço</h3>
+        <p>Rua das Acácias, 482 - Centro, Exemplópolis - SP, 00000-000</p>
+        <iframe title="Mapa com a localização da Clínica Vida Plena" src="https://www.google.com/maps?q=Rua%20das%20Ac%C3%A1cias%2C%20482%20-%20Centro%2C%20Exempl%C3%B3polis%20-%20SP%2C%2000000-000&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="600" height="320"></iframe>
+      </section>
+      <section aria-labelledby="form-titulo">
+        <h2 id="form-titulo">Envie uma mensagem</h2>
+        <form action="#" method="post" aria-describedby="form-ajuda">
+          <p id="form-ajuda" class="hint">Todos os campos são obrigatórios. Este formulário é demonstrativo e não envia dados.</p>
+          <div class="field"><label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required minlength="3"></div>
+          <div class="field"><label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="assunto">Assunto</label>
+            <input type="text" id="assunto" name="assunto" required minlength="3"></div>
+          <div class="field"><label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="6" required minlength="10"></textarea></div>
+          <div class="actions">
+            <button type="submit">Enviar</button>
+            <button type="reset" class="secondary">Limpar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <address>
+        <strong>Clínica Vida Plena</strong><br>
+        Rua das Acácias, 482 - Centro, Exemplópolis - SP, 00000-000<br>
+        Celular: <a href="tel:+5511900000000">(11) 90000-0000</a> ·
+        WhatsApp: <a href="tel:+5511900000001">(11) 90000-0001</a><br>
+        E-mail: <a href="mailto:contato@vidaplena.example">contato@vidaplena.example</a>
+      </address>
+      <p><small>Site fictício para fins educacionais. Dados sintéticos.</small></p>
+    </div>
+  </footer>
+</body>
+</html>

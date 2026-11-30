@@ -26,3 +26,9 @@ jobs:
       - name: Audit WebsiteBasico pages
         working-directory: HTML/DIO/WebsiteBasico/melhorando-repos
         run: npm run audit
+      - name: Run ClinicaMedica node:test suite
+        working-directory: HTML/DIO/ClinicaMedica/melhorando-repos
+        run: npm test
+      - name: Audit ClinicaMedica pages
+        working-directory: HTML/DIO/ClinicaMedica/melhorando-repos
+        run: npm run audit
