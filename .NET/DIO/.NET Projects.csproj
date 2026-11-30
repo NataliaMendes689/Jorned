@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,7 +6,7 @@
     <RootNamespace>_NET_Projects</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <DefaultItemExcludes>$(DefaultItemExcludes);Estacionamento/**;Hospedagem/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Estacionamento/**;Hospedagem/**;Celular/**</DefaultItemExcludes>
   </PropertyGroup>
 
 </Project>
