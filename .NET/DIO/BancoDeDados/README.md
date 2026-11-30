@@ -1,17 +1,17 @@
-# Consultas de Filmes em SQL Server — DIO Trilha .NET Banco de Dados
+# Consultas de Filmes em SQL Server (.NET / C#) — DIO Trilha .NET Banco de Dados
+
+![Filmes SQL .NET](../../../docs/capas/21-filmes-sql-dotnet.png)
 
 Resolução do desafio de projeto **Banco de Dados** da Formação .NET Developer (DIO), baseado em [`digitalinnovationone/trilha-net-banco-de-dados-desafio`](https://github.com/digitalinnovationone/trilha-net-banco-de-dados-desafio).
 
 ## Estrutura
 
-- [`DesafioFilmes/script-filmes.sql`](DesafioFilmes/script-filmes.sql): cópia sem alterações do `Script Filmes.sql` oficial, que cria o banco `Filmes` com as tabelas `Filmes`, `Atores`, `Generos`, `ElencoFilme` e `FilmesGenero`.
-- [`DesafioFilmes/Consultas/`](DesafioFilmes/Consultas/): uma consulta T-SQL por arquivo, de `01-nome-ano.sql` a `12-filme-atores-papel.sql`.
-- [`DesafioFilmes/docker-compose.yml`](DesafioFilmes/docker-compose.yml): SQL Server 2022 Developer na porta `14333`.
-- [`DesafioFilmes/executar-consultas.ps1`](DesafioFilmes/executar-consultas.ps1): sobe o contêiner, carrega o script oficial e executa as consultas.
+- [`DesafioFilmes/`](DesafioFilmes/): **primeira entrega, fiel ao desafio oficial.** Traz a cópia sem alterações do `Script Filmes.sql` oficial ([`script-filmes.sql`](DesafioFilmes/script-filmes.sql)), as 12 consultas T-SQL em [`Consultas/`](DesafioFilmes/Consultas/) (um arquivo por pedido), um `docker-compose.yml` com SQL Server 2022 Developer e o script [`executar-consultas.ps1`](DesafioFilmes/executar-consultas.ps1), que carrega o banco e executa as consultas.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional em .NET 10.** Camadas `Domain`, `Infrastructure` e `CLI`. A interface `IFilmesQueries` tem 17 consultas assíncronas tipadas com Dapper, todas parametrizadas, com busca que ignora maiúsculas e acentos e ordenação determinística. Também traz 5 consultas analíticas (funções de janela), scripts versionados e idempotentes (`V001` a `V003`) com índices justificados, compilação com `-warnaserror` e 63 testes **xUnit** com **Testcontainers** num SQL Server 2022 real. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 
-## Resultado das consultas
+## Resultado das consultas (primeira entrega)
 
-Todas as consultas foram executadas no SQL Server 2022 e conferidas com as imagens do enunciado.
+Todas as consultas foram executadas no SQL Server 2022 e conferidas com as imagens do enunciado. Os testes de integração da versão avançada executam esses mesmos arquivos e comparam colunas e linhas.
 
 | Nº | Pedido | Arquivo | Linhas |
 |---|---|---|---|
@@ -28,31 +28,18 @@ Todas as consultas foram executadas no SQL Server 2022 e conferidas com as image
 | 11 | Filmes do gênero "Mistério" | `11-filme-genero-misterio.sql` | 3 |
 | 12 | Nome do filme, atores e papel | `12-filme-atores-papel.sql` | 21 |
 
-Observações:
+Na consulta 7, o enunciado diz "ordenando pela duração em ordem decrescente", mas a imagem esperada está ordenada pela coluna `Quantidade` em ordem decrescente. A consulta segue a imagem.
 
-- **Consulta 7:** o enunciado diz "ordenando pela duração em ordem decrescente", mas a imagem esperada mostra a coluna `Quantidade` em ordem decrescente (1997 com 4 filmes primeiro). A consulta segue a imagem: `ORDER BY Quantidade DESC`.
-- **Consultas 2 a 6:** as imagens trazem a coluna `Duracao` além de nome e ano, então ela foi incluída.
-- **Consultas 8 e 9:** as imagens mostram `Id`, `PrimeiroNome`, `UltimoNome` e `Genero`, e as consultas retornam essas colunas.
-
-## Como executar
-
-Pré-requisito: Docker em execução.
+## Como executar e testar
 
 ```powershell
+# Primeira entrega (Docker em execução)
 cd DesafioFilmes
-./executar-consultas.ps1              # sobe o SQL Server, carrega o script e executa as 12 consultas
-./executar-consultas.ps1 -Consulta 7  # executa só uma consulta
-./executar-consultas.ps1 -Derrubar    # executa tudo e remove o contêiner no final
+./executar-consultas.ps1 -Derrubar
+
+# Versão avançada (.NET 10 + xUnit + Testcontainers)
+cd ../melhorando-repos
+dotnet build FilmesAnalytics.slnx -c Release -warnaserror
+dotnet test FilmesAnalytics.slnx -c Release --no-build
+dotnet run --project src/FilmesAnalytics.Cli -- listar
 ```
-
-Também dá para usar o `sqlcmd` do próprio contêiner:
-
-```bash
-cd DesafioFilmes
-docker compose up -d --wait
-docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Dev_Only_Passw0rd!' -C -f 65001 -i /workspace/script-filmes.sql
-docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Dev_Only_Passw0rd!' -C -f 65001 -d Filmes -i /workspace/Consultas/11-filme-genero-misterio.sql
-docker compose down
-```
-
-A senha `Dev_Only_Passw0rd!` serve apenas para desenvolvimento local e pode ser trocada pela variável `MSSQL_SA_PASSWORD`.

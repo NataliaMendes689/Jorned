@@ -46,3 +46,9 @@ jobs:
           dotnet restore PhoneFleet.slnx
           dotnet build PhoneFleet.slnx -c Release --no-restore -warnaserror
           dotnet test PhoneFleet.slnx -c Release --no-build --verbosity normal
+      - name: Restore, build with warnaserror, and test FilmesAnalytics (Testcontainers SQL Server)
+        working-directory: .NET/DIO/BancoDeDados/melhorando-repos
+        run: |
+          dotnet restore FilmesAnalytics.slnx
+          dotnet build FilmesAnalytics.slnx -c Release --no-restore -warnaserror
+          dotnet test FilmesAnalytics.slnx -c Release --no-build --verbosity normal

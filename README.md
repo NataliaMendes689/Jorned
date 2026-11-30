@@ -108,6 +108,13 @@ employer-specific system names, topology and deployment details.
       <b>Board de Tarefas Java</b> — JDBC, Migrations, Workflow Rules &amp; JUnit 5
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href=".NET/DIO/BancoDeDados/"><img src="docs/capas/21-filmes-sql-dotnet.png" width="100%" alt="Filmes SQL .NET" /></a><br/>
+      <b>Filmes SQL .NET 10</b> — SQL Server, Dapper, Window Functions &amp; Testcontainers
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -126,7 +133,12 @@ employer-specific system names, topology and deployment details.
   periods, long-stay pricing policies, JSON persistence and 24 xUnit tests) and
   [`Celular`](.NET/DIO/Celular/README.md) (DIO OOP phone challenge with `Smartphone`, `Nokia`
   and `Iphone` + layered `.NET 10` rewrite in `melhorando-repos/` with Luhn-validated IMEI,
-  per-platform app stores, a call state machine, JSON persistence and 38 xUnit tests).
+  per-platform app stores, a call state machine, JSON persistence and 38 xUnit tests) and
+  [`BancoDeDados`](.NET/DIO/BancoDeDados/README.md) (DIO movies database challenge: the 12
+  official T-SQL queries on SQL Server 2022 via Docker Compose + `.NET 10` analytics rewrite in
+  `melhorando-repos/` with Dapper, parameterized deterministic queries, 5 extra window-function
+  analytics, re-runnable versioned scripts with indexes, and 63 xUnit tests on a real SQL Server
+  through Testcontainers).
 
 ### `HTML`
 
@@ -288,6 +300,10 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **.NET DIO `BancoDeDados`:** run `./executar-consultas.ps1` inside
+  `.NET/DIO/BancoDeDados/DesafioFilmes` (Docker required) for the 12 challenge queries, or
+  `dotnet test .NET/DIO/BancoDeDados/melhorando-repos/FilmesAnalytics.slnx -c Release` for the
+  `.NET 10` version ([`.NET/DIO/BancoDeDados/README.md`](.NET/DIO/BancoDeDados/README.md)).
 - **.NET DIO `Celular`:** run `dotnet run --project .NET/DIO/Celular/DesafioPOO/DesafioPOO.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Celular/melhorando-repos/PhoneFleet.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Celular/README.md`](.NET/DIO/Celular/README.md)).

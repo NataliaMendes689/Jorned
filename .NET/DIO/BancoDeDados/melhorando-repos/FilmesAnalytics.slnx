@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FilmesAnalytics.Domain/FilmesAnalytics.Domain.csproj" />
+    <Project Path="src/FilmesAnalytics.Infrastructure/FilmesAnalytics.Infrastructure.csproj" />
+    <Project Path="src/FilmesAnalytics.Cli/FilmesAnalytics.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FilmesAnalytics.Tests/FilmesAnalytics.Tests.csproj" />
+  </Folder>
+</Solution>
