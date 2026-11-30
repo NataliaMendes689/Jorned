@@ -103,7 +103,10 @@ employer-specific system names, topology and deployment details.
       <a href="HTML/DIO/WikiAcessivel/"><img src="docs/capas/19-wiki-html.png" width="100%" alt="Wiki Acessivel" /></a><br/>
       <b>Wiki Acessível</b> — Semantic Landmarks, WCAG Contrast &amp; node:test Audit
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Java/DIO/Board/"><img src="docs/capas/20-board-java.png" width="100%" alt="Board Java" /></a><br/>
+      <b>Board de Tarefas Java</b> — JDBC, Migrations, Workflow Rules &amp; JUnit 5
+    </td>
   </tr>
 </table>
 
@@ -200,6 +203,12 @@ employer-specific system names, topology and deployment details.
   with `sealed` cells, immutable copy-on-write boards, a strict argument parser, a
   most-constrained-cell backtracking solver with hints, console ports for scripted tests,
   `-Xlint:all -Werror` and 37 JUnit 5 tests. See its [README](Java/DIO/Sudoku/README.md).
+- [`DIO/Board`](Java/DIO/Board/) — DIO task board challenge (Gradle, Liquibase, JDBC DAOs and
+  console menus on MySQL via Docker Compose) + Java 21 rewrite in `melhorando-repos/` with
+  immutable domain records, enforced column order and card workflow rules (next column only,
+  cancel from any non-final column, blocked cards frozen), JDBC adapters with explicit
+  transactions, Flyway, time-per-column and block reports, and 42 JUnit 5 tests. See its
+  [README](Java/DIO/Board/README.md).
 
 ### `Go`
 
@@ -282,6 +291,10 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Celular`:** run `dotnet run --project .NET/DIO/Celular/DesafioPOO/DesafioPOO.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Celular/melhorando-repos/PhoneFleet.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Celular/README.md`](.NET/DIO/Celular/README.md)).
+- **Java DIO `Board`:** run `docker compose up -d`, `./gradlew installDist` and `build/install/Board/bin/Board` inside
+  `Java/DIO/Board/DesafioBoard` for the challenge submission, or `mvn -B verify` inside
+  `Java/DIO/Board/melhorando-repos` for the Java 21 rewrite
+  ([`Java/DIO/Board/README.md`](Java/DIO/Board/README.md)).
 - **Java DIO `Sudoku`:** run `mvn -B verify` inside `Java/DIO/Sudoku/DesafioSudoku` for the
   challenge submission (pass the board from `Java/DIO/Sudoku/sample-board.txt` as program
   arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21

@@ -1,0 +1,17 @@
+name: dio-board-pro
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: board
+      MYSQL_USER: board
+      MYSQL_PASSWORD: board
+      MYSQL_ROOT_PASSWORD: root-local-only
+    ports:
+      - "${BOARD_DB_PORT:-3307}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uboard", "-pboard"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
