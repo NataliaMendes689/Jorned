@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acessibilidade na Web — Wiki Acessível</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="assets/images/logo.svg" width="200" alt="Wiki Acessível — página inicial"></a>
+        </div>
+    </header>
+
+    <nav class="bar" aria-label="Você está em">
+        <a href="index.html">Início</a> › Acessibilidade na Web
+    </nav>
+
+    <div class="content">
+        <nav class="sidebar" aria-label="Tópicos relacionados">
+            <h2>Tópicos</h2>
+            <ul>
+                <li><a href="https://www.w3.org/WAI/">Iniciativa de Acessibilidade na Web (WAI)</a></li>
+                <li><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></li>
+                <li><a href="https://www.nvaccess.org/">Leitor de tela NVDA</a></li>
+                <li><a href="https://pt.wikipedia.org/">Enciclopédia livre em português</a></li>
+            </ul>
+        </nav>
+
+        <main class="main">
+            <article>
+                <h1>Acessibilidade na Web</h1>
+                <p><strong>Acessibilidade na web</strong> é a prática de criar sites e aplicações que possam ser percebidos, entendidos, navegados e usados por todas as pessoas, incluindo pessoas com deficiência visual, auditiva, motora ou cognitiva, idosos e quem acessa em condições adversas, como tela pequena ou conexão lenta.</p>
+
+                <section>
+                    <h2 id="historico">Histórico</h2>
+                    <p>As Diretrizes de Acessibilidade para Conteúdo Web (WCAG) são publicadas pela Iniciativa de Acessibilidade na Web (WAI) do W3C. A versão 2.0 foi publicada em 2008, a 2.1 em 2018 e a 2.2 em outubro de 2023. Cada versão nova mantém os critérios da anterior e acrescenta outros.</p>
+                </section>
+
+                <section>
+                    <h2 id="principios">Princípios</h2>
+                    <p>As WCAG organizam seus critérios em quatro princípios. O conteúdo deve ser <strong>perceptível</strong>, <strong>operável</strong>, <strong>compreensível</strong> e <strong>robusto</strong>, o bastante para funcionar com diferentes navegadores e tecnologias assistivas.</p>
+                    <figure>
+                        <img src="assets/images/principios-pour.svg" width="480" alt="Quatro blocos: Perceptível (olho), Operável (tecla Tab), Compreensível (balão de fala) e Robusto (engrenagens).">
+                        <figcaption>Os quatro princípios das WCAG.</figcaption>
+                    </figure>
+                </section>
+
+                <section>
+                    <h2 id="niveis">Níveis de conformidade</h2>
+                    <p>Cada critério de sucesso tem um nível: A (o mínimo), AA e AAA (o mais exigente). Leis e políticas públicas costumam exigir o nível AA. Nele, por exemplo, o texto normal precisa de contraste de pelo menos 4,5:1 com o fundo.</p>
+                </section>
+
+                <section>
+                    <h2 id="tecnologias">Tecnologias assistivas</h2>
+                    <p>Leitores de tela, como o NVDA, gratuito para Windows, transformam o conteúdo da página em fala ou braile. Eles dependem de uma marcação correta: títulos em ordem, regiões como <code>header</code>, <code>nav</code> e <code>main</code>, e texto alternativo nas imagens.</p>
+                </section>
+
+                <section>
+                    <h2 id="boas-praticas">Boas práticas</h2>
+                    <ul>
+                        <li>Descrever imagens informativas no atributo <code>alt</code>.</li>
+                        <li>Garantir que tudo funcione apenas com o teclado.</li>
+                        <li>Manter contraste suficiente entre texto e fundo.</li>
+                        <li>Declarar o idioma da página com <code>lang</code>.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 id="legislacao">Legislação no Brasil</h2>
+                    <p>A Lei Brasileira de Inclusão da Pessoa com Deficiência (Lei nº 13.146/2015) torna obrigatória a acessibilidade nos sites mantidos por empresas com sede ou representação comercial no país e por órgãos de governo. O eMAG (Modelo de Acessibilidade em Governo Eletrônico) orienta os sites do governo federal.</p>
+                </section>
+            </article>
+        </main>
+
+        <aside class="anchors">
+            <nav aria-label="Neste artigo">
+                <h2>Neste Artigo</h2>
+                <ul>
+                    <li><a href="#historico">Histórico</a></li>
+                    <li><a href="#principios">Princípios</a></li>
+                    <li><a href="#niveis">Níveis de conformidade</a></li>
+                    <li><a href="#tecnologias">Tecnologias assistivas</a></li>
+                    <li><a href="#boas-praticas">Boas práticas</a></li>
+                    <li><a href="#legislacao">Legislação no Brasil</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p>Wiki Acessível — conteúdo original escrito para o desafio de HTML semântico e acessibilidade.</p>
+    </footer>
+</body>
+</html>
