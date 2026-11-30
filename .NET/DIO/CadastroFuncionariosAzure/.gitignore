@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+.env
+__azurite_db*
+__blobstorage__
+__queuestorage__
