@@ -1,0 +1,28 @@
+name: HTML DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "HTML/DIO/**"
+      - ".github/workflows/html-dio-ci.yml"
+  pull_request:
+    paths:
+      - "HTML/DIO/**"
+      - ".github/workflows/html-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run WebsiteBasico node:test suite
+        working-directory: HTML/DIO/WebsiteBasico/melhorando-repos
+        run: npm test
+      - name: Audit WebsiteBasico pages
+        working-directory: HTML/DIO/WebsiteBasico/melhorando-repos
+        run: npm run audit

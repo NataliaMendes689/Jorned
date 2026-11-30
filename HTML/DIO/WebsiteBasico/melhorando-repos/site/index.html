@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Linha do tempo da Web e do HTML, construída com HTML5 semântico e CSS acessível.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Uma Breve História da Web">
+  <meta property="og:description" content="Do hipertexto do CERN ao HTML Living Standard.">
+  <meta property="og:type" content="article">
+  <title>Uma Breve História da Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Desafio de Projeto <abbr title="Digital Innovation One">DIO</abbr></p>
+    <h1>Uma Breve História da Web</h1>
+    <p class="lead">
+      Do hipertexto do <abbr title="Organisation Européenne pour la Recherche Nucléaire">CERN</abbr>
+      ao <abbr title="HyperText Markup Language">HTML</abbr> Living Standard.
+    </p>
+    <nav aria-label="Seções da página">
+      <ul class="nav-list">
+        <li><a href="#origem">Origem</a></li>
+        <li><a href="#evolucao">Evolução</a></li>
+        <li><a href="#obsoletas">Tags obsoletas</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <article>
+      <section id="origem" aria-labelledby="origem-titulo">
+        <h2 id="origem-titulo">Como tudo começou</h2>
+        <p>
+          Em <time datetime="1989-03">março de 1989</time>, o cientista britânico <i lang="en">Tim Berners-Lee</i>
+          propôs no <abbr title="Organisation Européenne pour la Recherche Nucléaire">CERN</abbr> um sistema para
+          compartilhar documentos usando <mark>hipertexto</mark>. Dessa proposta nasceram três pilares que usamos até hoje:
+        </p>
+        <ol class="pillars">
+          <li><strong><abbr title="HyperText Markup Language">HTML</abbr></strong>: a linguagem que estrutura as páginas.</li>
+          <li><strong><abbr title="Hypertext Transfer Protocol">HTTP</abbr></strong>: o protocolo que transporta as páginas.</li>
+          <li><strong><abbr title="Uniform Resource Locator">URL</abbr></strong>: o endereço que localiza cada página.</li>
+        </ol>
+
+        <h3>A primeira página</h3>
+        <p>
+          O primeiro site da história entrou no ar em <time datetime="1991">1991</time> e continua disponível em
+          <a href="https://info.cern.ch/hypertext/WWW/TheProject.html" target="_blank" rel="noopener noreferrer">info.cern.ch<span class="visually-hidden"> (abre em nova aba)</span></a>.
+        </p>
+
+        <figure class="quote">
+          <blockquote cite="https://www.w3.org/press-releases/1997/ipo-announce/" lang="en">
+            <p>The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect.</p>
+          </blockquote>
+          <figcaption><small>Tim Berners-Lee, diretor do <abbr title="World Wide Web Consortium">W3C</abbr> e inventor da World Wide Web.</small></figcaption>
+        </figure>
+      </section>
+
+      <hr>
+
+      <section id="evolucao" aria-labelledby="evolucao-titulo">
+        <h2 id="evolucao-titulo">A evolução do HTML</h2>
+        <h3>Principais versões</h3>
+        <ol class="timeline">
+          <li><strong>HTML 2.0</strong> <small>(<time datetime="1995">1995</time>)</small>: primeira especificação oficial.</li>
+          <li><strong>HTML 4.01</strong> <small>(<time datetime="1999">1999</time>)</small>: separação entre conteúdo e apresentação.</li>
+          <li><strong>HTML5</strong> <small>(<time datetime="2014">2014</time>)</small>: tags semânticas, áudio e vídeo nativos.</li>
+          <li><strong>HTML Living Standard</strong>: atualizado continuamente pelo <abbr title="Web Hypertext Application Technology Working Group">WHATWG</abbr>.</li>
+        </ol>
+      </section>
+
+      <hr>
+
+      <section id="obsoletas" aria-labelledby="obsoletas-titulo">
+        <h2 id="obsoletas-titulo">Tags que ficaram no passado</h2>
+        <h3>De <code>&lt;font&gt;</code> para CSS</h3>
+        <p>
+          Antigamente cores e fontes eram definidas direto no HTML com a tag <code>&lt;font&gt;</code>.
+          Hoje esse papel é do <abbr title="Cascading Style Sheets">CSS</abbr>: o mesmo destaque abaixo
+          usa a classe <span class="legacy-font">.legacy-font</span> em vez de atributos de apresentação.
+        </p>
+        <p>
+          Por isso, a recomendação <del>use <code>&lt;font&gt;</code> para estilizar textos</del>
+          <ins>use CSS para estilizar textos</ins> mudou com o HTML5.
+        </p>
+        <h4>O que continua válido</h4>
+        <ul>
+          <li><code>&lt;u&gt;</code> ganhou outro sentido: marcar anotações, como a palavra <u class="spelling" title="Grafia correta: exceção">exessão</u> escrita com erro.</li>
+          <li><code>&lt;i&gt;</code> marca termos de outro idioma, como <i lang="en">hypertext</i>.</li>
+          <li><code>&lt;small&gt;</code> representa observações e textos legais.</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <section id="curiosidades" aria-labelledby="curiosidades-titulo">
+        <h2 id="curiosidades-titulo">Curiosidades com <code>sub</code> e <code>sup</code></h2>
+        <h3>Notação no texto</h3>
+        <h4>Potências e fórmulas</h4>
+        <h5>Crescimento exponencial</h5>
+        <p>De 1 site em <time datetime="1991">1991</time> para cerca de 10<sup>9</sup> sites hoje.</p>
+        <h5>Química no teclado</h5>
+        <p>Enquanto você navega, a água (H<sub>2</sub>O) do café esquecido ao lado do teclado esfria.</p>
+        <h6>Por que não usar só CSS?</h6>
+        <p><code>&lt;sub&gt;</code> e <code>&lt;sup&gt;</code> carregam significado: leitores de tela e buscadores entendem que 10<sup>9</sup> é uma potência.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><small>Desafio de Projeto DIO: Trilha HTML, Módulo 1. Feito por Natalia Mendes.</small></p>
+  </footer>
+</body>
+</html>

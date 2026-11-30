@@ -8,6 +8,7 @@ Oracle Next Education (ONE) and MCIO.
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 
 ## WCS architecture and engineering experience
 
@@ -77,6 +78,13 @@ employer-specific system names, topology and deployment details.
       <b>SQL 3FN Analytics</b> — Normalized 3NF, CTEs &amp; Window Functions
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/WebsiteBasico/"><img src="docs/capas/15-website-html.png" width="100%" alt="Website HTML" /></a><br/>
+      <b>Website HTML</b> — Semantic HTML5, Accessibility &amp; node:test Audit
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -93,6 +101,13 @@ employer-specific system names, topology and deployment details.
   [`Hospedagem`](.NET/DIO/Hospedagem/README.md) (DIO hotel booking challenge + layered
   `.NET 10` rewrite in `melhorando-repos/` with CPF/Passport validation, overlap-safe stay
   periods, long-stay pricing policies, JSON persistence and 24 xUnit tests).
+
+### `HTML`
+
+- [`DIO`](HTML/DIO/) — [`WebsiteBasico`](HTML/DIO/WebsiteBasico/README.md) (DIO HTML module 1
+  challenge using every required tag + semantic HTML5 rewrite in `melhorando-repos/` with
+  accessible CSS themes, `<font>` replaced by CSS, and a zero-dependency HTML auditor covered
+  by 21 `node:test` tests).
 
 ### `Java`
 
@@ -229,6 +244,10 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **HTML DIO `WebsiteBasico`:** open `HTML/DIO/WebsiteBasico/DesafioWebsite/index.html` for the
+  challenge submission, or run `npm test` and `npm run audit` in
+  `HTML/DIO/WebsiteBasico/melhorando-repos` for the semantic HTML5 version
+  ([`HTML/DIO/WebsiteBasico/README.md`](HTML/DIO/WebsiteBasico/README.md)).
 - **`melhorando-repos/` (JS, Java POO, SQL & MCIO IaC):**
   - JS (`Lógica de Programação - JavaScript/melhorando-repos`): `npm test`
   - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`

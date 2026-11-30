@@ -1,0 +1,13 @@
+{
+  "name": "html-dio-website-melhorando-repos",
+  "version": "1.0.0",
+  "description": "Website do desafio DIO reescrito com HTML5 semântico, CSS acessível e auditoria automatizada com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
