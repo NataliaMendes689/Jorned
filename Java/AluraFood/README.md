@@ -13,7 +13,7 @@ Ecossistema completo de microsserviços em **Spring Boot (2.6.7 / 2.7.3)** e **S
 
 ## Requisitos
 
-- Java 17+ (microsserviços) e Java 21 + Node.js 20+ (infraestrutura AWS CDK)
+- Java 21 (microsserviços e infraestrutura AWS CDK) + Node.js 20+ (AWS CDK)
 - Maven 3.8+
 - Docker e Docker Compose (para subir MySQL e RabbitMQ via [`docker-compose.yml`](docker-compose.yml))
 
