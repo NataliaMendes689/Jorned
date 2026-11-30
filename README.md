@@ -119,6 +119,13 @@ employer-specific system names, topology and deployment details.
       <b>API Bancária FastAPI</b> — Async SQLAlchemy, JWT, Decimal Money &amp; Pytest
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href=".NET/DIO/AgendamentoTarefas/"><img src="docs/capas/23-tarefas-api-dotnet.png" width="100%" alt="Tarefas API .NET" /></a><br/>
+      <b>Tarefas API .NET 10</b> — ASP.NET Core, EF Core, ETag Concurrency &amp; Testcontainers
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -142,7 +149,12 @@ employer-specific system names, topology and deployment details.
   official T-SQL queries on SQL Server 2022 via Docker Compose + `.NET 10` analytics rewrite in
   `melhorando-repos/` with Dapper, parameterized deterministic queries, 5 extra window-function
   analytics, re-runnable versioned scripts with indexes, and 63 xUnit tests on a real SQL Server
-  through Testcontainers).
+  through Testcontainers) and [`AgendamentoTarefas`](.NET/DIO/AgendamentoTarefas/README.md) (DIO
+  task scheduler Web API with Entity Framework: the official 8 `/Tarefa` endpoints with every TODO
+  implemented, a committed migration and SQL Server via Docker Compose + layered `.NET 10` Minimal
+  API in `melhorando-repos/` with a `TaskItem` aggregate, FluentValidation, timezone-aware day
+  filters through `TimeProvider`, pagination, rowversion/ETag concurrency, RFC 9457 errors and
+  59 xUnit tests, 24 of them against a real SQL Server through Testcontainers).
 
 ### `HTML`
 
@@ -314,6 +326,10 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **.NET DIO `AgendamentoTarefas`:** run `docker compose up -d`, `dotnet tool restore`,
+  `dotnet ef database update` and `dotnet run` inside `.NET/DIO/AgendamentoTarefas/TrilhaApiDesafio`
+  for the challenge submission, or `dotnet test .NET/DIO/AgendamentoTarefas/melhorando-repos/AgendaTarefas.slnx -c Release`
+  for the layered version ([`.NET/DIO/AgendamentoTarefas/README.md`](.NET/DIO/AgendamentoTarefas/README.md)).
 - **.NET DIO `BancoDeDados`:** run `./executar-consultas.ps1` inside
   `.NET/DIO/BancoDeDados/DesafioFilmes` (Docker required) for the 12 challenge queries, or
   `dotnet test .NET/DIO/BancoDeDados/melhorando-repos/FilmesAnalytics.slnx -c Release` for the

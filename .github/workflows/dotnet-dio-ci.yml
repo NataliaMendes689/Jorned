@@ -52,3 +52,11 @@ jobs:
           dotnet restore FilmesAnalytics.slnx
           dotnet build FilmesAnalytics.slnx -c Release --no-restore -warnaserror
           dotnet test FilmesAnalytics.slnx -c Release --no-build --verbosity normal
+      - name: Build AgendamentoTarefas first delivery
+        run: dotnet build ".NET/DIO/AgendamentoTarefas/TrilhaApiDesafio/TrilhaApiDesafio.csproj" -c Release
+      - name: Restore, build with warnaserror, and test AgendaTarefas (Testcontainers SQL Server)
+        working-directory: .NET/DIO/AgendamentoTarefas/melhorando-repos
+        run: |
+          dotnet restore AgendaTarefas.slnx
+          dotnet build AgendaTarefas.slnx -c Release --no-restore -warnaserror
+          dotnet test AgendaTarefas.slnx -c Release --no-build --verbosity normal

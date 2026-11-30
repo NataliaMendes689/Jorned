@@ -1,12 +1,15 @@
 # Agendamento de Tarefas com Entity Framework (.NET / C#) — DIO Trilha .NET API
 
+![Tarefas API .NET](../../../docs/capas/23-tarefas-api-dotnet.png)
+
 Resolução do desafio de projeto **Construindo um Sistema de Agendamento de Tarefas com Entity Framework** da Formação .NET Developer (DIO), baseado em [`digitalinnovationone/trilha-net-api-desafio`](https://github.com/digitalinnovationone/trilha-net-api-desafio).
 
 ## Estrutura
 
-- [`TrilhaApiDesafio/`](TrilhaApiDesafio/): **entrega fiel ao desafio oficial.** Mantém os nomes do projeto original (`OrganizadorContext`, `TarefaController`, `Tarefa`, `EnumStatusTarefa`), as mesmas rotas e todos os `TODO` implementados com Entity Framework. Foi migrada de .NET 6 para **.NET 10** com EF Core 10.0.15 e Swashbuckle 10.3.1, serializa o status como texto (`"Pendente"`/`"Finalizado"`) e traz a migração `CriacaoTabelaTarefa` versionada e um `docker-compose.yml` com SQL Server 2022 Developer.
+- [`TrilhaApiDesafio/`](TrilhaApiDesafio/): **primeira entrega, fiel ao desafio oficial.** Mantém os nomes do projeto original (`OrganizadorContext`, `TarefaController`, `Tarefa`, `EnumStatusTarefa`), as mesmas rotas e todos os `TODO` implementados com Entity Framework. Foi migrada de .NET 6 para **.NET 10** com EF Core 10.0.15 e Swashbuckle 10.3.1, serializa o status como texto (`"Pendente"`/`"Finalizado"`) e traz a migração `CriacaoTabelaTarefa` versionada e um `docker-compose.yml` com SQL Server 2022 Developer.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional em .NET 10.** Camadas `Domain`, `Application`, `Infrastructure` e `Api` (Minimal API em `/api/v1/tarefas`). O agregado `TaskItem` protege as invariantes. Os filtros usam o dia local com `TimeProvider` e as datas ficam em UTC. Há paginação, ordenação, concorrência otimista com `rowversion` + ETag/If-Match (412/409), erros RFC 9457, OpenAPI e `/health`. São 59 testes **xUnit**: 35 de unidade e 24 de integração com **Testcontainers** num SQL Server 2022 real. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 
-## Endpoints
+## Primeira entrega: endpoints
 
 | Verbo | Endpoint | Parâmetro | Body | Respostas |
 |---|---|---|---|---|
@@ -45,16 +48,21 @@ Fluxo validado com `dotnet ef database update`, a API em execução e `curl` con
 | `PUT /Tarefa/1`, sem `data` e com id 999 | 200 com a tarefa alterada, 400 e 404 |
 | `DELETE /Tarefa/2` duas vezes | 204 e depois 404 |
 
-## Como executar
+## Como executar e testar
 
 ```powershell
-# Docker em execução
+# Primeira entrega (Docker em execução)
 cd TrilhaApiDesafio
 docker compose up -d --wait
 dotnet tool restore
 dotnet ef database update
 dotnet run              # Swagger em http://localhost:5181/swagger
 docker compose down -v
+
+# Versão avançada (.NET 10 + xUnit + Testcontainers)
+cd ../melhorando-repos
+dotnet build AgendaTarefas.slnx -c Release -warnaserror
+dotnet test AgendaTarefas.slnx -c Release --no-build
 ```
 
 A senha do SQL Server (`Dev_Only_Passw0rd!`) é apenas um valor de desenvolvimento local. Para trocar, defina `MSSQL_SA_PASSWORD` e ajuste a connection string `ConexaoPadrao`.

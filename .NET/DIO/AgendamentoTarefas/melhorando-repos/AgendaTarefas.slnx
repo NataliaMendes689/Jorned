@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgendaTarefas.Domain/AgendaTarefas.Domain.csproj" />
+    <Project Path="src/AgendaTarefas.Application/AgendaTarefas.Application.csproj" />
+    <Project Path="src/AgendaTarefas.Infrastructure/AgendaTarefas.Infrastructure.csproj" />
+    <Project Path="src/AgendaTarefas.Api/AgendaTarefas.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgendaTarefas.UnitTests/AgendaTarefas.UnitTests.csproj" />
+    <Project Path="tests/AgendaTarefas.IntegrationTests/AgendaTarefas.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
