@@ -1,0 +1,7 @@
+body { font-family: Arial, Helvetica, sans-serif; max-width: 960px; margin: 0 auto; padding: 8px; }
+#menu { padding: 8px 0; }
+#header img { display: block; height: auto; }
+#content { padding: 8px 0; }
+table { border-collapse: collapse; }
+th { background: #dbeafe; }
+input[type=text], input[type=email], textarea { width: 100%; max-width: 420px; }

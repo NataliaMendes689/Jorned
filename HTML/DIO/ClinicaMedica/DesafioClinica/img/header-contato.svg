@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t">
+  <title id="t">Mapa com marcador e balão de conversa ilustrados</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6ea5"/><stop offset="1" stop-color="#57b894"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#g)"/>
+  <g stroke="#ffffff" stroke-opacity="0.25" stroke-width="4" fill="none"><path d="M0 220 L300 120 L620 200 L900 90 L1200 170"/><path d="M200 0 L260 300"/><path d="M820 0 L720 300"/></g>
+  <g transform="translate(420,40)">
+    <path d="M90 210 C20 130 10 100 10 80 a80 80 0 0 1 160 0 c0 20 -10 50 -80 130z" fill="#ff6b6b"/>
+    <circle cx="90" cy="80" r="32" fill="#ffffff"/>
+    <rect x="82" y="60" width="16" height="40" fill="#ff6b6b"/><rect x="70" y="72" width="40" height="16" fill="#ff6b6b"/>
+    <ellipse cx="90" cy="226" rx="60" ry="10" fill="#000" opacity="0.2"/>
+  </g>
+  <g transform="translate(700,70)">
+    <rect width="260" height="130" rx="22" fill="#ffffff"/>
+    <path d="M40 130 l-14 40 l56 -40z" fill="#ffffff"/>
+    <g fill="#3a86a8"><circle cx="85" cy="65" r="12"/><circle cx="130" cy="65" r="12"/><circle cx="175" cy="65" r="12"/></g>
+  </g>
+</svg>

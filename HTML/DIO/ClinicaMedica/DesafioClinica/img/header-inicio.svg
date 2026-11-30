@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t">
+  <title id="t">Fachada ilustrada de uma clínica com cruz médica</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6f97"/><stop offset="1" stop-color="#2a9d8f"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#g)"/>
+<g fill="#ffffff" opacity="0.12"><rect x="93.33333333333333" y="40.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="80.0" y="53.333333333333336" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g><g fill="#ffffff" opacity="0.12"><rect x="283.3333333333333" y="110.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="270.0" y="123.33333333333333" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g><g fill="#ffffff" opacity="0.12"><rect x="473.3333333333333" y="180.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="460.0" y="193.33333333333334" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g><g fill="#ffffff" opacity="0.12"><rect x="663.3333333333334" y="40.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="650.0" y="53.333333333333336" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g><g fill="#ffffff" opacity="0.12"><rect x="853.3333333333334" y="110.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="840.0" y="123.33333333333333" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g><g fill="#ffffff" opacity="0.12"><rect x="1043.3333333333333" y="180.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="1030.0" y="193.33333333333334" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g><g fill="#ffffff" opacity="0.12"><rect x="1233.3333333333333" y="40.0" width="13.333333333333334" height="40" rx="3.3333333333333335"/><rect x="1220.0" y="53.333333333333336" width="40" height="13.333333333333334" rx="3.3333333333333335"/></g>  <g transform="translate(330,50)">
+    <rect x="0" y="120" width="540" height="130" fill="#ffffff" opacity="0.95"/>
+    <rect x="150" y="40" width="240" height="210" fill="#f1f5ff"/>
+    <rect x="240" y="170" width="60" height="80" fill="#2a7f6f"/>
+    <g fill="#9fd8cb">
+      <rect x="30" y="145" width="70" height="50"/><rect x="440" y="145" width="70" height="50"/>
+      <rect x="175" y="110" width="50" height="40"/><rect x="315" y="110" width="50" height="40"/>
+    </g>
+    <circle cx="270" cy="85" r="28" fill="#2a7f6f"/>
+    <rect x="263" y="66" width="14" height="38" fill="#fff"/><rect x="251" y="78" width="38" height="14" fill="#fff"/>
+    <rect x="-40" y="250" width="620" height="10" fill="#1d4f48" opacity="0.6"/>
+  </g>
+</svg>
