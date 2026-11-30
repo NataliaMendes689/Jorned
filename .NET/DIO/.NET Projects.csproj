@@ -6,7 +6,7 @@
     <RootNamespace>_NET_Projects</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <DefaultItemExcludes>$(DefaultItemExcludes);Estacionamento/**;Hospedagem/**;Celular/**;BancoDeDados/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Estacionamento/**;Hospedagem/**;Celular/**;BancoDeDados/**;AgendamentoTarefas/**</DefaultItemExcludes>
   </PropertyGroup>
 
 </Project>
