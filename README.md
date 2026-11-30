@@ -63,16 +63,21 @@ employer-specific system names, topology and deployment details.
       <b>Estacionamento .NET 10</b> — Mercosul Plates, Pricing Policies &amp; xUnit
     </td>
     <td width="50%" align="center">
+      <a href=".NET/DIO/Hospedagem/"><img src="docs/capas/14-hospedagem-dotnet.png" width="100%" alt="Hospedagem .NET" /></a><br/>
+      <b>Hospedagem .NET 10</b> — Booking Domain, Stay Pricing &amp; xUnit
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
       <a href="Go/IntegracaoContinua/"><img src="docs/capas/07-go-alunos-ci.png" width="100%" alt="Go Alunos API" /></a><br/>
       <b>Go Alunos API</b> — Go 1.22, Gin, GORM, PostgreSQL &amp; CI
     </td>
+    <td width="50%" align="center">
+      <a href="SQL/melhorando-repos/"><img src="docs/capas/11-sql-3fn-analytics.png" width="100%" alt="SQL 3FN Analytics" /></a><br/>
+      <b>SQL 3FN Analytics</b> — Normalized 3NF, CTEs &amp; Window Functions
+    </td>
   </tr>
 </table>
-
-<p align="center">
-  <a href="SQL/melhorando-repos/"><img src="docs/capas/11-sql-3fn-analytics.png" width="49%" alt="SQL 3FN Analytics" /></a><br/>
-  <b>SQL 3FN Analytics</b> — Normalized 3NF, CTEs &amp; Window Functions
-</p>
 
 ## Repository structure
 
@@ -81,10 +86,13 @@ employer-specific system names, topology and deployment details.
 - [`Alura`](.NET/Alura/) — course projects, including `Carreira`, `PetShop`,
   `ScreenSound`, `VideoFlix` and `AluraFilmes`. The [Carreira README](.NET/Alura/Carreira/README.md)
   documents the CursosOnline API.
-- [`DIO`](.NET/DIO/) — C# study examples ([examples guide](.NET/DIO/Examples/README.md)) and
+- [`DIO`](.NET/DIO/) — C# study examples ([examples guide](.NET/DIO/Examples/README.md)),
   [`Estacionamento`](.NET/DIO/Estacionamento/README.md) (DIO parking challenge + layered
   `.NET 10` rewrite in `melhorando-repos/` with Mercosul/legacy plate validation, pricing
-  strategies, JSON persistence and 17 xUnit tests).
+  strategies, JSON persistence and 17 xUnit tests) and
+  [`Hospedagem`](.NET/DIO/Hospedagem/README.md) (DIO hotel booking challenge + layered
+  `.NET 10` rewrite in `melhorando-repos/` with CPF/Passport validation, overlap-safe stay
+  periods, long-stay pricing policies, JSON persistence and 24 xUnit tests).
 
 ### `Java`
 
@@ -218,6 +226,9 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Estacionamento`:** run `dotnet run --project .NET/DIO/Estacionamento/DesafioFundamentos/DesafioFundamentos.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Estacionamento/melhorando-repos/ParkingSystem.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Estacionamento/README.md`](.NET/DIO/Estacionamento/README.md)).
+- **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
+  for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
+  for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
 - **`melhorando-repos/` (JS, Java POO, SQL & MCIO IaC):**
   - JS (`Lógica de Programação - JavaScript/melhorando-repos`): `npm test`
   - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`

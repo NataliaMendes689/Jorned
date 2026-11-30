@@ -30,3 +30,11 @@ jobs:
           dotnet restore ParkingSystem.slnx
           dotnet build ParkingSystem.slnx -c Release --no-restore -warnaserror
           dotnet test ParkingSystem.slnx -c Release --no-build --verbosity normal
+      - name: Build Hospedagem first delivery
+        run: dotnet build ".NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj" -c Release
+      - name: Restore, build with warnaserror, and test HotelBooking
+        working-directory: .NET/DIO/Hospedagem/melhorando-repos
+        run: |
+          dotnet restore HotelBooking.slnx
+          dotnet build HotelBooking.slnx -c Release --no-restore -warnaserror
+          dotnet test HotelBooking.slnx -c Release --no-build --verbosity normal
