@@ -38,3 +38,11 @@ jobs:
           dotnet restore HotelBooking.slnx
           dotnet build HotelBooking.slnx -c Release --no-restore -warnaserror
           dotnet test HotelBooking.slnx -c Release --no-build --verbosity normal
+      - name: Build Celular first delivery
+        run: dotnet build ".NET/DIO/Celular/DesafioPOO/DesafioPOO.csproj" -c Release
+      - name: Restore, build with warnaserror, and test PhoneFleet
+        working-directory: .NET/DIO/Celular/melhorando-repos
+        run: |
+          dotnet restore PhoneFleet.slnx
+          dotnet build PhoneFleet.slnx -c Release --no-restore -warnaserror
+          dotnet test PhoneFleet.slnx -c Release --no-build --verbosity normal

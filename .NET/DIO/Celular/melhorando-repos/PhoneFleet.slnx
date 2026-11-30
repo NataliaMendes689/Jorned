@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PhoneFleet.Domain/PhoneFleet.Domain.csproj" />
+    <Project Path="src/PhoneFleet.Application/PhoneFleet.Application.csproj" />
+    <Project Path="src/PhoneFleet.Cli/PhoneFleet.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PhoneFleet.Tests/PhoneFleet.Tests.csproj" />
+  </Folder>
+</Solution>

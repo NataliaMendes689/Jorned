@@ -88,6 +88,13 @@ employer-specific system names, topology and deployment details.
       <b>Sudoku Java 21</b> — Sealed Records, Backtracking Solver &amp; JUnit 5
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href=".NET/DIO/Celular/"><img src="docs/capas/17-celular-dotnet.png" width="100%" alt="Celular .NET" /></a><br/>
+      <b>Celular .NET 10</b> — Polymorphism, IMEI Validation &amp; xUnit
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -103,7 +110,10 @@ employer-specific system names, topology and deployment details.
   strategies, JSON persistence and 17 xUnit tests) and
   [`Hospedagem`](.NET/DIO/Hospedagem/README.md) (DIO hotel booking challenge + layered
   `.NET 10` rewrite in `melhorando-repos/` with CPF/Passport validation, overlap-safe stay
-  periods, long-stay pricing policies, JSON persistence and 24 xUnit tests).
+  periods, long-stay pricing policies, JSON persistence and 24 xUnit tests) and
+  [`Celular`](.NET/DIO/Celular/README.md) (DIO OOP phone challenge with `Smartphone`, `Nokia`
+  and `Iphone` + layered `.NET 10` rewrite in `melhorando-repos/` with Luhn-validated IMEI,
+  per-platform app stores, a call state machine, JSON persistence and 38 xUnit tests).
 
 ### `HTML`
 
@@ -253,6 +263,9 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **.NET DIO `Celular`:** run `dotnet run --project .NET/DIO/Celular/DesafioPOO/DesafioPOO.csproj`
+  for the challenge submission, or `dotnet test .NET/DIO/Celular/melhorando-repos/PhoneFleet.slnx -c Release`
+  for the layered `.NET 10` version ([`.NET/DIO/Celular/README.md`](.NET/DIO/Celular/README.md)).
 - **Java DIO `Sudoku`:** run `mvn -B verify` inside `Java/DIO/Sudoku/DesafioSudoku` for the
   challenge submission (pass the board from `Java/DIO/Sudoku/sample-board.txt` as program
   arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21
