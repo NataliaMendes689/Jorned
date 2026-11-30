@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "desafio-api-bancaria"
+version = "0.1.0"
+description = "API bancária assíncrona com FastAPI (desafio DIO)"
+authors = ["Natalia Mendes"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.13"
+fastapi = "*"
+uvicorn = { extras = ["standard"], version = "*" }
+databases = { version = "*", extras = ["aiosqlite", "asyncpg"] }
+pyjwt = "*"
+psycopg2-binary = "*"
+pydantic-settings = "*"
+alembic = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+httpx = "*"
+
+[tool.ruff]
+line-length = 120
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
