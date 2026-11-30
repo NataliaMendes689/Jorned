@@ -1,0 +1,13 @@
+{
+  "name": "html-dio-wiki-acessivel-melhorando-repos",
+  "version": "1.0.0",
+  "description": "Artigo enciclopédico sobre acessibilidade na web com HTML5 semântico, índice navegável, notas de rodapé e auditoria automatizada com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

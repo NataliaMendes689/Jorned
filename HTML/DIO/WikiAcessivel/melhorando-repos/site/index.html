@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Artigo enciclopédico sobre acessibilidade na web: princípios das WCAG, níveis de conformidade, tecnologias assistivas e legislação brasileira.">
+  <title>Acessibilidade na Web — Wiki Acessível</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="img/marca.svg" width="48" height="48" alt="">
+      <span>
+        <span class="logo-nome">Wiki <span>Acessível</span></span>
+        <span class="logo-lema">a enciclopédia da web para todos</span>
+      </span>
+    </a>
+  </header>
+
+  <nav class="bar" aria-label="Trilha de navegação">
+    <ol>
+      <li><a href="index.html">Início</a></li>
+      <li><span aria-current="location">Acessibilidade na Web</span></li>
+    </ol>
+  </nav>
+
+  <div class="content">
+    <aside class="sidebar">
+      <nav aria-label="Portal">
+        <h2>Portal</h2>
+        <ul>
+          <li><a href="index.html" aria-current="page">Acessibilidade na Web</a></li>
+          <li><a href="glossario.html">Glossário</a></li>
+          <li><a href="glossario.html#leitor-de-tela">Leitor de tela</a></li>
+          <li><a href="glossario.html#texto-alternativo">Texto alternativo</a></li>
+          <li><a href="glossario.html#tecnologia-assistiva">Tecnologia assistiva</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="main" tabindex="-1">
+      <article>
+        <h1>Acessibilidade na Web</h1>
+
+        <table class="infobox">
+          <caption>Acessibilidade na Web em resumo</caption>
+          <tbody>
+            <tr><th scope="row">Diretriz de referência</th><td><abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.2</td></tr>
+            <tr><th scope="row">Publicada por</th><td><abbr title="World Wide Web Consortium">W3C</abbr>, por meio da <abbr title="Web Accessibility Initiative">WAI</abbr></td></tr>
+            <tr><th scope="row">Princípios</th><td>Perceptível, operável, compreensível e robusto</td></tr>
+            <tr><th scope="row">Níveis</th><td>A, AA e AAA</td></tr>
+            <tr><th scope="row">Lei no Brasil</th><td><abbr title="Lei Brasileira de Inclusão">LBI</abbr>, Lei nº 13.146/2015</td></tr>
+          </tbody>
+        </table>
+
+        <p class="lead"><dfn id="def-acessibilidade">Acessibilidade na web</dfn> é a prática de criar sites e aplicações que possam ser percebidos, entendidos, navegados e usados por todas as pessoas, incluindo pessoas com deficiência visual, auditiva, motora ou cognitiva, idosos e quem acessa em condições adversas, como tela pequena, sol forte ou conexão lenta.</p>
+        <p>Um site acessível não é uma versão separada para um público específico: é o mesmo site, escrito com marcação correta, que funciona bem com mouse, teclado, toque, voz e tecnologias assistivas.</p>
+
+        <section aria-labelledby="historico">
+          <h2 id="historico">Histórico</h2>
+          <p>As <span lang="en">Web Content Accessibility Guidelines</span> (Diretrizes de Acessibilidade para Conteúdo Web) são mantidas pela Iniciativa de Acessibilidade na Web do W3C. A versão 2.0 foi publicada em 2008 e a 2.1 em 2018. A versão 2.2 tornou-se recomendação do W3C em outubro de 2023<sup><a id="ref-1" href="#nota-1" aria-label="Nota 1">[1]</a></sup>.</p>
+          <p>As versões são compatíveis entre si: cada uma mantém, em geral, os critérios da anterior e acrescenta outros. A 2.2 é uma exceção pontual, pois tornou obsoleto o critério 4.1.1 (Análise).</p>
+        </section>
+
+        <section aria-labelledby="principios">
+          <h2 id="principios">Princípios</h2>
+          <p>Os critérios das WCAG são agrupados em quatro princípios, conhecidos pela sigla em inglês <span lang="en">POUR</span>:</p>
+          <figure>
+            <img src="img/principios-pour.svg" width="640" height="260" alt="Quatro blocos lado a lado: Perceptível, com um olho; Operável, com a tecla Tab; Compreensível, com um balão de fala; Robusto, com engrenagens.">
+            <figcaption>Os quatro princípios das WCAG. Ilustração original.</figcaption>
+          </figure>
+          <dl>
+            <dt><dfn id="def-perceptivel">Perceptível</dfn></dt>
+            <dd>A informação precisa chegar aos sentidos da pessoa: imagens com texto alternativo, vídeos com legenda, contraste suficiente.</dd>
+            <dt><dfn id="def-operavel">Operável</dfn></dt>
+            <dd>A interface precisa funcionar com diferentes formas de entrada, inclusive apenas o teclado, sem prazos impossíveis de cumprir.</dd>
+            <dt><dfn id="def-compreensivel">Compreensível</dfn></dt>
+            <dd>Textos claros, idioma declarado, navegação previsível e mensagens de erro que expliquem como corrigir o problema.</dd>
+            <dt><dfn id="def-robusto">Robusto</dfn></dt>
+            <dd>O código precisa ser interpretado de forma confiável por navegadores e tecnologias assistivas, atuais e futuras.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="niveis">
+          <h2 id="niveis">Níveis de conformidade</h2>
+          <p>Cada critério de sucesso tem um nível: <strong>A</strong> é o mínimo, <strong>AA</strong> é o intermediário e <strong>AAA</strong> é o mais exigente. Leis e políticas de acessibilidade costumam tomar o nível AA como meta.</p>
+          <p>Um exemplo de critério AA é o contraste mínimo: o texto normal precisa de uma razão de contraste de pelo menos 4,5:1 com o fundo, e o texto grande, de pelo menos 3:1<sup><a id="ref-2" href="#nota-2" aria-label="Nota 2">[2]</a></sup>.</p>
+        </section>
+
+        <section aria-labelledby="tecnologias">
+          <h2 id="tecnologias">Tecnologias assistivas</h2>
+          <p>Uma <dfn id="def-tecnologia-assistiva">tecnologia assistiva</dfn> é qualquer recurso que amplia a autonomia de uma pessoa com deficiência. Na web, as mais comuns são:</p>
+          <ul>
+            <li><strong>Leitores de tela</strong> (<span lang="en">screen readers</span>), que leem a página em voz sintetizada ou em linha braile. O <abbr title="NonVisual Desktop Access">NVDA</abbr> é um leitor de tela gratuito e de código aberto para Windows<sup><a id="ref-3" href="#nota-3" aria-label="Nota 3">[3]</a></sup>.</li>
+            <li><strong>Ampliadores de tela</strong>, que aumentam parte da tela para pessoas com baixa visão.</li>
+            <li><strong>Teclados alternativos e acionadores</strong>, usados por pessoas com mobilidade reduzida.</li>
+            <li><strong>Reconhecimento de voz</strong>, que permite navegar e preencher formulários falando.</li>
+          </ul>
+          <p>Todas dependem do mesmo alicerce: HTML semântico. Leitores de tela permitem pular entre títulos e regiões como <code>header</code>, <code>nav</code>, <code>main</code> e <code>footer</code>; por isso a ordem dos títulos e os rótulos das regiões importam.</p>
+        </section>
+
+        <section aria-labelledby="boas-praticas">
+          <h2 id="boas-praticas">Boas práticas</h2>
+          <h3 id="texto-alternativo">Texto alternativo</h3>
+          <p>Imagens informativas precisam de um <code>alt</code> que transmita a mesma informação. Imagens decorativas recebem <code>alt=""</code> para serem ignoradas pelo leitor de tela.</p>
+          <h3 id="teclado">Navegação por teclado</h3>
+          <p>Todo link, botão e campo deve ser alcançado com <kbd>Tab</kbd> e acionado com <kbd>Enter</kbd> ou <kbd>Espaço</kbd>, com um indicador de foco bem visível. Um link "Pular para o conteúdo" no topo poupa quem navega pelo teclado de percorrer o menu em toda página.</p>
+          <h3 id="contraste">Contraste e cor</h3>
+          <p>A cor não deve ser a única forma de transmitir informação, e o texto precisa de contraste suficiente com o fundo nos temas claro e escuro.</p>
+          <h3 id="idioma">Idioma</h3>
+          <p>O atributo <code>lang</code> no elemento <code>html</code> indica o idioma da página, e trechos em outra língua recebem seu próprio <code>lang</code>, para que o leitor de tela use a pronúncia correta.</p>
+        </section>
+
+        <section aria-labelledby="legislacao">
+          <h2 id="legislacao">Legislação no Brasil</h2>
+          <p>A Lei Brasileira de Inclusão da Pessoa com Deficiência, a Lei nº 13.146, de 6 de julho de 2015, determina no artigo 63 que é obrigatória a acessibilidade nos sites mantidos por empresas com sede ou representação comercial no país e por órgãos de governo<sup><a id="ref-4" href="#nota-4" aria-label="Nota 4">[4]</a></sup>.</p>
+          <p>Para os sites do governo, o <abbr title="Modelo de Acessibilidade em Governo Eletrônico">eMAG</abbr> reúne recomendações alinhadas às WCAG e adaptadas à realidade brasileira.</p>
+        </section>
+
+        <section aria-labelledby="notas" class="notas">
+          <h2 id="notas">Notas</h2>
+          <ol>
+            <li id="nota-1">Recomendação <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a>, publicada pelo W3C. <a href="#ref-1" aria-label="Voltar à chamada da nota 1">↩</a></li>
+            <li id="nota-2">Critério de sucesso 1.4.3, <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer">Contraste (mínimo)</a>. <a href="#ref-2" aria-label="Voltar à chamada da nota 2">↩</a></li>
+            <li id="nota-3">Página oficial do <a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">projeto NVDA</a>. <a href="#ref-3" aria-label="Voltar à chamada da nota 3">↩</a></li>
+            <li id="nota-4">Texto integral da <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.146/2015</a>. <a href="#ref-4" aria-label="Voltar à chamada da nota 4">↩</a></li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="referencias" class="referencias">
+          <h2 id="referencias">Referências</h2>
+          <ul>
+            <li><a href="https://www.w3.org/WAI/" target="_blank" rel="noopener noreferrer">Iniciativa de Acessibilidade na Web (WAI) do W3C</a></li>
+            <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">Visão geral das WCAG</a></li>
+            <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.2</a></li>
+            <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.146, de 6 de julho de 2015</a></li>
+            <li><a href="https://www.gov.br/governodigital/pt-br" target="_blank" rel="noopener noreferrer">Portal Governo Digital, onde é publicado o eMAG</a></li>
+            <li><a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">NV Access, projeto do leitor de tela NVDA</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <aside class="anchors">
+      <details class="toc" open>
+        <summary>Neste artigo</summary>
+        <nav aria-label="Neste artigo">
+          <ol>
+            <li><a href="#historico">Histórico</a></li>
+            <li><a href="#principios">Princípios</a></li>
+            <li><a href="#niveis">Níveis de conformidade</a></li>
+            <li><a href="#tecnologias">Tecnologias assistivas</a></li>
+            <li><a href="#boas-praticas">Boas práticas</a></li>
+            <li><a href="#legislacao">Legislação no Brasil</a></li>
+            <li><a href="#notas">Notas</a></li>
+            <li><a href="#referencias">Referências</a></li>
+          </ol>
+        </nav>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Wiki Acessível — conteúdo original escrito como projeto de estudo de HTML semântico e acessibilidade.</p>
+    <p>Projeto independente, sem vínculo com enciclopédias ou organizações citadas.</p>
+  </footer>
+</body>
+</html>

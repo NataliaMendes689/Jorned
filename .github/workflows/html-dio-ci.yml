@@ -32,3 +32,9 @@ jobs:
       - name: Audit ClinicaMedica pages
         working-directory: HTML/DIO/ClinicaMedica/melhorando-repos
         run: npm run audit
+      - name: Run WikiAcessivel node:test suite
+        working-directory: HTML/DIO/WikiAcessivel/melhorando-repos
+        run: npm test
+      - name: Audit WikiAcessivel pages
+        working-directory: HTML/DIO/WikiAcessivel/melhorando-repos
+        run: npm run audit

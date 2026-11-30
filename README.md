@@ -98,6 +98,13 @@ employer-specific system names, topology and deployment details.
       <b>Clínica HTML</b> — Forms, Tables, Accessibility &amp; node:test Audit
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/WikiAcessivel/"><img src="docs/capas/19-wiki-html.png" width="100%" alt="Wiki Acessivel" /></a><br/>
+      <b>Wiki Acessível</b> — Semantic Landmarks, WCAG Contrast &amp; node:test Audit
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -126,7 +133,10 @@ employer-specific system names, topology and deployment details.
   by 21 `node:test` tests) and [`ClinicaMedica`](HTML/DIO/ClinicaMedica/README.md) (DIO module 2
   four-page clinic site with menu, tables, iframe map and contact form + accessible rewrite in
   `melhorando-repos/` with a 21-rule auditor, form/table/iframe checks, cross-page consistency
-  tests and 44 `node:test` tests).
+  tests and 44 `node:test` tests) and [`WikiAcessivel`](HTML/DIO/WikiAcessivel/README.md) (DIO
+  module 3 Wikipedia-style article on web accessibility, rebuilt from the official template with
+  semantic landmarks + `melhorando-repos/` with an article and glossary, infobox, footnotes,
+  light/dark themes, a 24-rule auditor and 44 `node:test` tests including WCAG contrast checks).
 
 ### `Java`
 
@@ -280,6 +290,10 @@ Each project has its own requirements and run instructions:
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/WebsiteBasico/melhorando-repos` for the semantic HTML5 version
   ([`HTML/DIO/WebsiteBasico/README.md`](HTML/DIO/WebsiteBasico/README.md)).
+- **HTML DIO `WikiAcessivel`:** open `HTML/DIO/WikiAcessivel/DesafioWiki/index.html` for the
+  challenge submission, or run `npm test` and `npm run audit` in
+  `HTML/DIO/WikiAcessivel/melhorando-repos` for the accessible version
+  ([`HTML/DIO/WikiAcessivel/README.md`](HTML/DIO/WikiAcessivel/README.md)).
 - **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version

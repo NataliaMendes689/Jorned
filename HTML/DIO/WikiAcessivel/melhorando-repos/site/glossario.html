@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Glossário de termos e siglas de acessibilidade na web usados no artigo da Wiki Acessível.">
+  <title>Glossário — Wiki Acessível</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="img/marca.svg" width="48" height="48" alt="">
+      <span>
+        <span class="logo-nome">Wiki <span>Acessível</span></span>
+        <span class="logo-lema">a enciclopédia da web para todos</span>
+      </span>
+    </a>
+  </header>
+
+  <nav class="bar" aria-label="Trilha de navegação">
+    <ol>
+      <li><a href="index.html">Início</a></li>
+      <li><span aria-current="location">Glossário</span></li>
+    </ol>
+  </nav>
+
+  <div class="content">
+    <aside class="sidebar">
+      <nav aria-label="Portal">
+        <h2>Portal</h2>
+        <ul>
+          <li><a href="index.html">Acessibilidade na Web</a></li>
+          <li><a href="glossario.html" aria-current="page">Glossário</a></li>
+          <li><a href="glossario.html#leitor-de-tela">Leitor de tela</a></li>
+          <li><a href="glossario.html#texto-alternativo">Texto alternativo</a></li>
+          <li><a href="glossario.html#tecnologia-assistiva">Tecnologia assistiva</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="main" tabindex="-1">
+      <article>
+        <h1>Glossário</h1>
+        <p class="lead">Termos e siglas usados no artigo <a href="index.html">Acessibilidade na Web</a>, em ordem alfabética dentro de cada grupo.</p>
+
+        <section aria-labelledby="termos">
+          <h2 id="termos">Termos</h2>
+          <dl class="glossario">
+            <dt id="foco-visivel"><dfn>Foco visível</dfn></dt>
+            <dd>Indicação gráfica, geralmente um contorno, do elemento que recebe as teclas no momento.</dd>
+            <dt id="leitor-de-tela"><dfn>Leitor de tela</dfn> (<span lang="en">screen reader</span>)</dt>
+            <dd>Software que converte o conteúdo da tela em voz sintetizada ou braile e permite navegar por títulos, links e regiões.</dd>
+            <dt id="contraste"><dfn>Razão de contraste</dfn></dt>
+            <dd>Medida, de 1:1 a 21:1, da diferença de luminância entre duas cores. No nível AA, o texto normal precisa de pelo menos 4,5:1.</dd>
+            <dt id="marco"><dfn>Região</dfn> (<span lang="en">landmark</span>)</dt>
+            <dd>Área da página identificada por um elemento semântico, como <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code> ou <code>footer</code>.</dd>
+            <dt id="tecnologia-assistiva"><dfn>Tecnologia assistiva</dfn></dt>
+            <dd>Recurso, produto ou serviço que amplia a autonomia de pessoas com deficiência, como leitores e ampliadores de tela.</dd>
+            <dt id="texto-alternativo"><dfn>Texto alternativo</dfn></dt>
+            <dd>Descrição de uma imagem no atributo <code>alt</code>, lida no lugar da imagem por tecnologias assistivas.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="siglas">
+          <h2 id="siglas">Siglas</h2>
+          <dl class="glossario">
+            <dt id="sigla-emag"><abbr title="Modelo de Acessibilidade em Governo Eletrônico">eMAG</abbr></dt>
+            <dd>Modelo de Acessibilidade em Governo Eletrônico, conjunto de recomendações para sites do governo brasileiro.</dd>
+            <dt id="sigla-lbi"><abbr title="Lei Brasileira de Inclusão">LBI</abbr></dt>
+            <dd>Lei Brasileira de Inclusão da Pessoa com Deficiência, a Lei nº 13.146/2015.</dd>
+            <dt id="sigla-nvda"><abbr title="NonVisual Desktop Access">NVDA</abbr></dt>
+            <dd><span lang="en">NonVisual Desktop Access</span>, leitor de tela gratuito e de código aberto para Windows.</dd>
+            <dt id="sigla-w3c"><abbr title="World Wide Web Consortium">W3C</abbr></dt>
+            <dd><span lang="en">World Wide Web Consortium</span>, consórcio que desenvolve padrões abertos para a web.</dd>
+            <dt id="sigla-wai"><abbr title="Web Accessibility Initiative">WAI</abbr></dt>
+            <dd><span lang="en">Web Accessibility Initiative</span>, iniciativa do W3C dedicada à acessibilidade.</dd>
+            <dt id="sigla-wcag"><abbr title="Web Content Accessibility Guidelines">WCAG</abbr></dt>
+            <dd><span lang="en">Web Content Accessibility Guidelines</span>, as diretrizes internacionais de acessibilidade para conteúdo web.</dd>
+          </dl>
+        </section>
+      </article>
+    </main>
+
+    <aside class="anchors">
+      <details class="toc" open>
+        <summary>Neste artigo</summary>
+        <nav aria-label="Neste artigo">
+          <ol>
+            <li><a href="#termos">Termos</a></li>
+            <li><a href="#siglas">Siglas</a></li>
+          </ol>
+        </nav>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Wiki Acessível — conteúdo original escrito como projeto de estudo de HTML semântico e acessibilidade.</p>
+    <p>Projeto independente, sem vínculo com enciclopédias ou organizações citadas.</p>
+  </footer>
+</body>
+</html>
