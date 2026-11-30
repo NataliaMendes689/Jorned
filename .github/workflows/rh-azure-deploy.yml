@@ -1,0 +1,104 @@
+name: RH Azure Deploy (manual)
+
+# Execução somente manual: nenhum push, PR ou agendamento dispara este deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      resourceGroup:
+        description: "Resource group de destino (já existente)"
+        required: true
+        default: "rg-rhcadastro-dev"
+      location:
+        description: "Região do Azure"
+        required: true
+        default: "brazilsouth"
+      environmentName:
+        description: "Ambiente"
+        required: true
+        default: "dev"
+        type: choice
+        options: [dev, hml, prd]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: rh-azure-deploy-${{ inputs.environmentName }}
+  cancel-in-progress: false
+
+env:
+  PROJECT_DIR: .NET/DIO/CadastroFuncionariosAzure/melhorando-repos
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environmentName }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build and test before deploy
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          dotnet restore RhCadastro.slnx
+          dotnet build RhCadastro.slnx -c Release --no-restore -warnaserror
+          dotnet test RhCadastro.slnx -c Release --no-build
+
+      - name: Publish API
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: dotnet publish src/RhCadastro.Api/RhCadastro.Api.csproj -c Release -o ${{ runner.temp }}/api
+
+      - name: Build migrations bundle
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          dotnet tool restore
+          dotnet ef migrations bundle --project src/RhCadastro.Infrastructure --startup-project src/RhCadastro.Infrastructure -o ${{ runner.temp }}/efbundle --self-contained -r linux-x64
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy Bicep
+        id: infra
+        run: |
+          az deployment group create \
+            --resource-group "${{ inputs.resourceGroup }}" \
+            --template-file "${{ env.PROJECT_DIR }}/infra/main.bicep" \
+            --parameters location="${{ inputs.location }}" \
+                         environmentName="${{ inputs.environmentName }}" \
+                         sqlEntraAdminLogin="${{ secrets.SQL_ENTRA_ADMIN_LOGIN }}" \
+                         sqlEntraAdminObjectId="${{ secrets.SQL_ENTRA_ADMIN_OBJECT_ID }}" \
+                         sqlEntraAdminPrincipalType=Application \
+            --query properties.outputs -o json > outputs.json
+          echo "webApp=$(jq -r .webAppName.value outputs.json)" >> "$GITHUB_OUTPUT"
+          echo "sqlFqdn=$(jq -r .sqlServerFqdn.value outputs.json)" >> "$GITHUB_OUTPUT"
+          echo "sqlDb=$(jq -r .sqlDatabaseName.value outputs.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Apply EF Core migrations (Entra ID)
+        run: |
+          ${{ runner.temp }}/efbundle --connection "Server=tcp:${{ steps.infra.outputs.sqlFqdn }},1433;Database=${{ steps.infra.outputs.sqlDb }};Authentication=Active Directory Default;Encrypt=True;"
+
+      - name: Grant database access to the Web App identity
+        run: |
+          curl -sSL https://github.com/microsoft/go-sqlcmd/releases/latest/download/sqlcmd-linux-amd64.tar.bz2 | tar -xj sqlcmd
+          APP="${{ steps.infra.outputs.webApp }}"
+          cat > grant.sql <<SQL
+          IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = '$APP')
+            CREATE USER [$APP] FROM EXTERNAL PROVIDER;
+          ALTER ROLE db_datareader ADD MEMBER [$APP];
+          ALTER ROLE db_datawriter ADD MEMBER [$APP];
+          SQL
+          ./sqlcmd -S "${{ steps.infra.outputs.sqlFqdn }}" -d "${{ steps.infra.outputs.sqlDb }}" --authentication-method ActiveDirectoryDefault -i grant.sql
+
+      - name: Deploy API to App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ steps.infra.outputs.webApp }}
+          package: ${{ runner.temp }}/api

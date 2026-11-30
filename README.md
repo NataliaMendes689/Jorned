@@ -130,6 +130,13 @@ employer-specific system names, topology and deployment details.
       <b>Dio Bank TypeScript</b> — Fastify, Zod, Integer Money &amp; Vitest
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href=".NET/DIO/CadastroFuncionariosAzure/"><img src="docs/capas/25-rh-azure-dotnet.png" width="100%" alt="RH Azure .NET" /></a><br/>
+      <b>RH Azure .NET 10</b> — Azure SQL, Table Storage Audit, Outbox &amp; Bicep
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -158,7 +165,14 @@ employer-specific system names, topology and deployment details.
   implemented, a committed migration and SQL Server via Docker Compose + layered `.NET 10` Minimal
   API in `melhorando-repos/` with a `TaskItem` aggregate, FluentValidation, timezone-aware day
   filters through `TimeProvider`, pagination, rowversion/ETag concurrency, RFC 9457 errors and
-  59 xUnit tests, 24 of them against a real SQL Server through Testcontainers).
+  59 xUnit tests, 24 of them against a real SQL Server through Testcontainers) and
+  [`CadastroFuncionariosAzure`](.NET/DIO/CadastroFuncionariosAzure/README.md) (DIO HR employee
+  registry for Azure: the official 4 `/Funcionario` endpoints with one Azure Table log per change,
+  running locally on SQL Server + Azurite + a layered `.NET 10` rewrite in `melhorando-repos/` with a
+  transactional outbox so no audit entry is lost, change history with diffs, rowversion/ETag
+  concurrency, Bicep for App Service, Azure SQL and Table Storage with managed identity, a manual-only
+  OIDC deploy workflow that was not executed, and 72 xUnit tests, 20 of them on real SQL Server and
+  Azurite through Testcontainers).
 
 ### `HTML`
 
@@ -338,6 +352,11 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **.NET DIO `CadastroFuncionariosAzure`:** run `docker compose up -d`, `dotnet tool restore`, `dotnet ef database update`
+  and `dotnet run` inside `.NET/DIO/CadastroFuncionariosAzure/TrilhaNetAzureDesafio` for the challenge
+  submission, or `dotnet test .NET/DIO/CadastroFuncionariosAzure/melhorando-repos/RhCadastro.slnx -c Release`
+  for the layered version. Cloud publishing is prepared but manual and not executed
+  ([`.NET/DIO/CadastroFuncionariosAzure/README.md`](.NET/DIO/CadastroFuncionariosAzure/README.md)).
 - **.NET DIO `AgendamentoTarefas`:** run `docker compose up -d`, `dotnet tool restore`,
   `dotnet ef database update` and `dotnet run` inside `.NET/DIO/AgendamentoTarefas/TrilhaApiDesafio`
   for the challenge submission, or `dotnet test .NET/DIO/AgendamentoTarefas/melhorando-repos/AgendaTarefas.slnx -c Release`

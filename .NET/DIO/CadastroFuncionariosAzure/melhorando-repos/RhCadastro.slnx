@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RhCadastro.Domain/RhCadastro.Domain.csproj" />
+    <Project Path="src/RhCadastro.Application/RhCadastro.Application.csproj" />
+    <Project Path="src/RhCadastro.Infrastructure/RhCadastro.Infrastructure.csproj" />
+    <Project Path="src/RhCadastro.Api/RhCadastro.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RhCadastro.UnitTests/RhCadastro.UnitTests.csproj" />
+    <Project Path="tests/RhCadastro.IntegrationTests/RhCadastro.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

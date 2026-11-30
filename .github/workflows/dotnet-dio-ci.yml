@@ -60,3 +60,17 @@ jobs:
           dotnet restore AgendaTarefas.slnx
           dotnet build AgendaTarefas.slnx -c Release --no-restore -warnaserror
           dotnet test AgendaTarefas.slnx -c Release --no-build --verbosity normal
+      - name: Build CadastroFuncionariosAzure first delivery
+        run: dotnet build ".NET/DIO/CadastroFuncionariosAzure/TrilhaNetAzureDesafio/TrilhaNetAzureDesafio.csproj" -c Release
+      - name: Restore, build with warnaserror, and test RhCadastro (Testcontainers SQL Server + Azurite)
+        working-directory: .NET/DIO/CadastroFuncionariosAzure/melhorando-repos
+        run: |
+          dotnet restore RhCadastro.slnx
+          dotnet build RhCadastro.slnx -c Release --no-restore -warnaserror
+          dotnet test RhCadastro.slnx -c Release --no-build --verbosity normal
+      - name: Validate RhCadastro Bicep offline (no Azure login)
+        working-directory: .NET/DIO/CadastroFuncionariosAzure/melhorando-repos/infra
+        run: |
+          az bicep install
+          az bicep build --file main.bicep --stdout > /dev/null
+          az bicep build-params --file main.bicepparam --stdout > /dev/null
