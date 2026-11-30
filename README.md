@@ -10,6 +10,7 @@ Oracle Next Education (ONE) and MCIO.
 ![SQL](https://img.shields.io/badge/SQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
 ## WCS architecture and engineering experience
 
@@ -124,7 +125,10 @@ employer-specific system names, topology and deployment details.
       <a href=".NET/DIO/AgendamentoTarefas/"><img src="docs/capas/23-tarefas-api-dotnet.png" width="100%" alt="Tarefas API .NET" /></a><br/>
       <b>Tarefas API .NET 10</b> — ASP.NET Core, EF Core, ETag Concurrency &amp; Testcontainers
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/DioBank/"><img src="docs/capas/24-dio-bank-typescript.png" width="100%" alt="Dio Bank TypeScript" /></a><br/>
+      <b>Dio Bank TypeScript</b> — Fastify, Zod, Integer Money &amp; Vitest
+    </td>
   </tr>
 </table>
 
@@ -238,6 +242,14 @@ employer-specific system names, topology and deployment details.
   transactions, Flyway, time-per-column and block reports, and 42 JUnit 5 tests. See its
   [README](Java/DIO/Board/README.md).
 
+### `TypeScript`
+
+- [`DIO/DioBank`](TypeScript/DIO/DioBank/) — DIO TypeScript bank challenge (deposit, withdraw,
+  loan, a +10 bonus account, private attributes and immutable name/account number) + TypeScript 5
+  strict REST API in `melhorando-repos/` with Fastify 5, zod, OpenAPI, RFC 9457 errors, integer-cent
+  money, validated CPF/CNPJ, an immutable ledger and 61 Vitest tests with 98% line coverage. See its
+  [README](TypeScript/DIO/DioBank/README.md).
+
 ### `Python`
 
 - [`DIO/ApiBancaria`](Python/DIO/ApiBancaria/) — DIO async banking API challenge with FastAPI
@@ -345,6 +357,10 @@ Each project has its own requirements and run instructions:
   challenge submission (pass the board from `Java/DIO/Sudoku/sample-board.txt` as program
   arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21
   rewrite ([`Java/DIO/Sudoku/README.md`](Java/DIO/Sudoku/README.md)).
+- **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
+  `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
+  inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
+  ([`TypeScript/DIO/DioBank/README.md`](TypeScript/DIO/DioBank/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`

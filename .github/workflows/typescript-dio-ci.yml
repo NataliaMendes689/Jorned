@@ -1,0 +1,44 @@
+name: TypeScript DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TypeScript/DIO/**"
+      - ".github/workflows/typescript-dio-ci.yml"
+  pull_request:
+    paths:
+      - "TypeScript/DIO/**"
+      - ".github/workflows/typescript-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            TypeScript/DIO/DioBank/DesafioDioBank/package-lock.json
+            TypeScript/DIO/DioBank/melhorando-repos/package-lock.json
+      - name: Dio Bank first delivery (build, run and test)
+        working-directory: TypeScript/DIO/DioBank/DesafioDioBank
+        run: |
+          npm ci
+          npm run build
+          npm run dev
+          npm test
+      - name: Install Dio Bank improved version
+        working-directory: TypeScript/DIO/DioBank/melhorando-repos
+        run: npm ci
+      - name: Lint and type-check
+        working-directory: TypeScript/DIO/DioBank/melhorando-repos
+        run: |
+          npm run lint
+          npm run typecheck
+      - name: Test with coverage
+        working-directory: TypeScript/DIO/DioBank/melhorando-repos
+        run: npm test
