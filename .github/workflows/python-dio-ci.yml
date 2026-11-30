@@ -1,0 +1,60 @@
+name: Python DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Python/DIO/**"
+      - ".github/workflows/python-dio-ci.yml"
+  pull_request:
+    paths:
+      - "Python/DIO/**"
+      - ".github/workflows/python-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: bank_test
+          POSTGRES_USER: bank
+          POSTGRES_PASSWORD: bank-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bank -d bank_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            Python/DIO/ApiBancaria/DesafioApiBancaria/requirements.txt
+            Python/DIO/ApiBancaria/melhorando-repos/pyproject.toml
+      - name: Test API Bancária first delivery
+        working-directory: Python/DIO/ApiBancaria/DesafioApiBancaria
+        run: |
+          python -m pip install -r requirements.txt
+          alembic upgrade head
+          python -m pytest -q
+      - name: Install API Bancária improved version
+        working-directory: Python/DIO/ApiBancaria/melhorando-repos
+        run: python -m pip install -e ".[dev]"
+      - name: Lint and type-check
+        working-directory: Python/DIO/ApiBancaria/melhorando-repos
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy src tests
+      - name: Test API Bancária improved version (SQLite + PostgreSQL)
+        working-directory: Python/DIO/ApiBancaria/melhorando-repos
+        env:
+          BANK_TEST_POSTGRES_URL: postgresql+asyncpg://bank:bank-ci-only@localhost:5432/bank_test
+        run: python -m pytest

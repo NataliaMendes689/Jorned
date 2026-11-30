@@ -9,6 +9,7 @@ Oracle Next Education (ONE) and MCIO.
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
 ## WCS architecture and engineering experience
 
@@ -113,7 +114,10 @@ employer-specific system names, topology and deployment details.
       <a href=".NET/DIO/BancoDeDados/"><img src="docs/capas/21-filmes-sql-dotnet.png" width="100%" alt="Filmes SQL .NET" /></a><br/>
       <b>Filmes SQL .NET 10</b> — SQL Server, Dapper, Window Functions &amp; Testcontainers
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Python/DIO/ApiBancaria/"><img src="docs/capas/22-api-bancaria-fastapi.png" width="100%" alt="API Bancaria FastAPI" /></a><br/>
+      <b>API Bancária FastAPI</b> — Async SQLAlchemy, JWT, Decimal Money &amp; Pytest
+    </td>
   </tr>
 </table>
 
@@ -222,6 +226,16 @@ employer-specific system names, topology and deployment details.
   transactions, Flyway, time-per-column and block reports, and 42 JUnit 5 tests. See its
   [README](Java/DIO/Board/README.md).
 
+### `Python`
+
+- [`DIO/ApiBancaria`](Python/DIO/ApiBancaria/) — DIO async banking API challenge with FastAPI
+  (deposits, withdrawals, statement, JWT and OpenAPI, following the reference structure) +
+  Python 3.13 rewrite in `melhorando-repos/` with domain/application/infrastructure/api layers,
+  `Decimal` money, SQLAlchemy 2 async with Alembic, optimistic locking against concurrent
+  overdrafts, OAuth2 + JWT with Argon2, per-user account isolation, RFC 9457 errors, idempotency
+  keys, a non-root Docker image with PostgreSQL 17, `ruff` + `mypy --strict` and 47 pytest tests.
+  See its [README](Python/DIO/ApiBancaria/README.md).
+
 ### `Go`
 
 - [`IntegracaoContinua`](Go/IntegracaoContinua/) — Go 1.22 REST API with Gin, GORM and
@@ -315,6 +329,10 @@ Each project has its own requirements and run instructions:
   challenge submission (pass the board from `Java/DIO/Sudoku/sample-board.txt` as program
   arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21
   rewrite ([`Java/DIO/Sudoku/README.md`](Java/DIO/Sudoku/README.md)).
+- **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
+  `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
+  `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`
+  ([`Python/DIO/ApiBancaria/README.md`](Python/DIO/ApiBancaria/README.md)).
 - **HTML DIO `WebsiteBasico`:** open `HTML/DIO/WebsiteBasico/DesafioWebsite/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/WebsiteBasico/melhorando-repos` for the semantic HTML5 version
