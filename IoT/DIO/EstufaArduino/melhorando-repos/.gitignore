@@ -1,0 +1,6 @@
+build_test
+build_cov
+*.gcda
+*.gcno
+*.gcov
+coverage.txt

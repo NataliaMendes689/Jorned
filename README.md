@@ -161,6 +161,13 @@ employer-specific system names, topology and deployment details.
       <b>Wireframe UX</b> — Mid-Fidelity One Page, Usability Heuristics &amp; Prototype
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="IoT/DIO/EstufaArduino/"><img src="docs/capas/31-estufa-arduino.png" width="100%" alt="Estufa Arduino" /></a><br/>
+      <b>Estufa Arduino</b> — TMP36, Hysteresis, Fail-Safe Logic &amp; C Unit Tests
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -308,6 +315,15 @@ employer-specific system names, topology and deployment details.
   keys, a non-root Docker image with PostgreSQL 17, `ruff` + `mypy --strict` and 47 pytest tests.
   See its [README](Python/DIO/ApiBancaria/README.md).
 
+### `IoT`
+
+- [`DIO/EstufaArduino`](IoT/DIO/EstufaArduino/) — DIO electronic circuits challenge: an Arduino Uno
+  greenhouse for TinkerCad that reads a TMP36, runs the fan at 30 °C or more and fires a red LED and a
+  buzzer above 50 °C + `melhorando-repos/` with the control logic in a hardware-free C99 library (moving
+  average, hysteresis, fail-safe on a disconnected sensor, non-blocking buzzer), 21 unit tests under
+  sanitizers at 100% line and branch coverage, and both sketches compiled for the Uno in CI. See its
+  [README](IoT/DIO/EstufaArduino/README.md).
+
 ### `UX/UI`
 
 - [`DIO/WireframeFoco`](UXUI/DIO/WireframeFoco/) — DIO mid-fidelity wireframe challenge: a one-page
@@ -399,6 +415,10 @@ Each project has its own requirements and run instructions:
   or start PostgreSQL 16 and the WebFlux API via
   [`Java/CodeChella/docker-compose.yml`](Java/CodeChella/docker-compose.yml)
   ([`Java/CodeChella/README.md`](Java/CodeChella/README.md)).
+- **IoT DIO `EstufaArduino`:** paste `IoT/DIO/EstufaArduino/DesafioEstufa/DesafioEstufa.ino` into a
+  TinkerCad Arduino circuit, or run `make test coverage` (or the `gcc:14` Docker image) inside
+  `IoT/DIO/EstufaArduino/melhorando-repos` for the logic tests
+  ([`IoT/DIO/EstufaArduino/README.md`](IoT/DIO/EstufaArduino/README.md)).
 - **UX/UI DIO `WireframeFoco`:** serve `UXUI/DIO/WireframeFoco` with `python -m http.server 5190`
   and open `/DesafioWireframe/wireframe.html` or `/melhorando-repos/prototipo/`; run `npm test` inside
   `UXUI/DIO/WireframeFoco/melhorando-repos` for the checks

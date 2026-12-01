@@ -1,0 +1,37 @@
+name: IoT DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "IoT/DIO/**"
+      - ".github/workflows/iot-dio-ci.yml"
+  pull_request:
+    paths:
+      - "IoT/DIO/**"
+      - ".github/workflows/iot-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  logic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit tests with sanitizers and coverage gate
+        working-directory: IoT/DIO/EstufaArduino/melhorando-repos
+        run: |
+          make test
+          make coverage
+
+  compile-sketches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compile both sketches for Arduino Uno
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          enable-warnings-report: true
+          sketch-paths: |
+            - IoT/DIO/EstufaArduino/DesafioEstufa
+            - IoT/DIO/EstufaArduino/melhorando-repos/EstufaControlada
