@@ -140,6 +140,13 @@ employer-specific system names, topology and deployment details.
       <b>Testes Unitários C#</b> — xUnit, FsCheck, 100% Coverage &amp; 100% Mutation Score
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/DioBankReact/"><img src="docs/capas/27-dio-bank-react.png" width="100%" alt="Dio Bank React" /></a><br/>
+      <b>Dio Bank React</b> — React 19, Chakra UI v3, Zod Forms &amp; Vitest
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -270,6 +277,12 @@ employer-specific system names, topology and deployment details.
   strict REST API in `melhorando-repos/` with Fastify 5, zod, OpenAPI, RFC 9457 errors, integer-cent
   money, validated CPF/CNPJ, an immutable ledger and 61 Vitest tests with 98% line coverage. See its
   [README](TypeScript/DIO/DioBank/README.md).
+- [`DIO/DioBankReact`](TypeScript/DIO/DioBankReact/) — DIO React homepage challenge (Create React
+  App with Chakra UI: Header with the app title, a reusable Button with `onClick`, the login form
+  moved into Card and a tested welcome function) + Vite, React 19 and Chakra UI v3 rewrite in
+  `melhorando-repos/` with React Router, a protected account page, an auth reducer, react-hook-form
+  with zod, a welcome toast, light/dark themes, ESLint with jsx-a11y and 41 Vitest tests at 99% line
+  coverage. See its [README](TypeScript/DIO/DioBankReact/README.md).
 
 ### `Python`
 
@@ -392,6 +405,10 @@ Each project has its own requirements and run instructions:
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
   ([`TypeScript/DIO/DioBank/README.md`](TypeScript/DIO/DioBank/README.md)).
+- **TypeScript DIO `DioBankReact`:** run `npm ci` and `npm start` inside
+  `TypeScript/DIO/DioBankReact/DesafioHomepage` for the challenge submission, or `npm ci`, `npm test`
+  and `npm run dev` inside `TypeScript/DIO/DioBankReact/melhorando-repos` for the React 19 version
+  ([`TypeScript/DIO/DioBankReact/README.md`](TypeScript/DIO/DioBankReact/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`
