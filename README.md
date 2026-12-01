@@ -135,7 +135,10 @@ employer-specific system names, topology and deployment details.
       <a href=".NET/DIO/CadastroFuncionariosAzure/"><img src="docs/capas/25-rh-azure-dotnet.png" width="100%" alt="RH Azure .NET" /></a><br/>
       <b>RH Azure .NET 10</b> — Azure SQL, Table Storage Audit, Outbox &amp; Bicep
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href=".NET/DIO/TestesUnitarios/"><img src="docs/capas/26-testes-unitarios-dotnet.png" width="100%" alt="Testes Unitarios C#" /></a><br/>
+      <b>Testes Unitários C#</b> — xUnit, FsCheck, 100% Coverage &amp; 100% Mutation Score
+    </td>
   </tr>
 </table>
 
@@ -172,7 +175,11 @@ employer-specific system names, topology and deployment details.
   transactional outbox so no audit entry is lost, change history with diffs, rowversion/ETag
   concurrency, Bicep for App Service, Azure SQL and Table Storage with managed identity, a manual-only
   OIDC deploy workflow that was not executed, and 72 xUnit tests, 20 of them on real SQL Server and
-  Azurite through Testcontainers).
+  Azurite through Testcontainers) and [`TestesUnitarios`](.NET/DIO/TestesUnitarios/README.md) (DIO
+  unit-testing challenge: the 10 official xUnit tests completed, fixing tests that never ran or
+  compared constants + `melhorando-repos/` with a pure validation library, explicit null/empty/overflow
+  contracts, grapheme-aware character counting, 63 xUnit and FsCheck property tests, a 95% coverage
+  gate in the build reaching 100%, and Stryker.NET mutation testing at a 100% score).
 
 ### `HTML`
 
@@ -352,6 +359,11 @@ Each project has its own requirements and run instructions:
 - **.NET DIO `Hospedagem`:** run `dotnet run --project .NET/DIO/Hospedagem/DesafioProjetoHospedagem/DesafioProjetoHospedagem.csproj`
   for the challenge submission, or `dotnet test .NET/DIO/Hospedagem/melhorando-repos/HotelBooking.slnx -c Release`
   for the layered `.NET 10` version ([`.NET/DIO/Hospedagem/README.md`](.NET/DIO/Hospedagem/README.md)).
+- **.NET DIO `TestesUnitarios`:** run `dotnet test` on
+  `.NET/DIO/TestesUnitarios/DesafioTestesUnitarios/TestesUnitarios.Desafio.slnx` for the challenge
+  submission, or `dotnet test` and `dotnet tool run dotnet-stryker` inside
+  `.NET/DIO/TestesUnitarios/melhorando-repos` for the coverage and mutation gates
+  ([`.NET/DIO/TestesUnitarios/README.md`](.NET/DIO/TestesUnitarios/README.md)).
 - **.NET DIO `CadastroFuncionariosAzure`:** run `docker compose up -d`, `dotnet tool restore`, `dotnet ef database update`
   and `dotnet run` inside `.NET/DIO/CadastroFuncionariosAzure/TrilhaNetAzureDesafio` for the challenge
   submission, or `dotnet test .NET/DIO/CadastroFuncionariosAzure/melhorando-repos/RhCadastro.slnx -c Release`

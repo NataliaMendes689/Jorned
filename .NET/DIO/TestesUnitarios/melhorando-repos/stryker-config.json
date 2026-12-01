@@ -1,0 +1,18 @@
+{
+  "stryker-config": {
+    "solution": "ValidacoesQualidade.slnx",
+    "project": "Validacoes.Core.csproj",
+    "configuration": "Release",
+    "reporters": [
+      "progress",
+      "html",
+      "json",
+      "cleartext"
+    ],
+    "thresholds": {
+      "high": 90,
+      "low": 80,
+      "break": 80
+    }
+  }
+}

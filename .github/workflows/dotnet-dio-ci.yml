@@ -74,3 +74,14 @@ jobs:
           az bicep install
           az bicep build --file main.bicep --stdout > /dev/null
           az bicep build-params --file main.bicepparam --stdout > /dev/null
+      - name: Test TestesUnitarios first delivery
+        working-directory: .NET/DIO/TestesUnitarios/DesafioTestesUnitarios
+        run: dotnet test TestesUnitarios.Desafio.slnx -c Release --verbosity normal
+      - name: Build with warnaserror, test with coverage gate and mutation-test ValidacoesQualidade
+        working-directory: .NET/DIO/TestesUnitarios/melhorando-repos
+        run: |
+          dotnet restore ValidacoesQualidade.slnx
+          dotnet build ValidacoesQualidade.slnx -c Release --no-restore -warnaserror
+          dotnet test ValidacoesQualidade.slnx -c Release --no-build --verbosity normal
+          dotnet tool restore
+          dotnet tool run dotnet-stryker
