@@ -1,10 +1,13 @@
 # Wireframe de Média Fidelidade: Foco — DIO UX/UI
 
+![Wireframe Foco](../../../docs/capas/30-wireframe-foco.png)
+
 Resolução do desafio de projeto **Criando um Wireframe de Média Fidelidade** da DIO: uma página única (One Page) para o **Foco**, um app fictício de rotina de estudos.
 
 ## Estrutura
 
 - [`DesafioWireframe/`](DesafioWireframe/): **primeira entrega.** Wireframe de média fidelidade em tons de cinza, com textos reais, hierarquia definida e espaços reservados para imagens. Foi construído em HTML e CSS e exportado como imagem.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional.** Protótipo navegável com o mesmo wireframe: menu que acompanha a rolagem, seletor mensal/anual funcionando, FAQ interativo e uma camada de 10 anotações de UX que liga e desliga, além de 15 testes automatizados de acessibilidade e das decisões de UX. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 - [`images/`](images/): o wireframe exportado em desktop (1280 px) e mobile (500 px).
 
 | Desktop | Mobile |
@@ -51,6 +54,14 @@ Ajudar estudantes a transformar "preciso estudar" em um plano semanal possível 
 
 O enunciado cita Figma, Sketch e Adobe XD como exemplos. Este wireframe foi feito em HTML e CSS para ficar versionado no próprio GitHub, com o código-fonte editável e as imagens exportadas.
 
-## Como visualizar
+## Como visualizar e testar
 
-Abra [`DesafioWireframe/wireframe.html`](DesafioWireframe/wireframe.html) no navegador ou veja as imagens em [`images/`](images/).
+```powershell
+# Sirva a pasta para o protótipo carregar o CSS compartilhado
+python -m http.server 5190
+# Wireframe:  http://localhost:5190/DesafioWireframe/wireframe.html
+# Protótipo:  http://localhost:5190/melhorando-repos/prototipo/
+
+cd melhorando-repos
+npm test        # 15 testes
+```

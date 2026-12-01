@@ -156,7 +156,10 @@ employer-specific system names, topology and deployment details.
       <a href="JavaScript/DIO/Pokedex/"><img src="docs/capas/29-pokedex-javascript.png" width="100%" alt="Pokedex JS" /></a><br/>
       <b>Pokédex JS</b> — ES Modules, PokéAPI Cache, Safe DOM &amp; node:test
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="UXUI/DIO/WireframeFoco/"><img src="docs/capas/30-wireframe-foco.png" width="100%" alt="Wireframe UX" /></a><br/>
+      <b>Wireframe UX</b> — Mid-Fidelity One Page, Usability Heuristics &amp; Prototype
+    </td>
   </tr>
 </table>
 
@@ -305,6 +308,14 @@ employer-specific system names, topology and deployment details.
   keys, a non-root Docker image with PostgreSQL 17, `ruff` + `mypy --strict` and 47 pytest tests.
   See its [README](Python/DIO/ApiBancaria/README.md).
 
+### `UX/UI`
+
+- [`DIO/WireframeFoco`](UXUI/DIO/WireframeFoco/) — DIO mid-fidelity wireframe challenge: a one-page
+  wireframe for a fictional study app, exported for desktop and mobile, with every UX decision tied to
+  Nielsen's heuristics, Bastien and Scapin's criteria and the laws of UX + a navigable prototype in
+  `melhorando-repos/` with toggleable UX annotations, a working billing switch and 15 automated
+  accessibility and UX checks. See its [README](UXUI/DIO/WireframeFoco/README.md).
+
 ### `JavaScript`
 
 - [`DIO/Pokedex`](JavaScript/DIO/Pokedex/) — DIO Pokédex challenge (the official paginated list of
@@ -388,6 +399,10 @@ Each project has its own requirements and run instructions:
   or start PostgreSQL 16 and the WebFlux API via
   [`Java/CodeChella/docker-compose.yml`](Java/CodeChella/docker-compose.yml)
   ([`Java/CodeChella/README.md`](Java/CodeChella/README.md)).
+- **UX/UI DIO `WireframeFoco`:** serve `UXUI/DIO/WireframeFoco` with `python -m http.server 5190`
+  and open `/DesafioWireframe/wireframe.html` or `/melhorando-repos/prototipo/`; run `npm test` inside
+  `UXUI/DIO/WireframeFoco/melhorando-repos` for the checks
+  ([`UXUI/DIO/WireframeFoco/README.md`](UXUI/DIO/WireframeFoco/README.md)).
 - **JavaScript DIO `Pokedex`:** serve `JavaScript/DIO/Pokedex` with `python -m http.server 5180`
   and open `/DesafioPokedex/` or `/melhorando-repos/`; run `npm ci` and `npm test` inside
   `JavaScript/DIO/Pokedex/melhorando-repos` for the tests

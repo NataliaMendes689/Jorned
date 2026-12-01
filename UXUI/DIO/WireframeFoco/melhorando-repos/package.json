@@ -1,0 +1,13 @@
+{
+  "name": "wireframe-foco-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo navegável do wireframe de média fidelidade do app fictício Foco, com auditoria de acessibilidade e UX.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

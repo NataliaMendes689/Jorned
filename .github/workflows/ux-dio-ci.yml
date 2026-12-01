@@ -1,0 +1,25 @@
+name: UX DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "UXUI/DIO/**"
+      - ".github/workflows/ux-dio-ci.yml"
+  pull_request:
+    paths:
+      - "UXUI/DIO/**"
+      - ".github/workflows/ux-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  wireframe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit wireframe and prototype
+        working-directory: UXUI/DIO/WireframeFoco/melhorando-repos
+        run: npm test
