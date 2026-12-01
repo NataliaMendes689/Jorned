@@ -1,0 +1,46 @@
+name: Docker DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Docker/DIO/**"
+      - ".github/workflows/docker-dio-ci.yml"
+  pull_request:
+    paths:
+      - "Docker/DIO/**"
+      - ".github/workflows/docker-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  apache-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: First delivery serves the Hello World page
+        working-directory: Docker/DIO/ContainerApache/DesafioApache
+        run: |
+          docker compose up -d
+          for i in $(seq 1 20); do curl -fs http://localhost:8081/ >/dev/null && break; sleep 1; done
+          curl -fs http://localhost:8081/ | grep -q "Hello World"
+          docker compose down
+      - name: Lint Dockerfile with hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Docker/DIO/ContainerApache/melhorando-repos/Dockerfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build, start and test the hardened container
+        working-directory: Docker/DIO/ContainerApache/melhorando-repos
+        run: |
+          docker compose up -d --build --wait
+          python tests/test_container.py
+      - name: Show container logs on failure
+        if: failure()
+        working-directory: Docker/DIO/ContainerApache/melhorando-repos
+        run: docker compose logs
+      - name: Stop container
+        if: always()
+        working-directory: Docker/DIO/ContainerApache/melhorando-repos
+        run: docker compose down

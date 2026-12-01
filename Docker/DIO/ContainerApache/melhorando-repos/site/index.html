@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Site estático servido por Apache em um container Docker endurecido.">
+  <meta name="color-scheme" content="light dark">
+  <title>Apache em Container</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <p class="eyebrow">Desafio DIO · Docker</p>
+    <h1>Apache em Container</h1>
+    <p class="lead">Uma página estática servida pelo <abbr title="Apache HTTP Server">httpd</abbr> dentro de um container Docker, com configuração mínima e cabeçalhos de segurança.</p>
+  </header>
+
+  <main id="conteudo">
+    <section aria-labelledby="como-titulo" class="card">
+      <h2 id="como-titulo">Como funciona</h2>
+      <ol class="steps">
+        <li>O <code>Dockerfile</code> parte da imagem oficial <code>httpd:2.4-alpine</code>.</li>
+        <li>Um <code>httpd.conf</code> próprio carrega só os módulos necessários e escuta na porta 8080.</li>
+        <li>O <code>docker-compose.yml</code> sobe o container somente leitura, sem capacidades extras.</li>
+        <li>O <code>HEALTHCHECK</code> consulta <code>/health</code> a cada 10 segundos.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="status-titulo" class="card">
+      <h2 id="status-titulo">Status do servidor</h2>
+      <p>Resultado da última verificação feita pelo navegador:</p>
+      <p id="status" class="status" role="status" aria-live="polite">Verificando...</p>
+      <button type="button" id="verificar">Verificar novamente</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projeto de estudo com dados fictícios.</p>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

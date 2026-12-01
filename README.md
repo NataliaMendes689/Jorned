@@ -11,6 +11,7 @@ Oracle Next Education (ONE) and MCIO.
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 ## WCS architecture and engineering experience
 
@@ -145,7 +146,10 @@ employer-specific system names, topology and deployment details.
       <a href="TypeScript/DIO/DioBankReact/"><img src="docs/capas/27-dio-bank-react.png" width="100%" alt="Dio Bank React" /></a><br/>
       <b>Dio Bank React</b> — React 19, Chakra UI v3, Zod Forms &amp; Vitest
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Docker/DIO/ContainerApache/"><img src="docs/capas/28-apache-docker.png" width="100%" alt="Apache Docker" /></a><br/>
+      <b>Apache Docker</b> — Hardened httpd, Security Headers &amp; Container Tests
+    </td>
   </tr>
 </table>
 
@@ -294,6 +298,15 @@ employer-specific system names, topology and deployment details.
   keys, a non-root Docker image with PostgreSQL 17, `ruff` + `mypy --strict` and 47 pytest tests.
   See its [README](Python/DIO/ApiBancaria/README.md).
 
+### `Docker`
+
+- [`DIO/ContainerApache`](Docker/DIO/ContainerApache/) — DIO web app container challenge (Docker
+  Compose with the official `httpd` image serving a Hello World page) + hardened rewrite in
+  `melhorando-repos/` with a pinned Alpine image, a minimal `httpd.conf`, read-only filesystem,
+  dropped capabilities, security headers, compression, caching, a custom 404, a health check,
+  hadolint and 15 black-box tests against the running container. See its
+  [README](Docker/DIO/ContainerApache/README.md).
+
 ### `Go`
 
 - [`IntegracaoContinua`](Go/IntegracaoContinua/) — Go 1.22 REST API with Gin, GORM and
@@ -360,6 +373,11 @@ Each project has its own requirements and run instructions:
   or start PostgreSQL 16 and the WebFlux API via
   [`Java/CodeChella/docker-compose.yml`](Java/CodeChella/docker-compose.yml)
   ([`Java/CodeChella/README.md`](Java/CodeChella/README.md)).
+- **Docker DIO `ContainerApache`:** run `docker compose up -d` inside
+  `Docker/DIO/ContainerApache/DesafioApache` for the challenge submission, or
+  `docker compose up -d --build --wait` and `python tests/test_container.py` inside
+  `Docker/DIO/ContainerApache/melhorando-repos` for the hardened version
+  ([`Docker/DIO/ContainerApache/README.md`](Docker/DIO/ContainerApache/README.md)).
 - **Go `IntegracaoContinua` API:** start PostgreSQL via
   [`Go/IntegracaoContinua/docker-compose.yml`](Go/IntegracaoContinua/docker-compose.yml) and
   run `go test -v ./...` or `go run main.go` from `Go/IntegracaoContinua`
