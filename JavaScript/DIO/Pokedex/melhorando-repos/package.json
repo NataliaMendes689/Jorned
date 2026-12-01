@@ -1,0 +1,17 @@
+{
+  "name": "pokedex-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pokédex em JavaScript moderno: ES modules, PokéAPI com cache, busca, filtro por tipo, detalhes acessíveis e testes com node:test.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve@14 -l 5173 .",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 --test-coverage-exclude=test/** \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

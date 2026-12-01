@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pokédex com os 151 primeiros Pokémon, busca, filtro por tipo e detalhes, consumindo a PokéAPI.">
+  <meta name="color-scheme" content="light dark">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#pokemonList">Pular para a lista</a>
+  <header class="header">
+    <h1>Pokédex</h1>
+    <form class="filters" role="search" aria-label="Filtrar Pokémon">
+      <label>
+        <span>Buscar</span>
+        <input id="search" type="search" placeholder="Nome ou número" autocomplete="off">
+      </label>
+      <label>
+        <span>Tipo</span>
+        <select id="typeFilter">
+          <option value="">Todos</option>
+        </select>
+      </label>
+    </form>
+  </header>
+
+  <main>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <ol id="pokemonList" class="pokemons" aria-label="Pokémon carregados"></ol>
+    <div class="pagination">
+      <button id="loadMore" type="button">Carregar mais</button>
+      <div id="sentinel" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <dialog id="details" aria-labelledby="detailsTitle">
+    <article class="details-card">
+      <button type="button" class="close" data-close aria-label="Fechar detalhes">×</button>
+      <div id="detailsBody"></div>
+    </article>
+  </dialog>
+
+  <footer class="footer">
+    <p>Dados da <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a>. Projeto de estudo sem fins comerciais.</p>
+  </footer>
+</body>
+</html>

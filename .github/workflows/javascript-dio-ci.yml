@@ -1,0 +1,32 @@
+name: JavaScript DIO CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "JavaScript/DIO/**"
+      - ".github/workflows/javascript-dio-ci.yml"
+  pull_request:
+    paths:
+      - "JavaScript/DIO/**"
+      - ".github/workflows/javascript-dio-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  pokedex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: JavaScript/DIO/Pokedex/melhorando-repos/package-lock.json
+      - name: First delivery scripts parse
+        working-directory: JavaScript/DIO/Pokedex/DesafioPokedex
+        run: for f in assets/js/*.js; do node --check "$f"; done
+      - name: Improved version tests with coverage
+        working-directory: JavaScript/DIO/Pokedex/melhorando-repos
+        run: |
+          npm ci
+          npm test

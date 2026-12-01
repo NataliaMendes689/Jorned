@@ -151,6 +151,13 @@ employer-specific system names, topology and deployment details.
       <b>Apache Docker</b> — Hardened httpd, Security Headers &amp; Container Tests
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="JavaScript/DIO/Pokedex/"><img src="docs/capas/29-pokedex-javascript.png" width="100%" alt="Pokedex JS" /></a><br/>
+      <b>Pokédex JS</b> — ES Modules, PokéAPI Cache, Safe DOM &amp; node:test
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -298,6 +305,14 @@ employer-specific system names, topology and deployment details.
   keys, a non-root Docker image with PostgreSQL 17, `ruff` + `mypy --strict` and 47 pytest tests.
   See its [README](Python/DIO/ApiBancaria/README.md).
 
+### `JavaScript`
+
+- [`DIO/Pokedex`](JavaScript/DIO/Pokedex/) — DIO Pokédex challenge (the official paginated list of
+  the first 151 Pokémon from PokéAPI) + modern rewrite in `melhorando-repos/` with ES modules, a
+  cached API client with typed errors and retry, DOM rendering without `innerHTML`, search by name or
+  number, type filter, a details `<dialog>`, infinite scroll, dark mode and 31 `node:test` + jsdom
+  tests. See its [README](JavaScript/DIO/Pokedex/README.md).
+
 ### `Docker`
 
 - [`DIO/ContainerApache`](Docker/DIO/ContainerApache/) — DIO web app container challenge (Docker
@@ -373,6 +388,10 @@ Each project has its own requirements and run instructions:
   or start PostgreSQL 16 and the WebFlux API via
   [`Java/CodeChella/docker-compose.yml`](Java/CodeChella/docker-compose.yml)
   ([`Java/CodeChella/README.md`](Java/CodeChella/README.md)).
+- **JavaScript DIO `Pokedex`:** serve `JavaScript/DIO/Pokedex` with `python -m http.server 5180`
+  and open `/DesafioPokedex/` or `/melhorando-repos/`; run `npm ci` and `npm test` inside
+  `JavaScript/DIO/Pokedex/melhorando-repos` for the tests
+  ([`JavaScript/DIO/Pokedex/README.md`](JavaScript/DIO/Pokedex/README.md)).
 - **Docker DIO `ContainerApache`:** run `docker compose up -d` inside
   `Docker/DIO/ContainerApache/DesafioApache` for the challenge submission, or
   `docker compose up -d --build --wait` and `python tests/test_container.py` inside
