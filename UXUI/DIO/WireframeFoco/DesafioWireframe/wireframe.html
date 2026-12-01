@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foco: wireframe de média fidelidade</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+
+  <header class="wf-header">
+    <div class="wf-logo">FOCO</div>
+    <nav aria-label="Seções">
+      <a href="#beneficios">Benefícios</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="wf-btn wf-btn-small" href="#planos">Começar grátis</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="wf-hero" aria-labelledby="hero-titulo">
+      <div>
+        <p class="wf-eyebrow">App de rotina de estudos</p>
+        <h1 id="hero-titulo">Estude no seu ritmo, sem perder o foco</h1>
+        <p class="wf-lead">Monte um plano semanal em 2 minutos, receba lembretes na hora certa e acompanhe seu progresso por matéria.</p>
+        <div class="wf-actions">
+          <a class="wf-btn" href="#planos">Começar grátis</a>
+          <a class="wf-btn wf-btn-ghost" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="wf-note">Sem cartão de crédito · Cancele quando quiser</p>
+      </div>
+      <div class="wf-image wf-phone" role="img" aria-label="Espaço reservado para a tela principal do app">
+        <span>[ tela do app ]</span>
+      </div>
+    </section>
+
+    <section id="beneficios" class="wf-section" aria-labelledby="beneficios-titulo">
+      <h2 id="beneficios-titulo">Por que estudar com o Foco</h2>
+      <ul class="wf-grid-3">
+        <li class="wf-card"><div class="wf-icon" aria-hidden="true"></div><h3>Plano em 2 minutos</h3><p>Escolha matérias e horários livres; o app distribui as sessões pela semana.</p></li>
+        <li class="wf-card"><div class="wf-icon" aria-hidden="true"></div><h3>Sessões de 25 minutos</h3><p>Ciclos curtos com pausas guiadas para manter a concentração.</p></li>
+        <li class="wf-card"><div class="wf-icon" aria-hidden="true"></div><h3>Progresso visível</h3><p>Gráfico semanal por matéria e alerta quando algo fica para trás.</p></li>
+      </ul>
+    </section>
+
+    <section id="como-funciona" class="wf-section wf-muted" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">Como funciona</h2>
+      <ol class="wf-steps">
+        <li><span class="wf-step-number">1</span><h3>Cadastre suas matérias</h3><p>Nome, prova e nível de dificuldade.</p></li>
+        <li><span class="wf-step-number">2</span><h3>Marque seus horários livres</h3><p>Arraste no calendário da semana.</p></li>
+        <li><span class="wf-step-number">3</span><h3>Siga o plano do dia</h3><p>Uma lista curta, com o que fazer agora.</p></li>
+      </ol>
+    </section>
+
+    <section class="wf-section" aria-labelledby="telas-titulo">
+      <h2 id="telas-titulo">Telas do app</h2>
+      <div class="wf-grid-3">
+        <div class="wf-image wf-screen" role="img" aria-label="Espaço para a tela Plano do dia"><span>[ plano do dia ]</span></div>
+        <div class="wf-image wf-screen" role="img" aria-label="Espaço para a tela Sessão em andamento"><span>[ sessão 25 min ]</span></div>
+        <div class="wf-image wf-screen" role="img" aria-label="Espaço para a tela Progresso semanal"><span>[ progresso ]</span></div>
+      </div>
+    </section>
+
+    <section id="planos" class="wf-section wf-muted" aria-labelledby="planos-titulo">
+      <h2 id="planos-titulo">Planos</h2>
+      <div class="wf-billing" data-billing-toggle>
+        <span>Cobrança:</span>
+        <button type="button" aria-pressed="true" data-billing="mensal">Mensal</button>
+        <button type="button" aria-pressed="false" data-billing="anual">Anual (2 meses grátis)</button>
+      </div>
+      <ul class="wf-grid-3 wf-plans">
+        <li class="wf-card"><h3>Grátis</h3><p class="wf-price">R$ 0</p><ul class="wf-list"><li>Até 3 matérias</li><li>Lembretes diários</li></ul><a class="wf-btn wf-btn-ghost" href="#planos">Começar grátis</a></li>
+        <li class="wf-card wf-featured"><p class="wf-badge">Mais escolhido</p><h3>Estudante</h3><p class="wf-price" data-monthly="R$ 14,90/mês" data-yearly="R$ 149/ano">R$ 14,90/mês</p><ul class="wf-list"><li>Matérias ilimitadas</li><li>Relatórios semanais</li><li>Modo offline</li></ul><a class="wf-btn" href="#planos">Assinar Estudante</a></li>
+        <li class="wf-card"><h3>Turma</h3><p class="wf-price" data-monthly="R$ 49,90/mês" data-yearly="R$ 499/ano">R$ 49,90/mês</p><ul class="wf-list"><li>Até 30 alunos</li><li>Painel do professor</li></ul><a class="wf-btn wf-btn-ghost" href="#planos">Falar com a gente</a></li>
+      </ul>
+    </section>
+
+    <section class="wf-section" aria-labelledby="depoimentos-titulo">
+      <h2 id="depoimentos-titulo">Quem usa</h2>
+      <div class="wf-grid-2">
+        <figure class="wf-card"><blockquote>"Parei de deixar tudo para a véspera da prova."</blockquote><figcaption>Estudante fictícia, ensino médio</figcaption></figure>
+        <figure class="wf-card"><blockquote>"Uso o painel de turma para acompanhar quem está atrasado."</blockquote><figcaption>Professor fictício, cursinho</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="duvidas" class="wf-section wf-muted" aria-labelledby="duvidas-titulo">
+      <h2 id="duvidas-titulo">Dúvidas frequentes</h2>
+      <div class="wf-faq">
+        <details><summary>Preciso pagar para testar?</summary><p>Não. O plano Grátis não pede cartão.</p></details>
+        <details><summary>Funciona sem internet?</summary><p>Sim, no plano Estudante as sessões ficam salvas no aparelho.</p></details>
+        <details><summary>Posso cancelar a qualquer momento?</summary><p>Sim, direto no app, sem multa.</p></details>
+      </div>
+    </section>
+
+    <section class="wf-cta" aria-labelledby="cta-titulo">
+      <h2 id="cta-titulo">Comece a estudar com foco hoje</h2>
+      <a class="wf-btn" href="#planos">Começar grátis</a>
+    </section>
+  </main>
+
+  <footer class="wf-footer">
+    <p>FOCO · produto fictício criado para o desafio de wireframe</p>
+    <p><a href="#conteudo">Voltar ao topo</a></p>
+  </footer>
+
+</body>
+</html>
