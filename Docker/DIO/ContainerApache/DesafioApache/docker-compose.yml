@@ -1,0 +1,8 @@
+services:
+  web:
+    image: httpd:2.4
+    container_name: dio-apache-desafio
+    ports:
+      - "8081:80"
+    volumes:
+      - ./app:/usr/local/apache2/htdocs/
