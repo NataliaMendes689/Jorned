@@ -176,7 +176,10 @@ employer-specific system names, topology and deployment details.
       <a href="Docker/DIO/ClusterSwarm/"><img src="docs/capas/33-cluster-swarm.png" width="100%" alt="Cluster Swarm" /></a><br/>
       <b>Cluster Swarm</b> — Vagrant VMs, Idempotent Provisioning &amp; dind Cluster Tests
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/DioBankLogin/"><img src="docs/capas/34-dio-bank-login.png" width="100%" alt="Dio Bank Login" /></a><br/>
+      <b>Dio Bank Login</b> — Password Login, Persisted Session, Protected Profile &amp; Netlify
+    </td>
   </tr>
 </table>
 
@@ -314,6 +317,12 @@ employer-specific system names, topology and deployment details.
   `melhorando-repos/` with React Router, a protected account page, an auth reducer, react-hook-form
   with zod, a welcome toast, light/dark themes, ESLint with jsx-a11y and 41 Vitest tests at 99% line
   coverage. See its [README](TypeScript/DIO/DioBankReact/README.md).
+- [`DIO/DioBankLogin`](TypeScript/DIO/DioBankLogin/) — DIO Dio Bank refinement challenge (Create
+  React App: password validation written with TDD, Context API login persisted in localStorage, a
+  protected account info page and Netlify config) + `melhorando-repos/` on React 19 with a versioned,
+  schema-checked and expiring session store, restore before first render, cross-tab login and logout,
+  a protected profile page, security headers for Netlify and 60 Vitest tests at 98% line coverage.
+  See its [README](TypeScript/DIO/DioBankLogin/README.md).
 
 ### `Python`
 
@@ -511,6 +520,10 @@ Each project has its own requirements and run instructions:
   `TypeScript/DIO/DioBankReact/DesafioHomepage` for the challenge submission, or `npm ci`, `npm test`
   and `npm run dev` inside `TypeScript/DIO/DioBankReact/melhorando-repos` for the React 19 version
   ([`TypeScript/DIO/DioBankReact/README.md`](TypeScript/DIO/DioBankReact/README.md)).
+- **TypeScript DIO `DioBankLogin`:** run `npm ci` and `npm start` inside
+  `TypeScript/DIO/DioBankLogin/DesafioDioBank` for the challenge submission, or `npm ci`, `npm test`
+  and `npm run dev` inside `TypeScript/DIO/DioBankLogin/melhorando-repos` for the React 19 version
+  ([`TypeScript/DIO/DioBankLogin/README.md`](TypeScript/DIO/DioBankLogin/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`

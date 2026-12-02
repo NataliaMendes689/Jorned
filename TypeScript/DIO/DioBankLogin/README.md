@@ -1,5 +1,7 @@
 # Dio Bank com Login e Sessão — DIO TypeScript
 
+![Dio Bank Login](../../../docs/capas/34-dio-bank-login.png)
+
 Resolução do desafio de projeto **Refinando a aplicação Dio Bank** da DIO, baseado em [`digitalinnovationone/desafio03-ts`](https://github.com/digitalinnovationone/desafio03-ts): aplicação React com TypeScript e Chakra UI.
 
 ## Desafios propostos
@@ -12,6 +14,7 @@ Resolução do desafio de projeto **Refinando a aplicação Dio Bank** da DIO, b
 ## Estrutura
 
 - [`DesafioDioBank/`](DesafioDioBank/): **primeira entrega.** O código do repositório oficial com os quatro desafios implementados.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional.** React 19, Vite e Chakra UI v3. A sessão fica numa chave versionada, validada por schema e com expiração, e é restaurada antes do primeiro render. Login e logout são sincronizados entre abas, o perfil é protegido e o Netlify recebe cabeçalhos de segurança. São 60 testes Vitest. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 
 ## Conta de demonstração
 
@@ -30,8 +33,14 @@ npm ci
 npm start                          # http://localhost:3000
 npm test -- --watchAll=false       # 17 testes
 npm run build
+
+# Versão avançada (conta: dio@example.com / dio-demo-123)
+cd ../melhorando-repos
+npm ci
+npm run dev                        # http://localhost:5173
+npm test                           # 60 testes com cobertura
 ```
 
 ## Deploy
 
-Para publicar, importe o repositório no Netlify com *base directory* `TypeScript/DIO/DioBankLogin/DesafioDioBank`. O `netlify.toml` cuida do resto.
+Para publicar, importe o repositório no Netlify com *base directory* `TypeScript/DIO/DioBankLogin/DesafioDioBank` ou `TypeScript/DIO/DioBankLogin/melhorando-repos`. O `netlify.toml` de cada pasta cuida do resto.
