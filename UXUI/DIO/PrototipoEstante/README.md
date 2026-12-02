@@ -1,5 +1,7 @@
 # Protótipo Navegável: Estante — DIO UX/UI
 
+![Protótipo Navegável](../../../docs/capas/36-prototipo-navegavel.png)
+
 Resolução do desafio de projeto **Criando um Protótipo Navegável** da DIO: um protótipo de alta fidelidade do **Estante**, um app fictício para acompanhar leituras, com **Grid View** e **List View** e navegação entre as telas.
 
 ![Fluxo de telas do protótipo](images/fluxo-telas.png)
@@ -13,6 +15,7 @@ Resolução do desafio de projeto **Criando um Protótipo Navegável** da DIO: u
 ## Estrutura
 
 - [`DesafioPrototipo/`](DesafioPrototipo/): **primeira entrega.** [`prototipo.html`](DesafioPrototipo/prototipo.html) e [`prototipo.css`](DesafioPrototipo/prototipo.css).
+- [`melhorando-repos/`](melhorando-repos/): **evolução validada.** Duas telas novas, com o feedback ao adicionar e o "Desfazer" e o estado vazio da busca, além de buscas recentes, `aria-current`, foco visível e um roteiro de teste de usabilidade. Também traz 22 testes que conferem o HTML, provam o fluxo como grafo (todas as telas alcançáveis, sem beco sem saída) e calculam o contraste WCAG dos tokens de cor. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 - [`images/`](images/): as telas exportadas.
 
 ## Telas e fluxo
@@ -42,4 +45,4 @@ O desafio sugere o Figma. Este protótipo foi construído em HTML e CSS para fic
 
 ## Como navegar
 
-Abra [`DesafioPrototipo/prototipo.html`](DesafioPrototipo/prototipo.html) no navegador e clique nos elementos da tela.
+Abra [`DesafioPrototipo/prototipo.html`](DesafioPrototipo/prototipo.html) no navegador e clique nos elementos da tela. A versão avançada fica em [`melhorando-repos/prototipo/index.html`](melhorando-repos/prototipo/index.html), e `npm test` dentro de `melhorando-repos` roda as verificações.

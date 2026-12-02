@@ -23,3 +23,14 @@ jobs:
       - name: Audit wireframe and prototype
         working-directory: UXUI/DIO/WireframeFoco/melhorando-repos
         run: npm test
+
+  prototipo-estante:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit HTML, navigation flow and WCAG contrast of the prototype
+        working-directory: UXUI/DIO/PrototipoEstante/melhorando-repos
+        run: npm test

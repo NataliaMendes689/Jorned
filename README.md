@@ -186,7 +186,10 @@ employer-specific system names, topology and deployment details.
       <a href="JavaScript/DIO/Portfolio/"><img src="docs/capas/35-portfolio-javascript.png" width="100%" alt="Portfólio JS" /></a><br/>
       <b>Portfólio JS</b> — JSON-Driven Page, Own Schema, Safe DOM &amp; Accessible Accordion
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="UXUI/DIO/PrototipoNavegavel/"><img src="docs/capas/36-prototipo-navegavel.png" width="100%" alt="Protótipo Navegável" /></a><br/>
+      <b>Protótipo Navegável</b> — Hi-Fi Prototype, Grid &amp; List Views, Usability Tested
+    </td>
   </tr>
 </table>
 
@@ -363,6 +366,12 @@ employer-specific system names, topology and deployment details.
   Nielsen's heuristics, Bastien and Scapin's criteria and the laws of UX + a navigable prototype in
   `melhorando-repos/` with toggleable UX annotations, a working billing switch and 15 automated
   accessibility and UX checks. See its [README](UXUI/DIO/WireframeFoco/README.md).
+- [`DIO/PrototipoEstante`](UXUI/DIO/PrototipoEstante/) — DIO navigable prototype challenge: a
+  high-fidelity prototype of a fictional reading tracker with Grid View and List View, five mobile
+  screens linked like Figma hotspots using CSS `:target` only + `melhorando-repos/` with an add
+  confirmation with undo, an empty search state, recent searches, `aria-current`, a usability test
+  script and 22 checks that audit the HTML, prove the navigation graph has no orphan screen or dead end
+  and compute WCAG contrast from the color tokens. See its [README](UXUI/DIO/PrototipoEstante/README.md).
 
 ### `JavaScript`
 
@@ -470,6 +479,10 @@ Each project has its own requirements and run instructions:
   and open `/DesafioWireframe/wireframe.html` or `/melhorando-repos/prototipo/`; run `npm test` inside
   `UXUI/DIO/WireframeFoco/melhorando-repos` for the checks
   ([`UXUI/DIO/WireframeFoco/README.md`](UXUI/DIO/WireframeFoco/README.md)).
+- **UX/UI DIO `PrototipoEstante`:** open `UXUI/DIO/PrototipoEstante/DesafioPrototipo/prototipo.html`
+  or `UXUI/DIO/PrototipoEstante/melhorando-repos/prototipo/index.html` in a browser; run `npm test`
+  inside `UXUI/DIO/PrototipoEstante/melhorando-repos` for the checks
+  ([`UXUI/DIO/PrototipoEstante/README.md`](UXUI/DIO/PrototipoEstante/README.md)).
 - **JavaScript DIO `Pokedex`:** serve `JavaScript/DIO/Pokedex` with `python -m http.server 5180`
   and open `/DesafioPokedex/` or `/melhorando-repos/`; run `npm ci` and `npm test` inside
   `JavaScript/DIO/Pokedex/melhorando-repos` for the tests

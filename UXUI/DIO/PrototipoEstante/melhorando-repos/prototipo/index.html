@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estante — Protótipo navegável (versão avançada)</title>
+    <link rel="stylesheet" href="prototipo.css">
+    <link rel="stylesheet" href="melhorias.css">
+</head>
+
+<body>
+    <div class="stage">
+        <aside class="legend">
+            <h1>Estante</h1>
+            <p>Protótipo de alta fidelidade de um app fictício para acompanhar leituras.</p>
+            <p>Clique nos elementos da tela, como no modo de apresentação do Figma.</p>
+            <nav aria-label="Telas do protótipo">
+                <ol>
+                    <li><a href="#inicio">Início — Grid View</a></li>
+                    <li><a href="#lista">Coleção — List View</a></li>
+                    <li><a href="#livro">Detalhe do livro</a></li>
+                    <li><a href="#buscar">Buscar e adicionar</a></li>
+                    <li><a href="#metas">Metas</a></li>
+                    <li><a href="#adicionado">Feedback ao adicionar</a></li>
+                    <li><a href="#sem-resultado">Busca sem resultados</a></li>
+                </ol>
+            </nav>
+        </aside>
+
+        <div class="phone">
+            <!-- Tela 1: Início com Grid View -->
+            <section class="screen" id="inicio" aria-labelledby="inicio-titulo">
+                <header class="topbar">
+                    <div>
+                        <p class="hello">Boa noite, Ana</p>
+                        <h2 id="inicio-titulo">Minha estante</h2>
+                    </div>
+                    <a class="avatar" href="#metas" aria-label="Abrir metas">A</a>
+                </header>
+
+                <a class="current" href="#livro">
+                    <div class="cover sm c1" aria-hidden="true">DC</div>
+                    <div>
+                        <p class="eyebrow">Lendo agora</p>
+                        <h3>Dom Casmurro</h3>
+                        <div class="progress" role="img" aria-label="62% lido"><span style="width:62%"></span></div>
+                        <p class="meta">Página 159 de 256 · 62%</p>
+                    </div>
+                </a>
+
+                <div class="toolbar">
+                    <h3>Coleção <span class="count">6</span></h3>
+                    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+                        <a class="active" href="#inicio" aria-current="page">Grade</a>
+                        <a href="#lista">Lista</a>
+                    </div>
+                </div>
+
+                <ul class="grid">
+                    <li><a href="#livro"><div class="cover c1">Dom<br>Casmurro</div><p>Machado de Assis</p></a></li>
+                    <li><a href="#livro"><div class="cover c2">Memórias Póstumas</div><p>Machado de Assis</p></a></li>
+                    <li><a href="#livro"><div class="cover c3">O Cortiço</div><p>Aluísio Azevedo</p></a></li>
+                    <li><a href="#livro"><div class="cover c4">Iracema</div><p>José de Alencar</p></a></li>
+                    <li><a href="#livro"><div class="cover c5">Senhora</div><p>José de Alencar</p></a></li>
+                    <li><a href="#livro"><div class="cover c6">A Moreninha</div><p>Joaquim Manuel de Macedo</p></a></li>
+                </ul>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a class="active" href="#inicio" aria-current="page">Estante</a>
+                    <a href="#buscar">Buscar</a>
+                    <a href="#metas">Metas</a>
+                </nav>
+            </section>
+
+            <!-- Tela 2: Coleção com List View -->
+            <section class="screen" id="lista" aria-labelledby="lista-titulo">
+                <header class="topbar">
+                    <div>
+                        <p class="hello">Boa noite, Ana</p>
+                        <h2 id="lista-titulo">Minha estante</h2>
+                    </div>
+                    <a class="avatar" href="#metas" aria-label="Abrir metas">A</a>
+                </header>
+
+                <div class="toolbar">
+                    <h3>Coleção <span class="count">6</span></h3>
+                    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+                        <a href="#inicio">Grade</a>
+                        <a class="active" href="#lista" aria-current="page">Lista</a>
+                    </div>
+                </div>
+
+                <ul class="list">
+                    <li><a href="#livro"><div class="cover sm c1" aria-hidden="true">DC</div><div><h3>Dom Casmurro</h3><p>Machado de Assis</p><div class="progress"><span style="width:62%"></span></div></div><span class="tag reading">62%</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c2" aria-hidden="true">MP</div><div><h3>Memórias Póstumas de Brás Cubas</h3><p>Machado de Assis</p><div class="progress"><span style="width:100%"></span></div></div><span class="tag done">Lido</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c3" aria-hidden="true">OC</div><div><h3>O Cortiço</h3><p>Aluísio Azevedo</p><div class="progress"><span style="width:18%"></span></div></div><span class="tag reading">18%</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c4" aria-hidden="true">IR</div><div><h3>Iracema</h3><p>José de Alencar</p><div class="progress"><span style="width:0%"></span></div></div><span class="tag">Quero ler</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c5" aria-hidden="true">SE</div><div><h3>Senhora</h3><p>José de Alencar</p><div class="progress"><span style="width:0%"></span></div></div><span class="tag">Quero ler</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c6" aria-hidden="true">AM</div><div><h3>A Moreninha</h3><p>Joaquim Manuel de Macedo</p><div class="progress"><span style="width:100%"></span></div></div><span class="tag done">Lido</span></a></li>
+                </ul>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a class="active" href="#inicio" aria-current="page">Estante</a>
+                    <a href="#buscar">Buscar</a>
+                    <a href="#metas">Metas</a>
+                </nav>
+            </section>
+
+            <!-- Tela 3: Detalhe do livro -->
+            <section class="screen" id="livro" aria-labelledby="livro-titulo">
+                <header class="topbar plain">
+                    <a class="back" href="#inicio">‹ Estante</a>
+                </header>
+
+                <div class="hero">
+                    <div class="cover lg c1" aria-hidden="true">Dom<br>Casmurro</div>
+                    <h2 id="livro-titulo">Dom Casmurro</h2>
+                    <p class="meta">Machado de Assis · 1899 · 256 páginas</p>
+                </div>
+
+                <div class="card">
+                    <p class="eyebrow">Seu progresso</p>
+                    <p class="big">159 <small>de 256 páginas</small></p>
+                    <div class="progress lg"><span style="width:62%"></span></div>
+                    <p class="meta">No ritmo atual, você termina em 5 dias.</p>
+                    <a class="btn primary" href="#metas">Atualizar página</a>
+                </div>
+
+                <div class="card">
+                    <h3>Minhas notas</h3>
+                    <blockquote>“Olhos de ressaca.” Capítulo XXXII.</blockquote>
+                    <a class="btn ghost" href="#livro">+ Nova nota</a>
+                </div>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a class="active" href="#inicio" aria-current="page">Estante</a>
+                    <a href="#buscar">Buscar</a>
+                    <a href="#metas">Metas</a>
+                </nav>
+            </section>
+
+            <!-- Tela 4: Buscar e adicionar -->
+            <section class="screen" id="buscar" aria-labelledby="buscar-titulo">
+                <header class="topbar">
+                    <h2 id="buscar-titulo">Buscar livros</h2>
+                </header>
+
+                <label class="search">
+                    <span class="visually-hidden">Título, autor ou ISBN</span>
+                    <input type="search" value="Machado" aria-label="Título, autor ou ISBN">
+                </label>
+
+                <div class="recent" aria-label="Buscas recentes">
+                    <span class="meta">Recentes:</span>
+                    <a class="chip" href="#buscar" aria-current="true">Machado</a>
+                    <a class="chip" href="#sem-resultado">Capitu</a>
+                </div>
+
+                <p class="meta" role="status">3 resultados para “Machado”</p>
+                <ul class="list">
+                    <li><a href="#adicionado"><div class="cover sm c7" aria-hidden="true">QB</div><div><h3>Quincas Borba</h3><p>Machado de Assis · 1891</p></div><span class="tag add">+ Adicionar</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c8" aria-hidden="true">EJ</div><div><h3>Esaú e Jacó</h3><p>Machado de Assis · 1904</p></div><span class="tag add">+ Adicionar</span></a></li>
+                    <li><a href="#livro"><div class="cover sm c1" aria-hidden="true">DC</div><div><h3>Dom Casmurro</h3><p>Machado de Assis · 1899</p></div><span class="tag reading">Na estante</span></a></li>
+                </ul>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Estante</a>
+                    <a class="active" href="#buscar" aria-current="page">Buscar</a>
+                    <a href="#metas">Metas</a>
+                </nav>
+            </section>
+
+            <!-- Tela 5: Metas -->
+            <section class="screen" id="metas" aria-labelledby="metas-titulo">
+                <header class="topbar">
+                    <h2 id="metas-titulo">Metas de 2026</h2>
+                </header>
+
+                <div class="card center">
+                    <div class="ring" role="img" aria-label="8 de 12 livros lidos"><span>8<small>/12</small></span></div>
+                    <p>Faltam 4 livros para a meta do ano.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="card"><p class="big">14</p><p class="meta">dias seguidos lendo</p></div>
+                    <div class="card"><p class="big">2.310</p><p class="meta">páginas no ano</p></div>
+                </div>
+
+                <a class="btn primary" href="#inicio">Voltar para a estante</a>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Estante</a>
+                    <a href="#buscar">Buscar</a>
+                    <a class="active" href="#metas" aria-current="page">Metas</a>
+                </nav>
+            </section>
+
+            <!-- Tela 6: feedback depois de adicionar (Nielsen 1 e 3) -->
+            <section class="screen" id="adicionado" aria-labelledby="adicionado-titulo">
+                <header class="topbar">
+                    <h2 id="adicionado-titulo">Buscar livros</h2>
+                </header>
+
+                <ul class="list">
+                    <li><a href="#livro"><div class="cover sm c7" aria-hidden="true">QB</div><div><h3>Quincas Borba</h3><p>Machado de Assis · 1891</p></div><span class="tag reading">Na estante</span></a></li>
+                    <li><a href="#adicionado"><div class="cover sm c8" aria-hidden="true">EJ</div><div><h3>Esaú e Jacó</h3><p>Machado de Assis · 1904</p></div><span class="tag add">+ Adicionar</span></a></li>
+                </ul>
+
+                <div class="toast" role="status">
+                    <p><strong>Quincas Borba</strong> foi adicionado à estante como “Quero ler”.</p>
+                    <div class="toast-actions">
+                        <a href="#buscar">Desfazer</a>
+                        <a href="#lista">Ver na estante</a>
+                    </div>
+                </div>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Estante</a>
+                    <a class="active" href="#buscar" aria-current="page">Buscar</a>
+                    <a href="#metas">Metas</a>
+                </nav>
+            </section>
+
+            <!-- Tela 7: estado vazio que orienta o próximo passo (Nielsen 9 e 10) -->
+            <section class="screen" id="sem-resultado" aria-labelledby="sem-resultado-titulo">
+                <header class="topbar">
+                    <h2 id="sem-resultado-titulo">Buscar livros</h2>
+                </header>
+
+                <label class="search">
+                    <span class="visually-hidden">Título, autor ou ISBN</span>
+                    <input type="search" value="Capitu" aria-label="Título, autor ou ISBN">
+                </label>
+
+                <div class="empty" role="status">
+                    <div class="empty-art" aria-hidden="true">?</div>
+                    <h3>Nenhum livro com “Capitu” no título</h3>
+                    <p class="meta">Capitu é personagem de <strong>Dom Casmurro</strong>. Tente buscar pelo título ou pelo autor.</p>
+                    <a class="btn primary" href="#livro">Abrir Dom Casmurro</a>
+                    <a class="btn ghost" href="#buscar">Limpar busca</a>
+                </div>
+
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Estante</a>
+                    <a class="active" href="#buscar" aria-current="page">Buscar</a>
+                    <a href="#metas">Metas</a>
+                </nav>
+            </section>
+        </div>
+    </div>
+</body>
+
+</html>
