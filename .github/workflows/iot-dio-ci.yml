@@ -52,3 +52,14 @@ jobs:
           pip install pytest pytest-cov
           python -m py_compile scripts/*.py
           pytest -q
+
+  transfer-learning-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery scripts compile
+        working-directory: IoT/DIO/TransferLearning/DesafioTransferLearning
+        run: python -m py_compile preparar_dataset.py treinar.py graficos.py classificar.py

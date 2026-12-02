@@ -1,0 +1,100 @@
+{
+  "modelo": "vgg16",
+  "classes": [
+    "dente-de-leao",
+    "tussilago"
+  ],
+  "imagens": {
+    "treino": 125,
+    "validacao": 27,
+    "teste": 27
+  },
+  "parametros_totais": 134268738,
+  "parametros_treinaveis": 8194,
+  "historico": [
+    {
+      "epoca": 1,
+      "perda_treino": 0.692418402671814,
+      "acuracia_treino": 0.584,
+      "perda_validacao": 0.45481258630752563,
+      "acuracia_validacao": 1.0
+    },
+    {
+      "epoca": 2,
+      "perda_treino": 0.4743012309074402,
+      "acuracia_treino": 0.776,
+      "perda_validacao": 0.3379828631877899,
+      "acuracia_validacao": 0.9259259259259259
+    },
+    {
+      "epoca": 3,
+      "perda_treino": 0.2866903643608093,
+      "acuracia_treino": 0.936,
+      "perda_validacao": 0.2294808030128479,
+      "acuracia_validacao": 0.9259259259259259
+    },
+    {
+      "epoca": 4,
+      "perda_treino": 0.24883715772628784,
+      "acuracia_treino": 0.912,
+      "perda_validacao": 0.18891391158103943,
+      "acuracia_validacao": 0.9259259259259259
+    },
+    {
+      "epoca": 5,
+      "perda_treino": 0.18536672747135163,
+      "acuracia_treino": 0.944,
+      "perda_validacao": 0.17193903028964996,
+      "acuracia_validacao": 0.9629629629629629
+    },
+    {
+      "epoca": 6,
+      "perda_treino": 0.17423524510860444,
+      "acuracia_treino": 0.944,
+      "perda_validacao": 0.16555362939834595,
+      "acuracia_validacao": 0.9629629629629629
+    },
+    {
+      "epoca": 7,
+      "perda_treino": 0.15143036878108979,
+      "acuracia_treino": 0.96,
+      "perda_validacao": 0.14026843011379242,
+      "acuracia_validacao": 0.9629629629629629
+    },
+    {
+      "epoca": 8,
+      "perda_treino": 0.1394702603816986,
+      "acuracia_treino": 0.96,
+      "perda_validacao": 0.11399216204881668,
+      "acuracia_validacao": 0.9629629629629629
+    },
+    {
+      "epoca": 9,
+      "perda_treino": 0.13763495254516603,
+      "acuracia_treino": 0.944,
+      "perda_validacao": 0.10863412171602249,
+      "acuracia_validacao": 0.9629629629629629
+    },
+    {
+      "epoca": 10,
+      "perda_treino": 0.10088321095705033,
+      "acuracia_treino": 0.976,
+      "perda_validacao": 0.11135663092136383,
+      "acuracia_validacao": 0.9629629629629629
+    }
+  ],
+  "teste": {
+    "perda": 0.12539462745189667,
+    "acuracia": 0.9629629629629629,
+    "matriz_confusao": [
+      [
+        13,
+        1
+      ],
+      [
+        0,
+        13
+      ]
+    ]
+  }
+}

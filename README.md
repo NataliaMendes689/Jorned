@@ -206,7 +206,10 @@ employer-specific system names, topology and deployment details.
       <a href="UXUI/DIO/PedidosFornada/"><img src="docs/capas/39-app-pedidos.png" width="100%" alt="App de Pedidos" /></a><br/>
       <b>App de Pedidos</b> — Briefing, Design System, Hi-Fi Prototype with Real Cart Logic &amp; Budget
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="IoT/DIO/TransferLearning/"><img src="docs/capas/40-transfer-learning.png" width="100%" alt="Transfer Learning" /></a><br/>
+      <b>Transfer Learning</b> — CNN from Scratch vs Frozen VGG16 for a Garden Weed Camera
+    </td>
   </tr>
 </table>
 
@@ -381,6 +384,11 @@ employer-specific system names, topology and deployment details.
   conversion with clipping, balanced sampling, label audit, per-class presence hysteresis emitting JSON
   Lines events) and 30 pytest tests at 100% line and branch coverage. See its
   [README](IoT/DIO/DeteccaoYolo/README.md).
+- [`DIO/TransferLearning`](IoT/DIO/TransferLearning/) — DIO image recognition with transfer learning
+  challenge: the ml4a transfer learning walkthrough in PyTorch on two look-alike yellow flowers from
+  Oxford Flowers 102 (dandelion vs colt's foot) for a garden weed camera, where a frozen ImageNet VGG16
+  training 8,194 parameters reaches 96.3% test accuracy against 81.5% for a CNN trained from scratch.
+  See its [README](IoT/DIO/TransferLearning/README.md).
 
 ### `UX/UI`
 
@@ -511,6 +519,9 @@ Each project has its own requirements and run instructions:
   `IoT/DIO/DeteccaoYolo/DesafioYolo` (GPU recommended), or `pytest -q` inside
   `IoT/DIO/DeteccaoYolo/melhorando-repos` for the sensor logic
   ([`IoT/DIO/DeteccaoYolo/README.md`](IoT/DIO/DeteccaoYolo/README.md)).
+- **IoT DIO `TransferLearning`:** run `preparar_dataset.py`, `treinar.py --modelo cnn|vgg16` and
+  `graficos.py` inside `IoT/DIO/TransferLearning/DesafioTransferLearning` (GPU recommended)
+  ([`IoT/DIO/TransferLearning/README.md`](IoT/DIO/TransferLearning/README.md)).
 - **UX/UI DIO `WireframeFoco`:** serve `UXUI/DIO/WireframeFoco` with `python -m http.server 5190`
   and open `/DesafioWireframe/wireframe.html` or `/melhorando-repos/prototipo/`; run `npm test` inside
   `UXUI/DIO/WireframeFoco/melhorando-repos` for the checks

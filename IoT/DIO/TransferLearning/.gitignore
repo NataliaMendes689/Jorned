@@ -1,0 +1,6 @@
+# base, cache do download e pesos são gerados pelos scripts
+cache/
+dados/
+runs/
+*.pt
+*.onnx
