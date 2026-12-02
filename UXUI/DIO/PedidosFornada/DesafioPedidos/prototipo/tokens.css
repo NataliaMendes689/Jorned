@@ -1,0 +1,35 @@
+/* Design tokens da Fornada: a única fonte de cores, tipos, espaços e raios. */
+:root {
+  --brand: #b3311c;
+  --brand-dark: #8c2414;
+  --brand-ink: #ffffff;
+  --bg: #fff8ef;
+  --surface: #ffffff;
+  --ink: #2b1d14;
+  --muted: #6b5546;
+  --line: #eadccb;
+  --accent: #f2a541;
+  --accent-soft: #fde9c9;
+  --success: #2a7048;
+  --success-soft: #dcf0e3;
+
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 2px 8px rgb(43 29 20 / 10%);
+  --touch: 44px;
+}

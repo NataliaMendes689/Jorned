@@ -1,0 +1,503 @@
+/* Protótipo Fornada: componentes do design system e navegação só com CSS. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #2a211b;
+  color: var(--ink);
+  font: var(--text-md) / 1.45 var(--font);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.stage {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 40px 16px;
+}
+
+.legend {
+  max-width: 320px;
+  color: #f6ede2;
+}
+
+.legend h1 {
+  margin-bottom: var(--space-2);
+  font-size: 40px;
+}
+
+.legend a {
+  color: #f9cf8f;
+}
+
+.legend li {
+  margin: var(--space-2) 0;
+}
+
+/* Moldura de celular 390 × 844, como um frame do Figma */
+.phone {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  border: 10px solid #120d0a;
+  border-radius: 44px;
+  background: var(--bg);
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-5) var(--space-5) 160px;
+  overflow-y: auto;
+}
+
+.screen:target,
+.phone:not(:has(.screen:target)) #inicio {
+  display: flex;
+}
+
+.screen > h2 {
+  font-size: var(--text-xl);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.address {
+  font-size: var(--text-sm);
+}
+
+.address strong {
+  display: block;
+  font-size: var(--text-md);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 0 var(--space-5);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.btn.primary {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.btn.primary:active {
+  background: var(--brand-dark);
+}
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--brand);
+}
+
+.btn.block {
+  width: 100%;
+}
+
+/* Rodapé fixo com a ação principal */
+.cta {
+  position: absolute;
+  right: 0;
+  bottom: 64px;
+  left: 0;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.tabbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 64px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.tabbar a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.tabbar a.active {
+  color: var(--brand);
+  font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--brand);
+}
+
+/* Chips, selos e etiquetas */
+.chips {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--text-sm);
+}
+
+.chip.selected {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.tag.ok {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.search input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font: inherit;
+}
+
+/* Ilustração da pizza, sem imagem externa */
+.pizza {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 35%, #b3311c 0 7%, transparent 8%),
+    radial-gradient(circle at 65% 30%, #b3311c 0 7%, transparent 8%),
+    radial-gradient(circle at 55% 65%, #3f7d3a 0 6%, transparent 7%),
+    radial-gradient(circle at 30% 68%, #b3311c 0 7%, transparent 8%),
+    radial-gradient(circle, #f6d27a 0 62%, #d98b3a 63% 100%);
+}
+
+.pizza.lg {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.pizza.calabresa {
+  background:
+    radial-gradient(circle at 30% 35%, #8c2414 0 9%, transparent 10%),
+    radial-gradient(circle at 65% 40%, #8c2414 0 9%, transparent 10%),
+    radial-gradient(circle at 45% 68%, #8c2414 0 9%, transparent 10%),
+    radial-gradient(circle, #f2c76a 0 62%, #d98b3a 63% 100%);
+}
+
+.pizza.queijos {
+  background: radial-gradient(circle, #fbe3a0 0 40%, #f6d27a 41% 62%, #d98b3a 63% 100%);
+}
+
+.drink,
+.dessert {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, #3b2a20, #6b4a34);
+}
+
+.drink {
+  background: linear-gradient(160deg, #b3311c, #f2a541);
+}
+
+/* Cartões de produto */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.menu h3 {
+  font-size: var(--text-md);
+}
+
+.menu p {
+  font-size: var(--text-sm);
+}
+
+.price {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* Produto: opções em cartões clicáveis */
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch);
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--brand);
+  background: #fdf0ea;
+}
+
+.option input {
+  accent-color: var(--brand);
+}
+
+.option span {
+  flex: 1;
+  margin-left: var(--space-3);
+}
+
+textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+/* Lógica de preço com CSS: só o valor da combinação escolhida aparece */
+.by-choice > span {
+  display: none;
+}
+
+#produto:has(#tam-p:checked):has(#borda-nao:checked) .p0,
+#produto:has(#tam-p:checked):has(#borda-sim:checked) .p1,
+#produto:has(#tam-m:checked):has(#borda-nao:checked) .m0,
+#produto:has(#tam-m:checked):has(#borda-sim:checked) .m1,
+#produto:has(#tam-g:checked):has(#borda-nao:checked) .g0,
+#produto:has(#tam-g:checked):has(#borda-sim:checked) .g1 {
+  display: inline;
+}
+
+/* Carrinho e checkout */
+.card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.line.total {
+  border-top: 1px solid var(--line);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.item > div {
+  flex: 1;
+}
+
+.stepper {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field input {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 400;
+}
+
+.troco {
+  display: none;
+}
+
+#checkout:has(#pag-dinheiro:checked) .troco {
+  display: flex;
+}
+
+/* Linha do tempo do pedido: ícone e texto, nunca só cor */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-5) 36px;
+  color: var(--muted);
+}
+
+.timeline li::before {
+  content: "○";
+  position: absolute;
+  left: 0;
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.timeline li.done {
+  color: var(--success);
+}
+
+.timeline li.done::before {
+  content: "✓";
+}
+
+.timeline li.now {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.timeline li.now::before {
+  content: "●";
+}
+
+.eta {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 480px) {
+  .stage {
+    padding: 0;
+  }
+
+  .legend {
+    display: none;
+  }
+
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+}

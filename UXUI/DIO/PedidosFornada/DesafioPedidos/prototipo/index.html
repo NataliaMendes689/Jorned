@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fornada — Protótipo do app de pedidos</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="prototipo.css">
+</head>
+
+<body>
+    <div class="stage">
+        <aside class="legend">
+            <h1>Fornada</h1>
+            <p>Protótipo de alta fidelidade do app de pedidos de uma pizzaria fictícia.</p>
+            <p>Clique nos elementos da tela, como no modo de apresentação do Figma. Na pizza, troque o tamanho e a borda para ver o preço mudar.</p>
+            <nav aria-label="Telas do protótipo">
+                <ol>
+                    <li><a href="#inicio">Cardápio</a></li>
+                    <li><a href="#produto">Produto e personalização</a></li>
+                    <li><a href="#carrinho">Carrinho</a></li>
+                    <li><a href="#checkout">Checkout</a></li>
+                    <li><a href="#acompanhar">Acompanhar pedido</a></li>
+                    <li><a href="#pedidos">Meus pedidos</a></li>
+                </ol>
+            </nav>
+        </aside>
+
+        <div class="phone">
+            <!-- Tela 1: Cardápio -->
+            <section class="screen" id="inicio" aria-labelledby="inicio-titulo">
+                <header class="topbar">
+                    <p class="address">Entregar em<strong>Rua das Oliveiras, 120</strong></p>
+                    <span class="badge">Aberto até 23h</span>
+                </header>
+                <h2 id="inicio-titulo">Cardápio</h2>
+                <label class="search">
+                    <input type="search" placeholder="Buscar pizza, bebida..." aria-label="Buscar no cardápio">
+                </label>
+                <nav class="chips" aria-label="Categorias">
+                    <a class="chip selected" href="#inicio" aria-current="page">Pizzas</a>
+                    <a class="chip" href="#inicio">Bebidas</a>
+                    <a class="chip" href="#inicio">Sobremesas</a>
+                </nav>
+                <ul class="menu">
+                    <li><a href="#produto">
+                        <div class="pizza" aria-hidden="true"></div>
+                        <div>
+                            <h3>Margherita <span class="badge">Mais pedida</span></h3>
+                            <p class="muted">Molho de tomate, muçarela e manjericão</p>
+                            <p class="price">a partir de R$ 39,90</p>
+                        </div>
+                    </a></li>
+                    <li><a href="#produto">
+                        <div class="pizza calabresa" aria-hidden="true"></div>
+                        <div>
+                            <h3>Calabresa</h3>
+                            <p class="muted">Calabresa fatiada, cebola e azeitona</p>
+                            <p class="price">a partir de R$ 42,90</p>
+                        </div>
+                    </a></li>
+                    <li><a href="#produto">
+                        <div class="pizza queijos" aria-hidden="true"></div>
+                        <div>
+                            <h3>Quatro queijos</h3>
+                            <p class="muted">Muçarela, provolone, parmesão e gorgonzola</p>
+                            <p class="price">a partir de R$ 46,90</p>
+                        </div>
+                    </a></li>
+                </ul>
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a class="active" href="#inicio" aria-current="page">Cardápio</a>
+                    <a href="#carrinho">Carrinho</a>
+                    <a href="#pedidos">Pedidos</a>
+                </nav>
+            </section>
+
+            <!-- Tela 2: Produto com personalização -->
+            <section class="screen" id="produto" aria-labelledby="produto-titulo">
+                <a class="back" href="#inicio">‹ Cardápio</a>
+                <div class="pizza lg" aria-hidden="true"></div>
+                <h2 id="produto-titulo">Margherita</h2>
+                <p class="muted">Molho de tomate, muçarela de búfala, manjericão fresco e azeite. Assada no forno a lenha.</p>
+                <fieldset>
+                    <legend>Tamanho</legend>
+                    <label class="option"><input type="radio" name="tamanho" id="tam-p"><span>Pequena · 4 fatias</span>R$ 39,90</label>
+                    <label class="option"><input type="radio" name="tamanho" id="tam-m" checked><span>Média · 6 fatias</span>R$ 49,90</label>
+                    <label class="option"><input type="radio" name="tamanho" id="tam-g"><span>Grande · 8 fatias</span>R$ 59,90</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Borda</legend>
+                    <label class="option"><input type="radio" name="borda" id="borda-nao" checked><span>Sem borda recheada</span>R$ 0,00</label>
+                    <label class="option"><input type="radio" name="borda" id="borda-sim"><span>Catupiry</span>+ R$ 8,00</label>
+                </fieldset>
+                <label class="field">Observação
+                    <textarea placeholder="Ex.: sem cebola"></textarea>
+                </label>
+                <div class="cta">
+                    <a class="btn primary block" href="#carrinho">Adicionar • R$&nbsp;<span class="by-choice"><span class="p0">39,90</span><span class="p1">47,90</span><span class="m0">49,90</span><span class="m1">57,90</span><span class="g0">59,90</span><span class="g1">67,90</span></span></a>
+                </div>
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a class="active" href="#inicio" aria-current="page">Cardápio</a>
+                    <a href="#carrinho">Carrinho</a>
+                    <a href="#pedidos">Pedidos</a>
+                </nav>
+            </section>
+
+            <!-- Tela 3: Carrinho -->
+            <section class="screen" id="carrinho" aria-labelledby="carrinho-titulo">
+                <a class="back" href="#inicio">‹ Continuar comprando</a>
+                <h2 id="carrinho-titulo">Carrinho</h2>
+                <div class="card">
+                    <div class="item">
+                        <div class="pizza" aria-hidden="true"></div>
+                        <div><h3>Margherita média</h3><p class="muted">Sem borda recheada</p><p class="price">R$ 49,90</p></div>
+                        <span class="stepper" aria-label="Quantidade: 1"><span aria-hidden="true">−</span> 1 <span aria-hidden="true">+</span></span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="item">
+                        <div class="drink" aria-hidden="true"></div>
+                        <div><h3>Refrigerante 2 L</h3><p class="price">R$ 14,00</p></div>
+                        <span class="stepper" aria-label="Quantidade: 1"><span aria-hidden="true">−</span> 1 <span aria-hidden="true">+</span></span>
+                    </div>
+                </div>
+                <label class="field">Cupom
+                    <input type="text" placeholder="Digite o código">
+                </label>
+                <div class="card">
+                    <p class="line"><span>Subtotal</span><span>R$ 63,90</span></p>
+                    <p class="line"><span>Entrega</span><span>R$ 6,90</span></p>
+                    <p class="muted">Faltam R$ 16,10 para a entrega grátis.</p>
+                    <p class="line total"><span>Total</span><span>R$ 70,80</span></p>
+                </div>
+                <div class="cta">
+                    <a class="btn primary block" href="#checkout">Continuar • R$ 70,80</a>
+                </div>
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Cardápio</a>
+                    <a class="active" href="#carrinho" aria-current="page">Carrinho</a>
+                    <a href="#pedidos">Pedidos</a>
+                </nav>
+            </section>
+
+            <!-- Tela 4: Checkout -->
+            <section class="screen" id="checkout" aria-labelledby="checkout-titulo">
+                <a class="back" href="#carrinho">‹ Carrinho</a>
+                <h2 id="checkout-titulo">Finalizar pedido</h2>
+                <div class="card">
+                    <p class="line"><strong>Entrega</strong><a class="price" href="#checkout">Alterar</a></p>
+                    <p>Rua das Oliveiras, 120 · apto 32</p>
+                    <p class="muted">Previsão: 40 a 50 min</p>
+                </div>
+                <fieldset>
+                    <legend>Pagamento na entrega ou agora</legend>
+                    <label class="option"><input type="radio" name="pagamento" id="pag-pix" checked><span>Pix</span></label>
+                    <label class="option"><input type="radio" name="pagamento" id="pag-cartao"><span>Cartão na entrega</span></label>
+                    <label class="option"><input type="radio" name="pagamento" id="pag-dinheiro"><span>Dinheiro</span></label>
+                </fieldset>
+                <label class="field troco">Troco para quanto?
+                    <input type="text" inputmode="decimal" placeholder="Ex.: 100,00">
+                </label>
+                <div class="card">
+                    <p class="line total"><span>Total</span><span>R$ 70,80</span></p>
+                </div>
+                <div class="cta">
+                    <a class="btn primary block" href="#acompanhar">Confirmar pedido</a>
+                </div>
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Cardápio</a>
+                    <a class="active" href="#carrinho" aria-current="page">Carrinho</a>
+                    <a href="#pedidos">Pedidos</a>
+                </nav>
+            </section>
+
+            <!-- Tela 5: Acompanhar pedido -->
+            <section class="screen" id="acompanhar" aria-labelledby="acompanhar-titulo">
+                <h2 id="acompanhar-titulo">Pedido nº 1042</h2>
+                <div class="card">
+                    <p class="muted">Chega entre</p>
+                    <p class="eta">20h40 e 20h50</p>
+                </div>
+                <ol class="timeline">
+                    <li class="done">Pedido recebido · 19h58</li>
+                    <li class="now">Preparando no forno</li>
+                    <li>Saiu para entrega</li>
+                    <li>Entregue</li>
+                </ol>
+                <div class="card">
+                    <p class="line"><span>1 × Margherita média</span><span>R$ 49,90</span></p>
+                    <p class="line"><span>1 × Refrigerante 2 L</span><span>R$ 14,00</span></p>
+                    <p class="line total"><span>Total · Pix</span><span>R$ 70,80</span></p>
+                </div>
+                <a class="btn secondary block" href="#inicio">Voltar ao cardápio</a>
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Cardápio</a>
+                    <a href="#carrinho">Carrinho</a>
+                    <a class="active" href="#pedidos" aria-current="page">Pedidos</a>
+                </nav>
+            </section>
+
+            <!-- Tela 6: Meus pedidos -->
+            <section class="screen" id="pedidos" aria-labelledby="pedidos-titulo">
+                <h2 id="pedidos-titulo">Meus pedidos</h2>
+                <ul class="history">
+                    <li class="card">
+                        <p class="line"><strong>Nº 1042 · hoje</strong><span class="badge">Preparando</span></p>
+                        <p class="muted">Margherita média, Refrigerante 2 L</p>
+                        <a class="btn secondary" href="#acompanhar">Acompanhar</a>
+                    </li>
+                    <li class="card">
+                        <p class="line"><strong>Nº 0987 · 12/11</strong><span class="tag ok">Entregue</span></p>
+                        <p class="muted">Calabresa grande, Brownie</p>
+                        <a class="btn secondary" href="#carrinho">Pedir de novo</a>
+                    </li>
+                </ul>
+                <nav class="tabbar" aria-label="Navegação principal">
+                    <a href="#inicio">Cardápio</a>
+                    <a href="#carrinho">Carrinho</a>
+                    <a class="active" href="#pedidos" aria-current="page">Pedidos</a>
+                </nav>
+            </section>
+        </div>
+    </div>
+</body>
+
+</html>

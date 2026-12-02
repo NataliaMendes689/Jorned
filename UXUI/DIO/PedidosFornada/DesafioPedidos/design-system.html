@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design system — Fornada</title>
+    <link rel="stylesheet" href="prototipo/tokens.css">
+    <link rel="stylesheet" href="prototipo/prototipo.css">
+    <style>
+        body { padding: var(--space-6); background: var(--bg); }
+        body > p { margin: var(--space-1) 0 var(--space-5); }
+        .ds { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-5); max-width: 1400px; }
+        .ds section { padding: var(--space-5); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow); }
+        .ds h2 { margin: 0 0 var(--space-4); font-size: var(--text-lg); }
+        .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+        .swatch { height: 64px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+        .swatches p { margin: var(--space-1) 0 0; font-size: var(--text-xs); color: var(--muted); }
+        .type p { margin: 0 0 var(--space-2); }
+        .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
+        .spaces span { display: inline-block; height: 16px; background: var(--accent); border-radius: 2px; }
+    </style>
+</head>
+
+<body>
+    <h1>Fornada · Design system</h1>
+    <p class="muted">Tokens de <code>tokens.css</code> e os componentes do protótipo</p>
+
+    <main class="ds">
+        <section aria-labelledby="ds-cores">
+            <h2 id="ds-cores">Cores</h2>
+            <div class="swatches">
+                <div><div class="swatch" style="background:var(--brand)"></div><p>brand #b3311c</p></div>
+                <div><div class="swatch" style="background:var(--brand-dark)"></div><p>brand-dark #8c2414</p></div>
+                <div><div class="swatch" style="background:var(--ink)"></div><p>ink #2b1d14</p></div>
+                <div><div class="swatch" style="background:var(--muted)"></div><p>muted #6b5546</p></div>
+                <div><div class="swatch" style="background:var(--bg)"></div><p>bg #fff8ef</p></div>
+                <div><div class="swatch" style="background:var(--line)"></div><p>line #eadccb</p></div>
+                <div><div class="swatch" style="background:var(--accent)"></div><p>accent #f2a541</p></div>
+                <div><div class="swatch" style="background:var(--success)"></div><p>success #2a7048</p></div>
+            </div>
+        </section>
+
+        <section aria-labelledby="ds-tipos" class="type">
+            <h2 id="ds-tipos">Tipografia</h2>
+            <p style="font-size:var(--text-xl);font-weight:700">Título 26 · Cardápio</p>
+            <p style="font-size:var(--text-lg);font-weight:700">Produto 20 · Margherita</p>
+            <p style="font-size:var(--text-md)">Texto 16 · Molho de tomate, muçarela e manjericão.</p>
+            <p style="font-size:var(--text-sm)" class="muted">Apoio 14 · Serve 2 pessoas</p>
+            <p><span class="badge">Selo 12 · Mais pedida</span></p>
+            <h2>Espaços</h2>
+            <p class="spaces"><span style="width:4px"></span> <span style="width:8px"></span> <span style="width:12px"></span> <span style="width:16px"></span> <span style="width:24px"></span> <span style="width:32px"></span> 4 · 8 · 12 · 16 · 24 · 32</p>
+        </section>
+
+        <section aria-labelledby="ds-comp">
+            <h2 id="ds-comp">Componentes</h2>
+            <div class="row"><a class="btn primary" href="#ds-comp">Adicionar • R$ 49,90</a><a class="btn secondary" href="#ds-comp">Ver carrinho</a></div>
+            <div class="row"><span class="chip selected">Pizzas</span><span class="chip">Bebidas</span><span class="chip">Sobremesas</span></div>
+            <div class="row"><span class="stepper"><span aria-hidden="true">−</span> 1 <span aria-hidden="true">+</span></span><span class="tag ok">Frete grátis</span></div>
+            <ol class="timeline">
+                <li class="done">Pedido recebido</li>
+                <li class="now">Preparando no forno</li>
+                <li>Saiu para entrega</li>
+            </ol>
+        </section>
+    </main>
+</body>
+
+</html>
