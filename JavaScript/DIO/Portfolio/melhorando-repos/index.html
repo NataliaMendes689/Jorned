@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Natalia Mendes, desenvolvedora de software .NET e Java.">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https://github.com https://avatars.githubusercontent.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'">
+    <title>Portfólio de Natalia Mendes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/acordeon.css">
+    <link rel="stylesheet" href="assets/css/languages.css">
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+    <link rel="stylesheet" href="assets/css/experience.css">
+    <link rel="stylesheet" href="assets/css/skills.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/melhorias.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <main class="main" id="conteudo">
+        <header class="header">
+            <img src="https://github.com/NataliaMendes689.png" alt="" class="photo" id="profile-photo" width="200" height="200">
+
+            <h1 class="title">
+                Olá, <br>eu sou <span id="profile-name">Natalia Mendes</span>
+            </h1>
+
+            <div class="information">
+                <p class="job" id="profile-headline"></p>
+                <p class="location" id="profile-location"></p>
+                <ul class="links" id="profile-links"></ul>
+            </div>
+        </header>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <button id="retry" class="retry" type="button" hidden>Tentar de novo</button>
+
+        <section class="acordeon" data-open="true">
+            <button class="trigger" type="button">
+                <h2>Skills</h2>
+            </button>
+            <div class="content">
+                <div class="skills">
+                    <section class="tools">
+                        <h3>Ferramentas:</h3>
+                        <ul id="skills-tools"></ul>
+                    </section>
+                    <section class="personal">
+                        <h3>Pessoal:</h3>
+                        <ul id="skills-personal"></ul>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="acordeon">
+            <button class="trigger" type="button">
+                <h2>Idiomas</h2>
+            </button>
+            <div class="content">
+                <ul class="languages" id="languages"></ul>
+            </div>
+        </section>
+
+        <section class="acordeon" data-open="true">
+            <button class="trigger" type="button">
+                <h2>Portfólio</h2>
+            </button>
+            <div class="content">
+                <div class="filters" id="project-filters" role="group" aria-label="Filtrar projetos por tecnologia"></div>
+                <p class="count" id="projects-count" aria-live="polite"></p>
+                <ul class="portfolio" id="projects"></ul>
+            </div>
+        </section>
+
+        <section class="acordeon">
+            <button class="trigger" type="button">
+                <h2>Trajetória</h2>
+            </button>
+            <div class="content">
+                <ul class="experience" id="timeline"></ul>
+            </div>
+        </section>
+
+        <footer>
+            <a href="https://www.dio.me/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/img/dio.svg" alt="DIO">
+            </a>
+        </footer>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+</body>
+
+</html>

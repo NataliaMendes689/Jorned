@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "name": "Natalia Mendes",
+  "photo": "https://github.com/NataliaMendes689.png",
+  "headline": "Desenvolvedora de Software · .NET e Java",
+  "location": "Sorocaba - SP",
+  "links": [
+    { "label": "github.com/NataliaMendes689", "url": "https://github.com/NataliaMendes689", "icon": "github" }
+  ],
+  "skills": {
+    "tools": [
+      { "name": "C#", "logo": "data/imgs/csharp.png" },
+      { "name": "Java", "logo": "data/imgs/java.png" },
+      { "name": "PostgreSQL", "logo": "data/imgs/postgresql.png" },
+      { "name": "Docker", "logo": "data/imgs/docker.png" },
+      { "name": "Git", "logo": "data/imgs/git.png" },
+      { "name": "JavaScript", "logo": "data/imgs/js.png" },
+      { "name": "Python", "logo": "data/imgs/python.png" },
+      { "name": "React", "logo": "data/imgs/react.png" }
+    ],
+    "personal": ["Aprendizado contínuo", "Organização", "Comunicação", "Trabalho em equipe", "Resolução de problemas"]
+  },
+  "languages": [{ "name": "Português", "level": "nativo" }],
+  "projects": [
+    {
+      "name": "Jorned",
+      "description": "Portfólio de estudos: cada desafio DIO tem a entrega fiel e uma versão evoluída com testes e CI.",
+      "url": "https://github.com/NataliaMendes689/Jorned",
+      "tags": [".NET", "Java", "Python", "TypeScript", "Docker"],
+      "github": true
+    },
+    {
+      "name": "Dio Bank Login",
+      "description": "Login com senha, sessão persistida com schema e expiração, sincronização entre abas e perfil protegido.",
+      "url": "https://github.com/NataliaMendes689/Jorned/tree/main/TypeScript/DIO/DioBankLogin",
+      "tags": ["TypeScript", "React"],
+      "github": true
+    },
+    {
+      "name": "Cluster Swarm",
+      "description": "Quatro VMs com Vagrant num cluster Docker Swarm, com provisionamento idempotente e teste do cluster no CI.",
+      "url": "https://github.com/NataliaMendes689/Jorned/tree/main/Docker/DIO/ClusterSwarm",
+      "tags": ["Docker", "Vagrant"],
+      "github": true
+    },
+    {
+      "name": "Detecção YOLO",
+      "description": "YOLO11 treinado para gatos e cachorros e um sensor de presença com histerese que emite eventos.",
+      "url": "https://github.com/NataliaMendes689/Jorned/tree/main/IoT/DIO/DeteccaoYolo",
+      "tags": ["Python", "IoT"],
+      "github": true
+    },
+    {
+      "name": "Testes Unitários em C#",
+      "description": "Validações com xUnit, testes baseados em propriedades e 100% de score de mutação no Stryker.",
+      "url": "https://github.com/NataliaMendes689/Jorned/tree/main/.NET/DIO/TestesUnitarios",
+      "tags": [".NET"],
+      "github": true
+    },
+    {
+      "name": "Pokédex",
+      "description": "ES modules, cache, busca e filtro por tipo sobre a PokéAPI, com testes em node:test.",
+      "url": "https://github.com/NataliaMendes689/Jorned/tree/main/JavaScript/DIO/Pokedex",
+      "tags": ["JavaScript"],
+      "github": true
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Desafios de projeto DIO",
+      "period": "2026",
+      "description": "Desafios entregues em .NET, Java, Python, TypeScript, JavaScript, Docker, IoT e UX, cada um com uma versão evoluída, testes automatizados e CI no GitHub Actions."
+    },
+    {
+      "title": "Back-end com .NET e Java",
+      "period": "Foco principal",
+      "description": "APIs REST, bancos PostgreSQL e Oracle, microsserviços, Docker e pipelines de CI/CD."
+    }
+  ]
+}

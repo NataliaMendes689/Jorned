@@ -181,6 +181,13 @@ employer-specific system names, topology and deployment details.
       <b>Dio Bank Login</b> — Password Login, Persisted Session, Protected Profile &amp; Netlify
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="JavaScript/DIO/Portfolio/"><img src="docs/capas/35-portfolio-javascript.png" width="100%" alt="Portfólio JS" /></a><br/>
+      <b>Portfólio JS</b> — JSON-Driven Page, Own Schema, Safe DOM &amp; Accessible Accordion
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -364,6 +371,11 @@ employer-specific system names, topology and deployment details.
   cached API client with typed errors and retry, DOM rendering without `innerHTML`, search by name or
   number, type filter, a details `<dialog>`, infinite scroll, dark mode and 31 `node:test` + jsdom
   tests. See its [README](JavaScript/DIO/Pokedex/README.md).
+- [`DIO/Portfolio`](JavaScript/DIO/Portfolio/) — DIO developer portfolio challenge (the course page
+  rendered from a local `profile.json`) + `melhorando-repos/` with an own v2 JSON schema and validator,
+  rendering without `innerHTML`, protocol-filtered links and a CSP, a project filter by technology,
+  an accessible accordion, timeout and retry on load errors and 25 `node:test` + jsdom tests at 100%
+  line coverage. See its [README](JavaScript/DIO/Portfolio/README.md).
 
 ### `Docker`
 
@@ -462,6 +474,10 @@ Each project has its own requirements and run instructions:
   and open `/DesafioPokedex/` or `/melhorando-repos/`; run `npm ci` and `npm test` inside
   `JavaScript/DIO/Pokedex/melhorando-repos` for the tests
   ([`JavaScript/DIO/Pokedex/README.md`](JavaScript/DIO/Pokedex/README.md)).
+- **JavaScript DIO `Portfolio`:** serve `JavaScript/DIO/Portfolio/DesafioPortfolio` or
+  `JavaScript/DIO/Portfolio/melhorando-repos` with `python -m http.server`; run `npm ci` and
+  `npm test` inside `melhorando-repos` for the tests
+  ([`JavaScript/DIO/Portfolio/README.md`](JavaScript/DIO/Portfolio/README.md)).
 - **Docker DIO `ContainerApache`:** run `docker compose up -d` inside
   `Docker/DIO/ContainerApache/DesafioApache` for the challenge submission, or
   `docker compose up -d --build --wait` and `python tests/test_container.py` inside

@@ -30,3 +30,23 @@ jobs:
         run: |
           npm ci
           npm test
+
+  portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: JavaScript/DIO/Portfolio/melhorando-repos/package-lock.json
+      - name: First delivery scripts parse and profile JSON is valid
+        working-directory: JavaScript/DIO/Portfolio/DesafioPortfolio
+        run: |
+          for f in assets/js/*.js; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('data/profile.json', 'utf8'))"
+      - name: Improved version tests with coverage
+        working-directory: JavaScript/DIO/Portfolio/melhorando-repos
+        run: |
+          npm ci
+          npm test
