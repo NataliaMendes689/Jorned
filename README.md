@@ -196,7 +196,10 @@ employer-specific system names, topology and deployment details.
       <a href="TypeScript/DIO/DioBankApi/"><img src="docs/capas/37-dio-bank-api.png" width="100%" alt="Dio Bank API" /></a><br/>
       <b>Dio Bank API</b> — Express 5 Layers, REST by Id, zod &amp; RFC 9457 Errors
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="UXUI/DIO/PesquisaEstante/"><img src="docs/capas/38-pesquisa-ux.png" width="100%" alt="Pesquisa UX" /></a><br/>
+      <b>Pesquisa UX</b> — Research Plan, Affinity Map, Personas, Journey &amp; Evidence Checks
+    </td>
   </tr>
 </table>
 
@@ -385,6 +388,12 @@ employer-specific system names, topology and deployment details.
   confirmation with undo, an empty search state, recent searches, `aria-current`, a usability test
   script and 22 checks that audit the HTML, prove the navigation graph has no orphan screen or dead end
   and compute WCAG contrast from the color tokens. See its [README](UXUI/DIO/PrototipoEstante/README.md).
+- [`DIO/PesquisaEstante`](UXUI/DIO/PesquisaEstante/) — DIO UX research challenge for the same reading
+  app: research plan with objectives and hypotheses, interview script, consent term, five clearly
+  labeled simulated interviews, affinity map, two personas, a journey map and RICE-ranked
+  opportunities + `melhorando-repos/` that turns the research into traceable JSON with computed
+  hypothesis verdicts, evidence rules, a personal-data check, an interview-script linter and a
+  generated report, with 22 tests. See its [README](UXUI/DIO/PesquisaEstante/README.md).
 
 ### `JavaScript`
 
@@ -496,6 +505,9 @@ Each project has its own requirements and run instructions:
   or `UXUI/DIO/PrototipoEstante/melhorando-repos/prototipo/index.html` in a browser; run `npm test`
   inside `UXUI/DIO/PrototipoEstante/melhorando-repos` for the checks
   ([`UXUI/DIO/PrototipoEstante/README.md`](UXUI/DIO/PrototipoEstante/README.md)).
+- **UX/UI DIO `PesquisaEstante`:** read the documents in `UXUI/DIO/PesquisaEstante/DesafioPesquisa`;
+  run `npm test` and `npm run relatorio` inside `UXUI/DIO/PesquisaEstante/melhorando-repos`
+  ([`UXUI/DIO/PesquisaEstante/README.md`](UXUI/DIO/PesquisaEstante/README.md)).
 - **JavaScript DIO `Pokedex`:** serve `JavaScript/DIO/Pokedex` with `python -m http.server 5180`
   and open `/DesafioPokedex/` or `/melhorando-repos/`; run `npm ci` and `npm test` inside
   `JavaScript/DIO/Pokedex/melhorando-repos` for the tests

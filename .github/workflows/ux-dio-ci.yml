@@ -34,3 +34,16 @@ jobs:
       - name: Audit HTML, navigation flow and WCAG contrast of the prototype
         working-directory: UXUI/DIO/PrototipoEstante/melhorando-repos
         run: npm test
+
+  pesquisa-estante:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate research evidence, interview script and generated report
+        working-directory: UXUI/DIO/PesquisaEstante/melhorando-repos
+        run: |
+          npm test
+          npm run verificar

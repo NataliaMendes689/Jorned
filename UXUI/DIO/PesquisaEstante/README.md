@@ -1,5 +1,7 @@
 # Pesquisa de UX: Estante — DIO UX/UI
 
+![Pesquisa UX](../../../docs/capas/38-pesquisa-ux.png)
+
 Resolução do desafio de projeto de **UX Research** da DIO: uma pesquisa completa sobre hábitos de leitura para o **Estante**, o app fictício do [Protótipo Navegável](../PrototipoEstante/). O caminho vai do plano de pesquisa às oportunidades priorizadas, passando por entrevistas, mapa de afinidade, personas e jornada.
 
 > **Transparência.** Este é um projeto de estudo e as cinco entrevistas são **simuladas**: perfis e falas foram escritos para exercitar o método, não são registros de pessoas reais. O processo está pronto para receber entrevistas reais. Basta aplicar o roteiro e trocar as notas.
@@ -40,8 +42,15 @@ A oportunidade mais bem priorizada é o **registro rápido de "onde parei" para 
 ## Estrutura
 
 - [`DesafioPesquisa/`](DesafioPesquisa/): **primeira entrega.** Os 8 documentos da pesquisa e os quadros visuais em HTML ([`quadros/`](DesafioPesquisa/quadros/)) usados para gerar as imagens.
-- [`images/`](images/): mapa de afinidade, personas e jornada.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional.** A pesquisa vira dados rastreáveis em JSON. Os vereditos das hipóteses são calculados pelas evidências (pelo menos 3 pessoas do mesmo lado). Cada insight exige falas de 2 ou mais participantes, as personas só citam falas das pessoas em que se baseiam, há um verificador de dados pessoais, o RICE é calculado, um linter acha perguntas com viés no roteiro (3 na primeira entrega) e um relatório HTML é gerado dos dados. São 22 testes. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
+- [`images/`](images/): mapa de afinidade, personas, jornada e o relatório gerado.
 
-## Como visualizar
+## Como visualizar e testar
 
 Os documentos abrem direto no GitHub. Para ver os quadros, abra os arquivos de [`DesafioPesquisa/quadros/`](DesafioPesquisa/quadros/) no navegador.
+
+```powershell
+cd melhorando-repos
+npm test             # 22 testes: evidências, confidencialidade, linter de roteiro e relatório
+npm run relatorio    # gera relatorio/index.html a partir de dados/pesquisa.json
+```

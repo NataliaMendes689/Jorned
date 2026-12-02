@@ -1,0 +1,23 @@
+{
+  "triagem": [
+    "Quantos livros você leu nos últimos 6 meses, em qualquer formato?",
+    "Em quais formatos você lê: físico, e-book, audiobook?",
+    "Como você descreveria sua relação com a leitura hoje?"
+  ],
+  "aprofundamento": ["Me conta mais.", "Por que isso importa para você?", "Qual foi a última vez que isso aconteceu?"],
+  "perguntas": [
+    "Me conta um pouco sobre você e sua rotina durante a semana.",
+    "Qual foi o último livro que você leu?",
+    "Como você sabe hoje quais livros já leu?",
+    "Como você descobre onde parou no livro que está lendo?",
+    "Conte sobre uma vez em que você perdeu o registro de uma leitura.",
+    "Me fala sobre o último livro que você parou de ler. O que aconteceu?",
+    "Você costuma definir metas de leitura? Conte como foi a última.",
+    "Me conta como foi a sua última semana de leitura.",
+    "Como você escolheu o livro que está lendo agora?",
+    "Em quem você confia para receber indicações de livros?",
+    "Conte sobre a última vez em que alguma coisa ajudou você a manter o ritmo de leitura.",
+    "Quem fica sabendo do que você está lendo?",
+    "Tem alguma coisa sobre sua leitura que eu não perguntei e você gostaria de contar?"
+  ]
+}

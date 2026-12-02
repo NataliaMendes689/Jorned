@@ -1,0 +1,15 @@
+{
+  "name": "pesquisa-estante-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pesquisa de UX do app fictício Estante como dados rastreáveis: validação de evidências, vereditos calculados, RICE, linter de roteiro e relatório gerado.",
+  "type": "module",
+  "scripts": {
+    "relatorio": "node scripts/gerar-relatorio.js",
+    "verificar": "node scripts/gerar-relatorio.js --verificar",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-exclude=test/** --test-coverage-exclude=src/htmlAudit.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

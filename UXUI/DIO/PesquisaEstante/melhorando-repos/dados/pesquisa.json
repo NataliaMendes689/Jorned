@@ -1,0 +1,112 @@
+{
+  "produto": "Estante",
+  "pergunta": "Por que pessoas que querem ler mais perdem o ritmo, e como elas acompanham a própria leitura hoje?",
+  "simulada": true,
+  "participantes": [
+    { "id": "P1", "idade": 34, "perfil": "Analista financeira; lê e-book no metrô, cerca de 10 livros por ano" },
+    { "id": "P2", "idade": 22, "perfil": "Estudante de Letras; mais de 40 livros por ano, controla em planilha" },
+    { "id": "P3", "idade": 45, "perfil": "Professora; clube do livro mensal, prefere livro físico" },
+    { "id": "P4", "idade": 29, "perfil": "Desenvolvedor; quer voltar a ler, meta de 24 livros e leu 5" },
+    { "id": "P5", "idade": 61, "perfil": "Aposentado; alterna audiobook e livro físico com letra grande" }
+  ],
+  "grupos": [
+    { "id": "registro", "titulo": "Eu perco o fio do que já li" },
+    { "id": "metas", "titulo": "A meta virou cobrança" },
+    { "id": "abandono", "titulo": "Parar não é desistir" },
+    { "id": "indicacao", "titulo": "Eu confio em gente, não em ranking" },
+    { "id": "privacidade", "titulo": "Minha leitura é minha" },
+    { "id": "lembretes", "titulo": "Aviso não cria hábito" },
+    { "id": "formatos", "titulo": "Um livro, vários formatos" }
+  ],
+  "notas": [
+    { "id": "N01", "participante": "P1", "grupo": "registro", "fala": "Comecei a marcar no Goodreads, mas parei de atualizar e hoje não confio no que está lá." },
+    { "id": "N02", "participante": "P1", "grupo": "registro", "fala": "No e-book eu sei a porcentagem, mas dos livros físicos que pego emprestado eu esqueço tudo." },
+    { "id": "N03", "participante": "P2", "grupo": "registro", "fala": "Tenho uma planilha com seis abas. Funciona, mas atualizar no celular é um sofrimento." },
+    { "id": "N04", "participante": "P3", "grupo": "registro", "fala": "Anoto no caderno do clube o que achei de cada capítulo; já perdi um caderno inteiro." },
+    { "id": "N05", "participante": "P5", "grupo": "registro", "fala": "Já comprei o mesmo livro duas vezes porque não lembrava que tinha lido." },
+    { "id": "N06", "participante": "P4", "grupo": "registro", "fala": "Já abri três apps de leitura e não lembro a senha de nenhum." },
+    { "id": "N07", "participante": "P4", "grupo": "metas", "fala": "Coloquei 24 livros de meta e li 5. Em março eu já sabia que não ia bater e larguei tudo." },
+    { "id": "N08", "participante": "P2", "grupo": "metas", "fala": "Evito livro grande em dezembro porque atrapalha a meta. Isso é ridículo, eu sei." },
+    { "id": "N09", "participante": "P1", "grupo": "metas", "fala": "Meta de livros não faz sentido pra mim; 20 minutos por dia faria." },
+    { "id": "N10", "participante": "P3", "grupo": "metas", "fala": "No clube a meta é o capítulo da semana. É pouco, e por isso eu cumpro." },
+    { "id": "N11", "participante": "P4", "grupo": "abandono", "fala": "Quando paro um livro, voltar parece recomeçar do zero; não lembro quem é quem." },
+    { "id": "N12", "participante": "P1", "grupo": "abandono", "fala": "Largar um livro chato me dá culpa, então eu não começo outro." },
+    { "id": "N13", "participante": "P5", "grupo": "abandono", "fala": "Se o audiobook trava num capítulo difícil, eu pulo e depois volto. Não chamo isso de desistir." },
+    { "id": "N14", "participante": "P2", "grupo": "abandono", "fala": "Tenho uns oito livros 'lendo' há meses. Na real abandonei, mas não quero admitir." },
+    { "id": "N15", "participante": "P3", "grupo": "indicacao", "fala": "Leio o que o clube escolhe ou o que uma amiga empresta. Ranking da internet não me diz nada." },
+    { "id": "N16", "participante": "P5", "grupo": "indicacao", "fala": "Quem me indica livro é meu filho e o rapaz da livraria." },
+    { "id": "N17", "participante": "P1", "grupo": "indicacao", "fala": "A recomendação da loja só me mostra mais do mesmo autor." },
+    { "id": "N18", "participante": "P2", "grupo": "indicacao", "fala": "Sigo duas booktubers que têm o gosto parecido com o meu; o resto eu ignoro." },
+    { "id": "N19", "participante": "P1", "grupo": "privacidade", "fala": "Não quero que meu chefe veja o que eu estou lendo." },
+    { "id": "N20", "participante": "P3", "grupo": "privacidade", "fala": "Compartilho com as meninas do clube, só com elas." },
+    { "id": "N21", "participante": "P4", "grupo": "privacidade", "fala": "Postar que li tantas páginas parece exibição. Eu leio pra mim." },
+    { "id": "N22", "participante": "P2", "grupo": "lembretes", "fala": "Notificação de app de leitura eu silencio no segundo dia." },
+    { "id": "N23", "participante": "P4", "grupo": "lembretes", "fala": "A sequência de dias me motivou uma semana; quando quebrou, desinstalei." },
+    { "id": "N24", "participante": "P5", "grupo": "lembretes", "fala": "Eu leio depois do almoço, todo dia. Não preciso de aviso, preciso de óculos." },
+    { "id": "N25", "participante": "P1", "grupo": "lembretes", "fala": "O que me faz ler é o metrô. Se o app soubesse disso, talvez ajudasse." },
+    { "id": "N26", "participante": "P5", "grupo": "formatos", "fala": "Letra pequena me cansa. Metade do livro eu ouço, metade eu leio." },
+    { "id": "N27", "participante": "P1", "grupo": "formatos", "fala": "Leio no Kindle e ouço resumo de livro em podcast; nada disso conversa." },
+    { "id": "N28", "participante": "P3", "grupo": "formatos", "fala": "Livro físico tem cheiro, tem nota na margem. Não troco." }
+  ],
+  "hipoteses": [
+    { "id": "H1", "texto": "Os leitores registram a leitura de forma fragmentada e perdem o histórico", "veredito": "confirmada", "aFavor": ["N01", "N02", "N03", "N04", "N05", "N06"], "contra": [] },
+    { "id": "H2", "texto": "Metas anuais em número de livros desmotivam quem fica para trás ou lê livros longos", "veredito": "confirmada", "aFavor": ["N07", "N08", "N09"], "contra": ["N10"] },
+    { "id": "H3", "texto": "Lembretes diários ajudam a manter o hábito de leitura", "veredito": "refutada", "aFavor": ["N25"], "contra": ["N22", "N23", "N24"] },
+    { "id": "H4", "texto": "A escolha do próximo livro depende mais de indicação de pessoas próximas do que de algoritmos", "veredito": "confirmada", "aFavor": ["N15", "N16", "N17", "N18"], "contra": [] },
+    { "id": "H5", "texto": "Os leitores querem compartilhar o progresso nas redes sociais", "veredito": "refutada", "aFavor": [], "contra": ["N19", "N20", "N21"] }
+  ],
+  "insights": [
+    { "id": "I1", "texto": "O histórico de leitura está espalhado e por isso não é confiável", "notas": ["N01", "N03", "N05", "N06"] },
+    { "id": "I2", "texto": "Meta por número de livros pune livros longos e vira culpa; meta de tempo ou de trecho é cumprida", "notas": ["N07", "N08", "N09", "N10"] },
+    { "id": "I3", "texto": "Abandonar faz parte da leitura, mas sem um status honesto e sem contexto a retomada fica difícil", "notas": ["N11", "N12", "N13", "N14"] },
+    { "id": "I4", "texto": "A confiança na indicação vem de pessoas com gosto parecido", "notas": ["N15", "N16", "N17", "N18"] },
+    { "id": "I5", "texto": "O hábito nasce de um ritual de contexto, não de notificações e sequências", "notas": ["N22", "N23", "N24", "N25"] },
+    { "id": "I6", "texto": "Um mesmo livro atravessa formatos, e o registro precisa juntar físico, e-book e áudio", "notas": ["N02", "N26", "N27", "N28"] },
+    { "id": "I7", "texto": "A leitura é íntima: compartilhar só com um círculo escolhido", "notas": ["N19", "N20", "N21"] }
+  ],
+  "oportunidades": [
+    { "id": "OP1", "texto": "Registro rápido de \"onde parei\" para qualquer formato", "insights": ["I1", "I6"], "alcance": 5, "impacto": 3, "confianca": 0.8, "esforco": 2 },
+    { "id": "OP2", "texto": "Metas flexíveis em minutos ou páginas por semana", "insights": ["I2"], "alcance": 4, "impacto": 2, "confianca": 1, "esforco": 2 },
+    { "id": "OP3", "texto": "Status \"Pausado\" com um resumo para retomar", "insights": ["I3"], "alcance": 4, "impacto": 2, "confianca": 0.8, "esforco": 2 },
+    { "id": "OP4", "texto": "Indicações de amigos e do clube, sem ranking público", "insights": ["I4", "I7"], "alcance": 4, "impacto": 1, "confianca": 0.5, "esforco": 5 },
+    { "id": "OP5", "texto": "Lembrete de ritual opcional, sem sequência punitiva", "insights": ["I5"], "alcance": 4, "impacto": 1, "confianca": 0.5, "esforco": 1 }
+  ],
+  "personas": [
+    {
+      "nome": "Bruna, a leitora metódica",
+      "baseadaEm": ["P2", "P3"],
+      "citacao": "N03",
+      "itens": [
+        { "tipo": "objetivo", "texto": "Ter todo o histórico num lugar só", "notas": ["N03", "N04"] },
+        { "tipo": "dor", "texto": "A meta a faz evitar livros longos", "notas": ["N08"] },
+        { "tipo": "dor", "texto": "Livros \"lendo\" há meses", "notas": ["N14"] },
+        { "tipo": "comportamento", "texto": "Segue poucas indicações de confiança", "notas": ["N15", "N18"] },
+        { "tipo": "comportamento", "texto": "Compartilha só com o clube", "notas": ["N20"] }
+      ]
+    },
+    {
+      "nome": "Rafael, o leitor que quer voltar",
+      "baseadaEm": ["P4", "P1"],
+      "citacao": "N07",
+      "itens": [
+        { "tipo": "objetivo", "texto": "Aproveitar o trajeto para ler", "notas": ["N25"] },
+        { "tipo": "dor", "texto": "Meta irreal que vira abandono", "notas": ["N07"] },
+        { "tipo": "dor", "texto": "Culpa ao largar e perda do contexto ao voltar", "notas": ["N11", "N12"] },
+        { "tipo": "dor", "texto": "Sequência de dias que quebra", "notas": ["N23"] },
+        { "tipo": "comportamento", "texto": "E-book e áudio que não conversam", "notas": ["N02", "N27"] },
+        { "tipo": "comportamento", "texto": "Não posta o que lê", "notas": ["N21"] }
+      ]
+    }
+  ],
+  "jornada": {
+    "persona": "Rafael, o leitor que quer voltar",
+    "etapas": [
+      { "nome": "Decide voltar a ler", "emocao": 2, "dores": [], "oportunidades": ["OP2"] },
+      { "nome": "Escolhe o livro", "emocao": 0, "dores": ["N17"], "oportunidades": ["OP4"] },
+      { "nome": "Lê no trajeto", "emocao": 1, "dores": ["N27"], "oportunidades": ["OP5"] },
+      { "nome": "Perde o ritmo", "emocao": -1, "dores": ["N07"], "oportunidades": ["OP2"] },
+      { "nome": "Trava no livro", "emocao": -2, "dores": ["N12", "N14"], "oportunidades": ["OP3"] },
+      { "nome": "Tenta retomar", "emocao": -1, "dores": ["N11"], "oportunidades": ["OP1", "OP3"] }
+    ]
+  }
+}
