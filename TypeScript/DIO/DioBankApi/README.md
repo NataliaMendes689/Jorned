@@ -1,8 +1,8 @@
-# Dio Bank API com Node.js e TypeScript — DIO
+# Criando a API do Dio Bank com Node — DIO TypeScript
 
 ![Dio Bank API](../../../docs/capas/37-dio-bank-api.png)
 
-Resolução do desafio de projeto **Introdução ao Node com TypeScript** da DIO, baseado em [`digitalinnovationone/desafio04-ts`](https://github.com/digitalinnovationone/desafio04-ts): API de usuários do Dio Bank com Express, TypeScript e Jest.
+Resolução do desafio de projeto **Criando a API do Dio Bank Com Node** da DIO, baseado em [`digitalinnovationone/desafio04-ts`](https://github.com/digitalinnovationone/desafio04-ts): API de usuários do Dio Bank com Express, TypeScript e Jest.
 
 ## Desafios propostos
 
