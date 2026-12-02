@@ -63,3 +63,9 @@ jobs:
       - name: First delivery scripts compile
         working-directory: IoT/DIO/TransferLearning/DesafioTransferLearning
         run: python -m py_compile preparar_dataset.py treinar.py graficos.py classificar.py
+      - name: Garden camera logic tests with 100% line and branch coverage
+        working-directory: IoT/DIO/TransferLearning/melhorando-repos
+        run: |
+          pip install pytest pytest-cov
+          python -m py_compile scripts/*.py
+          pytest -q

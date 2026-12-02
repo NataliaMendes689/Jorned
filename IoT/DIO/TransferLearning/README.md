@@ -18,6 +18,13 @@ Resolução do desafio de projeto **Reconhecimento de Imagens com Transfer Learn
   3. [`graficos.py`](DesafioTransferLearning/graficos.py) compara as curvas de validação e as matrizes de confusão.
   4. [`classificar.py`](DesafioTransferLearning/classificar.py) classifica fotos novas.
   5. [`resultados/`](DesafioTransferLearning/resultados/) guarda o histórico por época e as métricas de teste em JSON.
+- [`melhorando-repos/`](melhorando-repos/): **evolução para uso embarcado.**
+  - MobileNetV3-Small × VGG16 comparadas por tamanho, latência na CPU e acurácia: 6,4 MB e 1 ms contra 537 MB e 80 ms, com a mesma acurácia.
+  - Limiar escolhido na validação para dar alta precisão ao dente-de-leão, com a faixa "incerto". No teste, nenhum tussilago foi arrancado.
+  - Exportação ONNX e câmera rodando só com onnxruntime.
+  - A lógica fica no pacote puro `jardim_tl`, com 28 testes e 100% de cobertura.
+
+  Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 - [`images/`](images/): gráficos.
 
 ## Resultado
@@ -47,8 +54,18 @@ python graficos.py
 python classificar.py --modelo vgg16 minha-foto.jpg
 ```
 
+Versão avançada:
+
+```powershell
+cd melhorando-repos
+pytest -q                                         # 28 testes, 100% de cobertura
+python scripts/treinar_embarcado.py --modelo mobilenet_v3
+python scripts/escolher_limiar.py --precisao 1.0
+python scripts/camera_jardim.py --modelo ../runs/mobilenet_v3.onnx foto.jpg
+```
+
 No Google Colab, o mesmo fluxo roda com `!python` em cada comando.
 
 ## Sobre os dados
 
-As imagens do Flowers 102 **não** ficam no repositório: o `preparar_dataset.py` reconstrói a mesma base de forma determinística. Os pesos treinados (`*.pt`) também ficam fora do Git.
+As imagens do Flowers 102 **não** ficam no repositório: o `preparar_dataset.py` reconstrói a mesma base de forma determinística. Os pesos treinados (`*.pt` e `*.onnx`) também ficam fora do Git.

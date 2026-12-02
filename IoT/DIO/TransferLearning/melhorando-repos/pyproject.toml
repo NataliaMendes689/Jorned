@@ -1,0 +1,13 @@
+[project]
+name = "jardim-tl"
+version = "1.0.0"
+description = "Lógica testável da câmera de jardim com transfer learning: métricas, limiar de alta precisão, decisão e escolha do modelo embarcado"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+modelo = ["torch>=2.5", "torchvision>=0.20", "onnx>=1.17", "onnxscript>=0.2", "onnxruntime>=1.20", "matplotlib>=3.8", "pillow>=10"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "--cov=jardim_tl --cov-branch --cov-report=term-missing --cov-fail-under=100"

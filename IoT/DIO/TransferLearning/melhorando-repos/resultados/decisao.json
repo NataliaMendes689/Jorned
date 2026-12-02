@@ -1,0 +1,27 @@
+{
+  "modelo": "MobileNetV3-Small",
+  "orcamento": {
+    "max_mb": 50,
+    "max_ms": 50
+  },
+  "precisao_alvo": 1.0,
+  "limiar_validacao": 0.353694885969162,
+  "limiar_arrancar": 0.5,
+  "validacao": {
+    "precisao": 1.0,
+    "revocacao": 1.0
+  },
+  "teste_por_classe_real": {
+    "dente-de-leao": {
+      "arrancar": 12,
+      "preservar": 2,
+      "incerto": 0
+    },
+    "tussilago": {
+      "arrancar": 0,
+      "preservar": 13,
+      "incerto": 0
+    }
+  },
+  "tussilagos_arrancados_no_teste": 0
+}
