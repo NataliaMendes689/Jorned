@@ -1,5 +1,7 @@
 # Dio Bank API com Node.js e TypeScript — DIO
 
+![Dio Bank API](../../../docs/capas/37-dio-bank-api.png)
+
 Resolução do desafio de projeto **Introdução ao Node com TypeScript** da DIO, baseado em [`digitalinnovationone/desafio04-ts`](https://github.com/digitalinnovationone/desafio04-ts): API de usuários do Dio Bank com Express, TypeScript e Jest.
 
 ## Desafios propostos
@@ -11,8 +13,9 @@ Resolução do desafio de projeto **Introdução ao Node com TypeScript** da DIO
 ## Estrutura
 
 - [`DesafioApi/`](DesafioApi/): **primeira entrega.** O código do repositório oficial com os três desafios implementados e 11 testes Jest.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional.** Express 5 em camadas, rotas REST por id, validação com zod, e-mail único e normalizado, erros no padrão RFC 9457 e 31 testes Vitest, entre unitários e de integração HTTP, com 100% de cobertura. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 
-## Rotas
+## Rotas da primeira entrega
 
 | Método | Rota | Corpo | Respostas |
 |---|---|---|---|
@@ -29,4 +32,11 @@ npm ci
 npm run dev        # http://localhost:5000
 npm test           # 11 testes
 npm run build; npm start
+
+# Versão avançada
+cd ../melhorando-repos
+npm ci
+npm run dev        # http://localhost:5000
+npm run lint; npm run typecheck
+npm test           # 31 testes com cobertura de 100%
 ```

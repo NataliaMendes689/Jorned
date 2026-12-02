@@ -187,9 +187,16 @@ employer-specific system names, topology and deployment details.
       <b>Portfólio JS</b> — JSON-Driven Page, Own Schema, Safe DOM &amp; Accessible Accordion
     </td>
     <td width="50%" align="center">
-      <a href="UXUI/DIO/PrototipoNavegavel/"><img src="docs/capas/36-prototipo-navegavel.png" width="100%" alt="Protótipo Navegável" /></a><br/>
+      <a href="UXUI/DIO/PrototipoEstante/"><img src="docs/capas/36-prototipo-navegavel.png" width="100%" alt="Protótipo Navegável" /></a><br/>
       <b>Protótipo Navegável</b> — Hi-Fi Prototype, Grid &amp; List Views, Usability Tested
     </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/DioBankApi/"><img src="docs/capas/37-dio-bank-api.png" width="100%" alt="Dio Bank API" /></a><br/>
+      <b>Dio Bank API</b> — Express 5 Layers, REST by Id, zod &amp; RFC 9457 Errors
+    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -333,6 +340,12 @@ employer-specific system names, topology and deployment details.
   schema-checked and expiring session store, restore before first render, cross-tab login and logout,
   a protected profile page, security headers for Netlify and 60 Vitest tests at 98% line coverage.
   See its [README](TypeScript/DIO/DioBankLogin/README.md).
+- [`DIO/DioBankApi`](TypeScript/DIO/DioBankApi/) — DIO Node.js with TypeScript challenge (Express
+  users API: the pending controller unit tests, required email validation and the delete route
+  refactored into the controller and service, with 11 Jest tests) + `melhorando-repos/` on Express 5
+  with domain, application, infrastructure and HTTP layers, REST routes by UUID, zod validation,
+  normalized unique emails, RFC 9457 problem details and 31 Vitest unit and supertest integration
+  tests at 100% coverage. See its [README](TypeScript/DIO/DioBankApi/README.md).
 
 ### `Python`
 
@@ -553,6 +566,10 @@ Each project has its own requirements and run instructions:
   `TypeScript/DIO/DioBankLogin/DesafioDioBank` for the challenge submission, or `npm ci`, `npm test`
   and `npm run dev` inside `TypeScript/DIO/DioBankLogin/melhorando-repos` for the React 19 version
   ([`TypeScript/DIO/DioBankLogin/README.md`](TypeScript/DIO/DioBankLogin/README.md)).
+- **TypeScript DIO `DioBankApi`:** run `npm ci`, `npm test` and `npm run dev` inside
+  `TypeScript/DIO/DioBankApi/DesafioApi` for the challenge submission, or the same inside
+  `TypeScript/DIO/DioBankApi/melhorando-repos` for the Express 5 version
+  ([`TypeScript/DIO/DioBankApi/README.md`](TypeScript/DIO/DioBankApi/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`

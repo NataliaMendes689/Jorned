@@ -28,6 +28,8 @@ jobs:
             TypeScript/DIO/DioBankReact/melhorando-repos/package-lock.json
             TypeScript/DIO/DioBankLogin/DesafioDioBank/package-lock.json
             TypeScript/DIO/DioBankLogin/melhorando-repos/package-lock.json
+            TypeScript/DIO/DioBankApi/DesafioApi/package-lock.json
+            TypeScript/DIO/DioBankApi/melhorando-repos/package-lock.json
       - name: Dio Bank first delivery (build, run and test)
         working-directory: TypeScript/DIO/DioBank/DesafioDioBank
         run: |
@@ -72,6 +74,20 @@ jobs:
           npm run build
       - name: Dio Bank Login improved version (lint, type-check, test with coverage, build)
         working-directory: TypeScript/DIO/DioBankLogin/melhorando-repos
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Dio Bank API first delivery (test and build)
+        working-directory: TypeScript/DIO/DioBankApi/DesafioApi
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Dio Bank API improved version (lint, type-check, test with coverage, build)
+        working-directory: TypeScript/DIO/DioBankApi/melhorando-repos
         run: |
           npm ci
           npm run lint
