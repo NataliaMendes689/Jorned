@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "build"
+
+# SPA: qualquer rota (ex.: /infoconta) devolve o index.html para o React Router decidir.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
