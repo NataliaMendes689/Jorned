@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:">
+    <title>Fornada — Protótipo interativo</title>
+    <link rel="stylesheet" href="../../DesafioPedidos/prototipo/tokens.css">
+    <link rel="stylesheet" href="../../DesafioPedidos/prototipo/prototipo.css">
+    <link rel="stylesheet" href="melhorias.css">
+    <script type="module" src="../src/app.js"></script>
+</head>
+
+<body>
+    <div class="stage">
+        <aside class="legend">
+            <h1>Fornada</h1>
+            <p>Protótipo interativo: o carrinho, o cupom, a entrega grátis e o checkout seguem as regras reais da casa.</p>
+            <ul>
+                <li>Pedido mínimo de R$ 30,00</li>
+                <li>Entrega grátis a partir de R$ 80,00</li>
+                <li>Cupons: <code>BEMVINDO</code> e <code>FORNADA10</code></li>
+                <li>Meio a meio cobra o sabor mais caro</li>
+            </ul>
+        </aside>
+
+        <div class="phone">
+            <output class="toast" aria-live="polite" id="aviso"></output>
+
+            <section class="screen" id="inicio" aria-labelledby="inicio-titulo">
+                <header class="topbar">
+                    <p class="address">Entregar em<strong>Rua das Oliveiras, 120</strong></p>
+                    <span class="badge">Aberto até 23h</span>
+                </header>
+                <h2 id="inicio-titulo">Cardápio</h2>
+                <label class="search">
+                    <input type="search" id="busca" placeholder="Buscar pizza, bebida..." aria-label="Buscar no cardápio">
+                </label>
+                <nav class="chips" id="categorias" aria-label="Categorias"></nav>
+                <ul class="menu" id="menu"></ul>
+                <p class="vazio" id="menu-vazio" hidden>Nada encontrado. Tente outro nome.</p>
+            </section>
+
+            <section class="screen" id="produto" aria-labelledby="produto-titulo">
+                <a class="back" href="#inicio">‹ Cardápio</a>
+                <h2 id="produto-titulo">Produto</h2>
+                <div id="produto-conteudo"></div>
+                <div class="cta"><button class="btn primary block" type="button" id="adicionar">Adicionar</button></div>
+            </section>
+
+            <section class="screen" id="carrinho" aria-labelledby="carrinho-titulo">
+                <a class="back" href="#inicio">‹ Continuar comprando</a>
+                <h2 id="carrinho-titulo">Carrinho</h2>
+                <div id="carrinho-itens"></div>
+                <div class="vazio" id="carrinho-vazio" hidden>
+                    <p>Seu carrinho está vazio.</p>
+                    <a class="btn secondary" href="#inicio">Ver o cardápio</a>
+                </div>
+                <form class="cupom" id="form-cupom">
+                    <label class="field">Cupom
+                        <span class="inline"><input type="text" id="cupom" autocomplete="off" placeholder="Digite o código"><button class="btn secondary" type="submit">Aplicar</button></span>
+                    </label>
+                    <p class="hint" id="cupom-mensagem"></p>
+                </form>
+                <div class="card" id="carrinho-resumo"></div>
+                <div class="cta"><button class="btn primary block" type="button" id="continuar">Continuar</button></div>
+            </section>
+
+            <section class="screen" id="checkout" aria-labelledby="checkout-titulo">
+                <a class="back" href="#carrinho">‹ Carrinho</a>
+                <h2 id="checkout-titulo">Finalizar pedido</h2>
+                <form id="form-checkout" novalidate>
+                    <label class="field">Rua<input name="rua" autocomplete="address-line1" value="Rua das Oliveiras" aria-describedby="erro-rua"><span class="erro" id="erro-rua"></span></label>
+                    <div class="duas">
+                        <label class="field">Número<input name="numero" inputmode="numeric" value="120" aria-describedby="erro-numero"><span class="erro" id="erro-numero"></span></label>
+                        <label class="field">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" aria-describedby="erro-cep"><span class="erro" id="erro-cep"></span></label>
+                    </div>
+                    <fieldset aria-describedby="erro-pagamento">
+                        <legend>Pagamento</legend>
+                        <label class="option"><input type="radio" name="pagamento" value="pix"><span>Pix</span></label>
+                        <label class="option"><input type="radio" name="pagamento" value="cartao"><span>Cartão na entrega</span></label>
+                        <label class="option"><input type="radio" name="pagamento" value="dinheiro" id="pag-dinheiro"><span>Dinheiro</span></label>
+                        <span class="erro" id="erro-pagamento"></span>
+                    </fieldset>
+                    <label class="field troco">Troco para quanto? (opcional)<input name="trocoPara" inputmode="decimal" placeholder="Ex.: 100,00" aria-describedby="erro-trocoPara"><span class="erro" id="erro-trocoPara"></span></label>
+                    <div class="card"><p class="line total"><span>Total</span><span id="checkout-total"></span></p></div>
+                    <div class="cta"><button class="btn primary block" type="submit">Confirmar pedido</button></div>
+                </form>
+            </section>
+
+            <section class="screen" id="acompanhar" aria-labelledby="acompanhar-titulo">
+                <h2 id="acompanhar-titulo">Pedido</h2>
+                <div class="card">
+                    <p class="muted">Chega entre</p>
+                    <p class="eta" id="previsao"></p>
+                </div>
+                <ol class="timeline" id="linha-do-tempo"></ol>
+                <div class="card" id="acompanhar-itens"></div>
+                <button class="btn secondary block" type="button" id="avancar">Simular próxima etapa</button>
+                <a class="btn secondary block" href="#inicio">Voltar ao cardápio</a>
+            </section>
+
+            <section class="screen" id="pedidos" aria-labelledby="pedidos-titulo">
+                <h2 id="pedidos-titulo">Meus pedidos</h2>
+                <ul class="history" id="historico"></ul>
+                <div class="vazio" id="pedidos-vazio" hidden>
+                    <p>Você ainda não fez pedidos.</p>
+                    <a class="btn secondary" href="#inicio">Fazer o primeiro</a>
+                </div>
+            </section>
+
+            <nav class="tabbar" aria-label="Navegação principal">
+                <a href="#inicio" data-tela="inicio">Cardápio</a>
+                <a href="#carrinho" data-tela="carrinho">Carrinho <span class="contador" id="contador" hidden></span></a>
+                <a href="#pedidos" data-tela="pedidos">Pedidos</a>
+            </nav>
+        </div>
+    </div>
+</body>
+
+</html>

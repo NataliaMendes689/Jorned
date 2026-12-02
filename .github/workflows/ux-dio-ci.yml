@@ -47,3 +47,14 @@ jobs:
         run: |
           npm test
           npm run verificar
+
+  pedidos-fornada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test order rules, budget, HTML, navigation flow and WCAG contrast
+        working-directory: UXUI/DIO/PedidosFornada/melhorando-repos
+        run: npm test

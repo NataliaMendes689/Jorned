@@ -1,5 +1,7 @@
 # App de pedidos Fornada — DIO UX/UI
 
+![App de pedidos](../../../docs/capas/39-app-pedidos.png)
+
 Resolução do desafio de projeto de **protótipo de app de pedidos** da DIO. O segmento escolhido foi o de pizzaria: a **Fornada** é uma pizzaria de bairro fictícia que quer um canal próprio de pedidos, sem depender dos marketplaces.
 
 ![Telas do protótipo](images/telas.png)
@@ -43,8 +45,15 @@ O desafio sugere Figma ou Adobe XD. Este protótipo foi construído em HTML e CS
 ## Estrutura
 
 - [`DesafioPedidos/`](DesafioPedidos/): **primeira entrega.** Briefing, design system, orçamento e protótipo.
-- [`images/`](images/): telas e guia do design system.
+- [`melhorando-repos/`](melhorando-repos/): **evolução profissional.** O protótipo passa a calcular de verdade, com meio a meio, carrinho, cupons, entrega grátis depois do desconto, pedido mínimo, checkout validado e acompanhamento do pedido. Tudo em centavos inteiros e com regras testadas. O orçamento ganha 10% de contingência, imposto embutido no preço e parcelas que fecham no centavo (R$ 9.151,06). Há CSP sem `'unsafe-inline'` e 38 testes de regras, orçamento, HTML, fluxo e contraste. Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
+- [`images/`](images/): telas, guia do design system e o protótipo interativo.
 
-## Como navegar
+## Como navegar e testar
 
 Abra [`DesafioPedidos/prototipo/index.html`](DesafioPedidos/prototipo/index.html) no navegador e clique nos elementos da tela. Na pizza, troque o tamanho e a borda; no checkout, escolha dinheiro.
+
+```powershell
+cd melhorando-repos
+npm test     # 38 testes
+npm start    # abra http://localhost:5199/melhorando-repos/prototipo/index.html?demo
+```

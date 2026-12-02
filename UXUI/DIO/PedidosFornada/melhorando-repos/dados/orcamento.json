@@ -1,0 +1,16 @@
+{
+  "valorHora": 8500,
+  "contingencia": 0.1,
+  "aliquota": 0.06,
+  "parcelas": [40, 30, 30],
+  "etapas": [
+    { "nome": "Briefing e análise", "horas": 6 },
+    { "nome": "Pesquisa e benchmark", "horas": 8 },
+    { "nome": "Arquitetura e fluxos", "horas": 8 },
+    { "nome": "Design system", "horas": 16 },
+    { "nome": "Wireframes de alta fidelidade", "horas": 24 },
+    { "nome": "Protótipo navegável", "horas": 12 },
+    { "nome": "Teste de usabilidade", "horas": 10 },
+    { "nome": "Ajustes e entrega", "horas": 8 }
+  ]
+}

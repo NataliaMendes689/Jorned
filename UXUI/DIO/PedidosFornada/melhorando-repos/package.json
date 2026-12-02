@@ -1,0 +1,14 @@
+{
+  "name": "pedidos-fornada-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo interativo do app de pedidos da Fornada com regras de carrinho testadas, orçamento calculado e auditoria de fluxo, HTML e contraste.",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 5199 --directory ..",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-exclude=test/** --test-coverage-exclude=src/htmlAudit.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

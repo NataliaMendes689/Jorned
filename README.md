@@ -201,6 +201,13 @@ employer-specific system names, topology and deployment details.
       <b>Pesquisa UX</b> — Research Plan, Affinity Map, Personas, Journey &amp; Evidence Checks
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="UXUI/DIO/PedidosFornada/"><img src="docs/capas/39-app-pedidos.png" width="100%" alt="App de Pedidos" /></a><br/>
+      <b>App de Pedidos</b> — Briefing, Design System, Hi-Fi Prototype with Real Cart Logic &amp; Budget
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -394,6 +401,13 @@ employer-specific system names, topology and deployment details.
   opportunities + `melhorando-repos/` that turns the research into traceable JSON with computed
   hypothesis verdicts, evidence rules, a personal-data check, an interview-script linter and a
   generated report, with 22 tests. See its [README](UXUI/DIO/PesquisaEstante/README.md).
+- [`DIO/PedidosFornada`](UXUI/DIO/PedidosFornada/) — DIO ordering app prototype challenge for a
+  fictional pizzeria: briefing with CSD matrix and SWOT, a token-based design system, six hi-fi
+  screens navigable with CSS only (price by size and crust via `:has()`) and a client budget +
+  `melhorando-repos/` with a working cart in integer cents (half-and-half pricing, coupons, free
+  delivery after discount, minimum order, validated checkout, order tracking), a budget with
+  contingency, tax gross-up and cent-exact installments, a strict CSP and 38 tests.
+  See its [README](UXUI/DIO/PedidosFornada/README.md).
 
 ### `JavaScript`
 
@@ -508,6 +522,10 @@ Each project has its own requirements and run instructions:
 - **UX/UI DIO `PesquisaEstante`:** read the documents in `UXUI/DIO/PesquisaEstante/DesafioPesquisa`;
   run `npm test` and `npm run relatorio` inside `UXUI/DIO/PesquisaEstante/melhorando-repos`
   ([`UXUI/DIO/PesquisaEstante/README.md`](UXUI/DIO/PesquisaEstante/README.md)).
+- **UX/UI DIO `PedidosFornada`:** open `UXUI/DIO/PedidosFornada/DesafioPedidos/prototipo/index.html`;
+  inside `UXUI/DIO/PedidosFornada/melhorando-repos` run `npm test`, or `npm start` and open
+  `http://localhost:5199/melhorando-repos/prototipo/index.html?demo`
+  ([`UXUI/DIO/PedidosFornada/README.md`](UXUI/DIO/PedidosFornada/README.md)).
 - **JavaScript DIO `Pokedex`:** serve `JavaScript/DIO/Pokedex` with `python -m http.server 5180`
   and open `/DesafioPokedex/` or `/melhorando-repos/`; run `npm ci` and `npm test` inside
   `JavaScript/DIO/Pokedex/melhorando-repos` for the tests
