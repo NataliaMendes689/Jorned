@@ -166,7 +166,10 @@ employer-specific system names, topology and deployment details.
       <a href="IoT/DIO/EstufaArduino/"><img src="docs/capas/31-estufa-arduino.png" width="100%" alt="Estufa Arduino" /></a><br/>
       <b>Estufa Arduino</b> — TMP36, Hysteresis, Fail-Safe Logic &amp; C Unit Tests
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="IoT/DIO/DeteccaoYolo/"><img src="docs/capas/32-deteccao-yolo.png" width="100%" alt="Detecção YOLO" /></a><br/>
+      <b>Detecção YOLO</b> — YOLO11 Transfer Learning, Dataset Audit &amp; Smart Presence Sensor
+    </td>
   </tr>
 </table>
 
@@ -323,6 +326,12 @@ employer-specific system names, topology and deployment details.
   average, hysteresis, fail-safe on a disconnected sensor, non-blocking buzzer), 21 unit tests under
   sanitizers at 100% line and branch coverage, and both sketches compiled for the Uno in CI. See its
   [README](IoT/DIO/EstufaArduino/README.md).
+- [`DIO/DeteccaoYolo`](IoT/DIO/DeteccaoYolo/) — DIO smart sensors challenge: a YOLO11n detector for
+  cats and dogs trained by transfer learning on a reproducible COCO 2017 subset (mAP50 0.765) +
+  `melhorando-repos/` turning the model into a smart sensor with a pure-Python package (COCO→YOLO
+  conversion with clipping, balanced sampling, label audit, per-class presence hysteresis emitting JSON
+  Lines events) and 30 pytest tests at 100% line and branch coverage. See its
+  [README](IoT/DIO/DeteccaoYolo/README.md).
 
 ### `UX/UI`
 
@@ -419,6 +428,10 @@ Each project has its own requirements and run instructions:
   TinkerCad Arduino circuit, or run `make test coverage` (or the `gcc:14` Docker image) inside
   `IoT/DIO/EstufaArduino/melhorando-repos` for the logic tests
   ([`IoT/DIO/EstufaArduino/README.md`](IoT/DIO/EstufaArduino/README.md)).
+- **IoT DIO `DeteccaoYolo`:** run `preparar_dataset.py`, `treinar.py` and `detectar.py` inside
+  `IoT/DIO/DeteccaoYolo/DesafioYolo` (GPU recommended), or `pytest -q` inside
+  `IoT/DIO/DeteccaoYolo/melhorando-repos` for the sensor logic
+  ([`IoT/DIO/DeteccaoYolo/README.md`](IoT/DIO/DeteccaoYolo/README.md)).
 - **UX/UI DIO `WireframeFoco`:** serve `UXUI/DIO/WireframeFoco` with `python -m http.server 5190`
   and open `/DesafioWireframe/wireframe.html` or `/melhorando-repos/prototipo/`; run `npm test` inside
   `UXUI/DIO/WireframeFoco/melhorando-repos` for the checks

@@ -35,3 +35,20 @@ jobs:
           sketch-paths: |
             - IoT/DIO/EstufaArduino/DesafioEstufa
             - IoT/DIO/EstufaArduino/melhorando-repos/EstufaControlada
+
+  yolo-logic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery scripts compile
+        working-directory: IoT/DIO/DeteccaoYolo/DesafioYolo
+        run: python -m py_compile preparar_dataset.py treinar.py detectar.py
+      - name: Sensor logic tests with 100% line and branch coverage
+        working-directory: IoT/DIO/DeteccaoYolo/melhorando-repos
+        run: |
+          pip install pytest pytest-cov
+          python -m py_compile scripts/*.py
+          pytest -q

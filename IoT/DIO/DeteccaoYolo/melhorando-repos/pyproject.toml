@@ -1,0 +1,13 @@
+[project]
+name = "sensor-yolo"
+version = "1.0.0"
+description = "Lógica testável do sensor inteligente com YOLO: conversão COCO→YOLO, amostragem, auditoria e eventos de presença"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+modelo = ["ultralytics>=8.3"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "--cov=sensor_yolo --cov-branch --cov-report=term-missing --cov-fail-under=100"
