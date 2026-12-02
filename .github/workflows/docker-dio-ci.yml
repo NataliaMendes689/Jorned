@@ -44,3 +44,19 @@ jobs:
         if: always()
         working-directory: Docker/DIO/ContainerApache/melhorando-repos
         run: docker compose down
+
+  swarm-cluster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vagrantfiles are valid Ruby
+        working-directory: Docker/DIO/ClusterSwarm
+        run: |
+          ruby -c DesafioSwarm/Vagrantfile
+          ruby -c melhorando-repos/Vagrantfile
+      - name: ShellCheck provisioning scripts
+        working-directory: Docker/DIO/ClusterSwarm
+        run: shellcheck --severity=warning DesafioSwarm/*.sh melhorando-repos/scripts/*.sh melhorando-repos/test/*.sh
+      - name: Simulate the 4 VMs with docker:dind and validate the Swarm
+        working-directory: Docker/DIO/ClusterSwarm/melhorando-repos
+        run: bash test/simular-cluster.sh

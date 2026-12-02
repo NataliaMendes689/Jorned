@@ -171,6 +171,13 @@ employer-specific system names, topology and deployment details.
       <b>Detecção YOLO</b> — YOLO11 Transfer Learning, Dataset Audit &amp; Smart Presence Sensor
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Docker/DIO/ClusterSwarm/"><img src="docs/capas/33-cluster-swarm.png" width="100%" alt="Cluster Swarm" /></a><br/>
+      <b>Cluster Swarm</b> — Vagrant VMs, Idempotent Provisioning &amp; dind Cluster Tests
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -357,6 +364,12 @@ employer-specific system names, topology and deployment details.
   dropped capabilities, security headers, compression, caching, a custom 404, a health check,
   hadolint and 15 black-box tests against the running container. See its
   [README](Docker/DIO/ContainerApache/README.md).
+- [`DIO/ClusterSwarm`](Docker/DIO/ClusterSwarm/) — DIO Swarm cluster challenge (Vagrantfile with
+  `master` as manager and `node01`..`node03` as workers, fixed IPs and Docker pre-installed) +
+  `melhorando-repos/` with idempotent POSIX provisioning scripts, Docker from the official apt
+  repository, a configurable worker count, a demo stack spread over the workers, and a CI test that
+  simulates the four VMs with `docker:dind` and checks the manager, the workers, re-provisioning and
+  the routing mesh. See its [README](Docker/DIO/ClusterSwarm/README.md).
 
 ### `Go`
 
@@ -445,6 +458,10 @@ Each project has its own requirements and run instructions:
   `docker compose up -d --build --wait` and `python tests/test_container.py` inside
   `Docker/DIO/ContainerApache/melhorando-repos` for the hardened version
   ([`Docker/DIO/ContainerApache/README.md`](Docker/DIO/ContainerApache/README.md)).
+- **Docker DIO `ClusterSwarm`:** run `vagrant up` inside `Docker/DIO/ClusterSwarm/DesafioSwarm`
+  (VirtualBox required), or `bash test/simular-cluster.sh` inside
+  `Docker/DIO/ClusterSwarm/melhorando-repos` to validate the cluster with Docker only
+  ([`Docker/DIO/ClusterSwarm/README.md`](Docker/DIO/ClusterSwarm/README.md)).
 - **Go `IntegracaoContinua` API:** start PostgreSQL via
   [`Go/IntegracaoContinua/docker-compose.yml`](Go/IntegracaoContinua/docker-compose.yml) and
   run `go test -v ./...` or `go run main.go` from `Go/IntegracaoContinua`

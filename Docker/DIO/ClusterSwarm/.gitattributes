@@ -1,0 +1,4 @@
+# Scripts rodam dentro das VMs Linux via /vagrant: precisam de LF mesmo com checkout no Windows.
+*.sh text eol=lf
+Vagrantfile text eol=lf
+*.yml text eol=lf

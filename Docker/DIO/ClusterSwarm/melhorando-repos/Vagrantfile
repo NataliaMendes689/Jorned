@@ -1,0 +1,41 @@
+# Cluster Docker Swarm: master (manager) + workers, com Docker pré-instalado.
+# Ajustes sem editar o arquivo:
+#   WORKERS=2 vagrant up        quantidade de workers (padrão 3)
+#   VM_MEMORY=2048 vagrant up   memória por VM em MB (padrão 1024)
+
+WORKERS   = Integer(ENV.fetch("WORKERS", "3"))
+MEMORY    = Integer(ENV.fetch("VM_MEMORY", "1024"))
+NETWORK   = "10.10.10"
+MANAGER   = { name: "master", ip: "#{NETWORK}.100" }
+NODES     = (1..WORKERS).map { |i| { name: format("node%02d", i), ip: "#{NETWORK}.#{100 + i}" } }
+
+raise ArgumentError, "WORKERS deve ficar entre 1 e 9" unless (1..9).cover?(WORKERS)
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.box_check_update = false
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = MEMORY
+    vb.cpus = 1
+    vb.linked_clone = true
+  end
+
+  ([MANAGER] + NODES).each do |node|
+    config.vm.define node[:name], primary: node == MANAGER do |machine|
+      machine.vm.hostname = node[:name]
+      machine.vm.network "private_network", ip: node[:ip]
+      machine.vm.provider("virtualbox") { |vb| vb.name = "swarm-#{node[:name]}" }
+
+      machine.vm.provision "docker", type: "shell", path: "scripts/docker.sh"
+
+      if node == MANAGER
+        machine.vm.provision "swarm", type: "shell",
+          path: "scripts/swarm-manager.sh", args: [node[:ip], "/vagrant"]
+      else
+        machine.vm.provision "swarm", type: "shell",
+          path: "scripts/swarm-worker.sh", args: ["/vagrant"]
+      end
+    end
+  end
+end
