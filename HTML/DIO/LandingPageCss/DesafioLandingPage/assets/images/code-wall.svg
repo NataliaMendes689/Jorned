@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice">
+  <rect width="1440" height="560" fill="#0b1118"/>
+  <g transform="translate(640 70)">
+    <rect width="680" height="420" rx="18" fill="#141c26" stroke="#33a8db" stroke-opacity=".5"/>
+    <circle cx="32" cy="30" r="8" fill="#f26d6d"/><circle cx="58" cy="30" r="8" fill="#f2c46d"/><circle cx="84" cy="30" r="8" fill="#6df2a4"/>
+    <g font-family="Consolas, monospace" font-size="24">
+      <text x="40" y="110" fill="#33a8db">.modulo<tspan fill="#ffffff"> {</tspan></text>
+      <text x="80" y="160" fill="#9fb3c8">border-radius<tspan fill="#ffffff">: </tspan><tspan fill="#f2c46d">100px</tspan>;</text>
+      <text x="80" y="210" fill="#9fb3c8">border<tspan fill="#ffffff">: </tspan><tspan fill="#f2c46d">1px solid</tspan> <tspan fill="#33a8db">#33a8db</tspan>;</text>
+      <text x="80" y="260" fill="#9fb3c8">box-shadow<tspan fill="#ffffff">: </tspan><tspan fill="#f2c46d">inset -5px 6px 8px</tspan>;</text>
+      <text x="80" y="310" fill="#9fb3c8">padding<tspan fill="#ffffff">: </tspan><tspan fill="#f2c46d">1rem</tspan>;</text>
+      <text x="40" y="360" fill="#ffffff">}</text>
+    </g>
+  </g>
+</svg>
