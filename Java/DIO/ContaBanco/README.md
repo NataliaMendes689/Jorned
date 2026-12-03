@@ -4,6 +4,13 @@
 
 Resolução do desafio de **Sintaxe** da [Trilha Java Básico da DIO](https://github.com/digitalinnovationone/trilha-java-basico/tree/main/desafios/sintaxe). O programa recebe pelo terminal os dados de uma conta bancária e exibe uma mensagem de boas-vindas. O desafio pratica declaração de variáveis, a classe `Scanner` e concatenação com `String.concat`.
 
+## Desafio proposto
+
+- [x] **Projeto `ContaBanco` com a classe `ContaTerminal.java`**, que concentra toda a codificação.
+- [x] **Variáveis com os tipos pedidos:** número inteiro, agência e nome como texto, saldo decimal (tabela abaixo).
+- [x] **Entrada pelo terminal com `Scanner`:** antes de cada campo, o programa diz qual informação está pedindo.
+- [x] **Mensagem final montada com `String.concat`:** *"Olá [Nome Cliente], obrigado por criar uma conta em nosso banco, sua agência é [Agencia], conta [Numero] e seu saldo [Saldo] já está disponível para saque"*.
+
 | Atributo | Tipo | Exemplo |
 |---|---|---|
 | Número | `int` | 1021 |
