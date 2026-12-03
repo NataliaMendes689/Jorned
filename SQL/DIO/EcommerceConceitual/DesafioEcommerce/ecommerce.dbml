@@ -1,0 +1,105 @@
+// Esquema conceitual do e-commerce refinado (abrir em https://dbdiagram.io)
+// PKs e FKs explícitas, como o enunciado pede para ferramentas de variação do modelo ER.
+
+Table cliente {
+  id_cliente int [pk, increment]
+  tipo char(2) [not null, note: 'PF ou PJ: a conta tem um, nunca os dois']
+  email varchar(120) [not null, unique]
+  endereco varchar(255) [not null]
+}
+
+Table cliente_pf {
+  id_cliente int [pk, ref: - cliente.id_cliente]
+  nome varchar(120) [not null]
+  cpf char(11) [not null, unique]
+  data_nascimento date
+}
+
+Table cliente_pj {
+  id_cliente int [pk, ref: - cliente.id_cliente]
+  razao_social varchar(150) [not null]
+  cnpj char(14) [not null, unique]
+}
+
+Table forma_pagamento {
+  id_forma_pagamento int [pk, increment]
+  id_cliente int [not null, ref: > cliente.id_cliente]
+  tipo varchar(20) [not null, note: 'CARTAO, PIX, BOLETO']
+  apelido varchar(45)
+  final_cartao char(4)
+}
+
+Table pedido {
+  id_pedido int [pk, increment]
+  id_cliente int [not null, ref: > cliente.id_cliente]
+  status varchar(20) [not null, default: 'EM_PROCESSAMENTO']
+  descricao varchar(255)
+  frete decimal(10,2) [not null, default: 0]
+  criado_em timestamp [not null]
+}
+
+Table pagamento_pedido {
+  id_pedido int [pk, ref: > pedido.id_pedido]
+  id_forma_pagamento int [pk, ref: > forma_pagamento.id_forma_pagamento]
+  valor decimal(10,2) [not null]
+}
+
+Table entrega {
+  id_entrega int [pk, increment]
+  id_pedido int [not null, unique, ref: - pedido.id_pedido]
+  status varchar(20) [not null, note: 'AGUARDANDO_ENVIO, ENVIADO, EM_TRANSITO, ENTREGUE, DEVOLVIDO']
+  codigo_rastreio varchar(30) [unique]
+  atualizado_em timestamp [not null]
+}
+
+Table produto {
+  id_produto int [pk, increment]
+  nome varchar(120) [not null]
+  categoria varchar(45) [not null]
+  descricao varchar(255)
+  valor decimal(10,2) [not null]
+}
+
+Table produto_pedido {
+  id_produto int [pk, ref: > produto.id_produto]
+  id_pedido int [pk, ref: > pedido.id_pedido]
+  quantidade int [not null]
+  preco_unitario decimal(10,2) [not null]
+}
+
+Table estoque {
+  id_estoque int [pk, increment]
+  local varchar(120) [not null]
+}
+
+Table produto_estoque {
+  id_produto int [pk, ref: > produto.id_produto]
+  id_estoque int [pk, ref: > estoque.id_estoque]
+  quantidade int [not null]
+}
+
+Table fornecedor {
+  id_fornecedor int [pk, increment]
+  razao_social varchar(150) [not null]
+  cnpj char(14) [not null, unique]
+  contato varchar(45)
+}
+
+Table produto_fornecedor {
+  id_fornecedor int [pk, ref: > fornecedor.id_fornecedor]
+  id_produto int [pk, ref: > produto.id_produto]
+  quantidade int [not null]
+}
+
+Table vendedor_terceiro {
+  id_vendedor int [pk, increment]
+  razao_social varchar(150) [not null]
+  documento varchar(14) [not null, unique, note: 'CPF ou CNPJ do vendedor']
+  local varchar(120)
+}
+
+Table produto_vendedor {
+  id_vendedor int [pk, ref: > vendedor_terceiro.id_vendedor]
+  id_produto int [pk, ref: > produto.id_produto]
+  quantidade int [not null]
+}
