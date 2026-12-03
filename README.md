@@ -211,6 +211,13 @@ employer-specific system names, topology and deployment details.
       <b>Transfer Learning</b> — Frozen VGG16 vs MobileNetV3, ONNX &amp; High-Precision Weed Camera
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Java/DIO/ContaBanco/"><img src="docs/capas/41-conta-banco.png" width="100%" alt="Conta Banco" /></a><br/>
+      <b>Conta Banco</b> — Java Syntax, Scanner &amp; String.concat Terminal Account
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -333,6 +340,9 @@ employer-specific system names, topology and deployment details.
   cancel from any non-final column, blocked cards frozen), JDBC adapters with explicit
   transactions, Flyway, time-per-column and block reports, and 42 JUnit 5 tests. See its
   [README](Java/DIO/Board/README.md).
+- [`DIO/ContaBanco`](Java/DIO/ContaBanco/) — DIO Java syntax challenge: a `ContaTerminal` class that
+  reads account number, branch, customer name and balance with `Scanner` and prints the welcome
+  message built with `String.concat`. See its [README](Java/DIO/ContaBanco/README.md).
 
 ### `TypeScript`
 
@@ -599,6 +609,9 @@ Each project has its own requirements and run instructions:
   challenge submission (pass the board from `Java/DIO/Sudoku/sample-board.txt` as program
   arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21
   rewrite ([`Java/DIO/Sudoku/README.md`](Java/DIO/Sudoku/README.md)).
+- **Java DIO `ContaBanco`:** run `mvn -B verify` and `java -cp target/classes ContaTerminal` inside
+  `Java/DIO/ContaBanco/DesafioContaBanco` for the challenge submission
+  ([`Java/DIO/ContaBanco/README.md`](Java/DIO/ContaBanco/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version

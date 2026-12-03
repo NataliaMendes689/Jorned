@@ -37,3 +37,8 @@ jobs:
       - name: Build and test Board improved version
         working-directory: Java/DIO/Board/melhorando-repos
         run: mvn -B verify
+      - name: Build ContaBanco first delivery
+        working-directory: Java/DIO/ContaBanco/DesafioContaBanco
+        run: |
+          mvn -B -q verify
+          printf '1021\n067-8\nMARIO ANDRADE\n237.48\n' | java -cp target/classes ContaTerminal | grep -q "Olá MARIO ANDRADE"

@@ -1,0 +1,41 @@
+# ContaBanco no Terminal (Java) — DIO
+
+![Conta Banco](../../../docs/capas/41-conta-banco.png)
+
+Resolução do desafio de **Sintaxe** da [Trilha Java Básico da DIO](https://github.com/digitalinnovationone/trilha-java-basico/tree/main/desafios/sintaxe). O programa recebe pelo terminal os dados de uma conta bancária e exibe uma mensagem de boas-vindas. O desafio pratica declaração de variáveis, a classe `Scanner` e concatenação com `String.concat`.
+
+| Atributo | Tipo | Exemplo |
+|---|---|---|
+| Número | `int` | 1021 |
+| Agência | `String` | 067-8 |
+| Nome do cliente | `String` | MARIO ANDRADE |
+| Saldo | `double` | 237.48 |
+
+## Estrutura
+
+- [`DesafioContaBanco/`](DesafioContaBanco/): **primeira entrega, fiel ao enunciado.** É um projeto Maven com Java 21 e uma única classe, [`ContaTerminal.java`](DesafioContaBanco/src/main/java/ContaTerminal.java). Ela pergunta cada campo e monta a mensagem final só com `concat`.
+
+## Execução
+
+```powershell
+cd DesafioContaBanco
+mvn -B verify
+java -cp target/classes ContaTerminal
+```
+
+```text
+Por favor, digite o número da Conta !
+1021
+Por favor, digite o número da Agência !
+067-8
+Por favor, digite o seu Nome !
+MARIO ANDRADE
+Por favor, digite o seu Saldo !
+237.48
+Olá MARIO ANDRADE, obrigado por criar uma conta em nosso banco, sua agência é 067-8, conta 1021 e seu saldo 237.48 já está disponível para saque.
+```
+
+Dois detalhes de sintaxe que o enunciado esconde:
+
+- **`nextInt()` não consome o ENTER.** Sem o `scanner.nextLine()` logo depois dele, a pergunta da agência recebe uma linha vazia.
+- **O `Scanner` segue o idioma do sistema.** Num Windows em português, ele espera `237,48`, e o `237.48` do enunciado gera `InputMismatchException`. Por isso a primeira entrega fixa `Locale.US`.
