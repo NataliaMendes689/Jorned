@@ -44,3 +44,35 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pytest -q tests
+
+  oficina:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: oficina
+          POSTGRES_PASSWORD: oficina
+          POSTGRES_DB: oficina
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd "pg_isready -U oficina"
+          --health-interval 2s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery DBML declares the narrative entities
+        working-directory: SQL/DIO/OficinaConceitual/DesafioOficina
+        run: |
+          for t in cliente veiculo mecanico equipe ordem_servico servico_referencia os_servico peca os_peca; do
+            grep -q "^Table $t " oficina.dbml
+          done
+      - name: Narrative rules tested against PostgreSQL 17
+        working-directory: SQL/DIO/OficinaConceitual/melhorando-repos
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q tests

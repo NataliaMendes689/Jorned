@@ -241,6 +241,13 @@ employer-specific system names, topology and deployment details.
       <b>Shopping Cart</b> — Interactive Terminal Menu, Immutable Cart, Integer Cents, Stock &amp; 100% node:test
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/OficinaConceitual/"><img src="docs/capas/47-oficina-conceitual.png" width="100%" alt="Oficina" /></a><br/>
+      <b>Auto Repair Shop Schema</b> — Work Orders from a Narrative, Team Rules &amp; PostgreSQL Triggers
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -524,6 +531,12 @@ employer-specific system names, topology and deployment details.
   subtype exclusivity, deferred constraint triggers for total specialization and exact split payments,
   CPF/CNPJ check digits, a delivery status state machine with immutable tracking codes and event
   history, and 26 pytest tests against a real PostgreSQL. See its [README](SQL/DIO/EcommerceConceitual/README.md).
+- [`DIO/OficinaConceitual`](SQL/DIO/OficinaConceitual/) — DIO auto repair shop conceptual schema built
+  from a narrative (customers, vehicles, mechanic teams, work orders priced from a labor reference
+  table plus parts, customer authorization) with the assumptions documented, as DBML and a Mermaid ER
+  diagram + PostgreSQL 17 implementation in `melhorando-repos/` with trigger-maintained order totals,
+  frozen quotes after evaluation, a status lifecycle gated by authorization, composite FKs so only
+  the order's own team executes it, and 21 pytest tests against a real PostgreSQL. See its [README](SQL/DIO/OficinaConceitual/README.md).
 
 ### Other coursework
 
@@ -723,6 +736,7 @@ Each project has its own requirements and run instructions:
   - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`
   - SQL 3NF & Window Functions (`SQL/melhorando-repos`): `python -m unittest discover -v`
   - SQL DIO E-commerce (`SQL/DIO/EcommerceConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
+  - SQL DIO Oficina (`SQL/DIO/OficinaConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
