@@ -69,3 +69,20 @@ jobs:
           pip install pytest pytest-cov
           python -m py_compile scripts/*.py
           pytest -q
+
+  reconhecimento-facial-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery scripts compile
+        working-directory: IoT/DIO/ReconhecimentoFacial/DesafioReconhecimentoFacial
+        run: python -m py_compile comum.py preparar_dataset.py treinar.py graficos.py reconhecer.py
+      - name: Open-set recognition logic tests with 100% line and branch coverage
+        working-directory: IoT/DIO/ReconhecimentoFacial/melhorando-repos
+        run: |
+          python -m pip install -e .[dev]
+          python -m pytest
+          python -m py_compile scripts/*.py

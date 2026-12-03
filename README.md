@@ -246,7 +246,10 @@ employer-specific system names, topology and deployment details.
       <a href="SQL/DIO/OficinaConceitual/"><img src="docs/capas/47-oficina-conceitual.png" width="100%" alt="Oficina" /></a><br/>
       <b>Auto Repair Shop Schema</b> — Work Orders from a Narrative, Team Rules &amp; PostgreSQL Triggers
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="IoT/DIO/ReconhecimentoFacial/"><img src="docs/capas/48-reconhecimento-facial.png" width="100%" alt="Reconhecimento Facial" /></a><br/>
+      <b>Face Recognition</b> — TensorFlow MTCNN Detection, FaceNet Gallery &amp; Open-Set Threshold
+    </td>
   </tr>
 </table>
 
@@ -434,6 +437,13 @@ employer-specific system names, topology and deployment details.
   average, hysteresis, fail-safe on a disconnected sensor, non-blocking buzzer), 21 unit tests under
   sanitizers at 100% line and branch coverage, and both sketches compiled for the Uno in CI. See its
   [README](IoT/DIO/EstufaArduino/README.md).
+- [`DIO/ReconhecimentoFacial`](IoT/DIO/ReconhecimentoFacial/) — DIO face recognition challenge with
+  TensorFlow on the LFW research dataset (images stay out of the repo): MTCNN detection plus a
+  MobileNetV2 transfer-learning classifier recognizing several faces per image (84.7% test accuracy
+  on 7 people) + open-set rewrite in `melhorando-repos/` with a FaceNet embedding gallery and a
+  similarity threshold chosen on unseen validation people, lifting known-face accuracy to 98.2% with
+  zero identity swaps while unknown faces wrongly named drop from 73.3% to 1.7%, and 14 pytest tests
+  at 100% coverage for boxes, NMS, identification, threshold and metrics. See its [README](IoT/DIO/ReconhecimentoFacial/README.md).
 - [`DIO/DeteccaoYolo`](IoT/DIO/DeteccaoYolo/) — DIO smart sensors challenge: a YOLO11n detector for
   cats and dogs trained by transfer learning on a reproducible COCO 2017 subset (mAP50 0.765) +
   `melhorando-repos/` turning the model into a smart sensor with a pure-Python package (COCO→YOLO

@@ -1,0 +1,24 @@
+{
+  "limiar_similaridade": 0.6736756253959297,
+  "falsa_aceitacao_maxima_na_validacao": 0.05,
+  "validacao": {
+    "falsa_rejeicao": 0.0,
+    "falsa_aceitacao": 0.0
+  },
+  "teste_galeria": {
+    "acerto_conhecidos": 0.9819819819819819,
+    "confusao": 0.0,
+    "falsa_rejeicao": 0.018018018018018018,
+    "falsa_aceitacao": 0.016666666666666666,
+    "conhecidos": 111,
+    "desconhecidos": 60
+  },
+  "teste_softmax_primeira_entrega": {
+    "acerto_conhecidos": 0.7747747747747747,
+    "confusao": 0.10810810810810811,
+    "falsa_rejeicao": 0.11711711711711711,
+    "falsa_aceitacao": 0.7333333333333333,
+    "conhecidos": 111,
+    "desconhecidos": 60
+  }
+}
