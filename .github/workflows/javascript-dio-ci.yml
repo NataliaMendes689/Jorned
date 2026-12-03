@@ -83,3 +83,31 @@ jobs:
         run: |
           npm test
           printf 'add fone\nadd caneca 2\nver\n' | node bin/carrinho.js | grep -q "Total: R\$ 357,90"
+
+  qrcode-ecommerce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: First delivery installs and its sources parse
+        working-directory: JavaScript/DIO/QrCodeEcommerce/DesafioQrCode
+        run: |
+          npm install --no-audit --no-fund
+          for f in $(find src -name '*.js'); do node --check "$f"; done
+      - name: Improved version tests with 100% coverage
+        working-directory: JavaScript/DIO/QrCodeEcommerce/melhorando-repos
+        run: |
+          npm test
+          node bin/kit.js qrcode https://loja.exemplo.com/p/1 --campanha vitrine | grep -q "utm_campaign=vitrine"
+          node bin/kit.js lote exemplos/catalogo.csv --saida etiquetas | grep -q "3 etiqueta"
+      - name: Matrices match the reference QR library module by module
+        working-directory: JavaScript/DIO/QrCodeEcommerce/melhorando-repos
+        run: |
+          pip install qrcode==8.2
+          node scripts/gerar-casos.js casos.json
+          python scripts/comparar_referencia.py casos.json

@@ -256,6 +256,10 @@ employer-specific system names, topology and deployment details.
       <a href="HTML/DIO/LandingPageCss/"><img src="docs/capas/49-landing-page-css.png" width="100%" alt="Landing Page CSS" /></a><br/>
       <b>CSS Landing Page</b> — Figma Build, Fluid Layout, Gradient Text Fallback &amp; CSS Auditor
     </td>
+    <td width="50%" align="center">
+      <a href="JavaScript/DIO/QrCodeEcommerce/"><img src="docs/capas/50-qrcode-ecommerce.png" width="100%" alt="QR Code E-commerce" /></a><br/>
+      <b>QR Code E-commerce</b> — From-Scratch QR Encoder, Reed-Solomon, UTM Links &amp; SVG Labels
+    </td>
   </tr>
 </table>
 
@@ -519,6 +523,13 @@ employer-specific system names, topology and deployment details.
   the subtotal + interactive rewrite in `melhorando-repos/` with a command menu, a catalog with stock
   limits, money as integer cents formatted in BRL, shipping with a free threshold, an immutable cart that
   survives invalid commands, and 12 `node:test` tests at 100% coverage. See its [README](JavaScript/DIO/CarrinhoCompras/README.md).
+- [`DIO/QrCodeEcommerce`](JavaScript/DIO/QrCodeEcommerce/) — DIO Node.js e-commerce utility kit challenge
+  (layered terminal app with `prompt`, `chalk` and `qrcode-terminal` generating product QR Codes and
+  `.env`-driven passwords) + zero-dependency rewrite in `melhorando-repos/` with a QR Code encoder
+  written from scratch (byte mode, versions 1–10, L/M/Q/H, Reed-Solomon over GF(256), penalty-based
+  masking), validated campaign links with UTM, batch SVG labels from a catalog CSV, `crypto.randomInt`
+  passwords with entropy, and 42 `node:test` tests at 100% coverage plus a CI check that every matrix
+  matches a reference QR library module by module. See its [README](JavaScript/DIO/QrCodeEcommerce/README.md).
 
 ### `Docker`
 
@@ -658,6 +669,10 @@ Each project has its own requirements and run instructions:
 - **JavaScript DIO `CarrinhoCompras`:** run `npm start` inside `JavaScript/DIO/CarrinhoCompras/DesafioCarrinho`,
   or `npm test` and `npm start` inside `JavaScript/DIO/CarrinhoCompras/melhorando-repos`
   ([`JavaScript/DIO/CarrinhoCompras/README.md`](JavaScript/DIO/CarrinhoCompras/README.md)).
+- **JavaScript DIO `QrCodeEcommerce`:** copy `.env.example` to `.env`, then `npm install` and `npm start` inside
+  `JavaScript/DIO/QrCodeEcommerce/DesafioQrCode`, or `npm test` and `node bin/kit.js` inside
+  `JavaScript/DIO/QrCodeEcommerce/melhorando-repos`
+  ([`JavaScript/DIO/QrCodeEcommerce/README.md`](JavaScript/DIO/QrCodeEcommerce/README.md)).
 - **Docker DIO `ContainerApache`:** run `docker compose up -d` inside
   `Docker/DIO/ContainerApache/DesafioApache` for the challenge submission, or
   `docker compose up -d --build --wait` and `python tests/test_container.py` inside

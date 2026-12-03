@@ -1,0 +1,18 @@
+{
+  "name": "qrcode-ecommerce-melhorando-repos",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Kit de e-commerce no terminal com codificador de QR Code próprio (versões 1 a 10, níveis L/M/Q/H), links com UTM, etiquetas SVG em lote e senhas criptográficas, sem dependências.",
+  "type": "module",
+  "bin": {
+    "kit": "bin/kit.js"
+  },
+  "scripts": {
+    "start": "node bin/kit.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude=test/** \"test/**/*.test.js\"",
+    "casos": "node scripts/gerar-casos.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

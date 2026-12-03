@@ -1,0 +1,4 @@
+casos.json
+etiquetas/
+*.svg
+!exemplos/*.svg
