@@ -76,7 +76,8 @@ jobs:
           node-version: 22
       - name: First delivery prints the cart total
         working-directory: JavaScript/DIO/CarrinhoCompras/DesafioCarrinho
-        run: npm start | grep -q "Total: R\$ 357.90"
+        run: |
+          npm start | grep -q 'Total: R\$ 357.90'
       - name: Improved version tests with 100% coverage
         working-directory: JavaScript/DIO/CarrinhoCompras/melhorando-repos
         run: |

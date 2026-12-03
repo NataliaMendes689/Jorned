@@ -236,7 +236,10 @@ employer-specific system names, topology and deployment details.
       <a href="SQL/DIO/EcommerceConceitual/"><img src="docs/capas/45-ecommerce-conceitual.png" width="100%" alt="E-commerce" /></a><br/>
       <b>E-commerce Schema</b> — Refined ER Model, PF/PJ Exclusivity, Split Payments &amp; PostgreSQL Triggers
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="JavaScript/DIO/CarrinhoCompras/"><img src="docs/capas/46-carrinho-compras.png" width="100%" alt="Carrinho de Compras" /></a><br/>
+      <b>Shopping Cart</b> — Interactive Terminal Menu, Immutable Cart, Integer Cents, Stock &amp; 100% node:test
+    </td>
   </tr>
 </table>
 
@@ -484,6 +487,11 @@ employer-specific system names, topology and deployment details.
   `melhorando-repos/` with a pure race engine, seeded mulberry32 RNG for reproducible races, console
   racer selection that re-prompts, CLI flags with exit codes, and 14 `node:test` tests at 100% line,
   branch and function coverage with zero dependencies. See its [README](JavaScript/DIO/CorridaKart/README.md).
+- [`DIO/CarrinhoCompras`](JavaScript/DIO/CarrinhoCompras/) — DIO Node.js terminal shopping cart challenge
+  with ES modules (add, remove one unit, delete, list and total), fixing the reference closure that froze
+  the subtotal + interactive rewrite in `melhorando-repos/` with a command menu, a catalog with stock
+  limits, money as integer cents formatted in BRL, shipping with a free threshold, an immutable cart that
+  survives invalid commands, and 12 `node:test` tests at 100% coverage. See its [README](JavaScript/DIO/CarrinhoCompras/README.md).
 
 ### `Docker`
 
@@ -614,6 +622,9 @@ Each project has its own requirements and run instructions:
 - **JavaScript DIO `CorridaKart`:** run `npm start` inside `JavaScript/DIO/CorridaKart/DesafioCorridaKart`,
   or `npm test` and `npm start` inside `JavaScript/DIO/CorridaKart/melhorando-repos`
   ([`JavaScript/DIO/CorridaKart/README.md`](JavaScript/DIO/CorridaKart/README.md)).
+- **JavaScript DIO `CarrinhoCompras`:** run `npm start` inside `JavaScript/DIO/CarrinhoCompras/DesafioCarrinho`,
+  or `npm test` and `npm start` inside `JavaScript/DIO/CarrinhoCompras/melhorando-repos`
+  ([`JavaScript/DIO/CarrinhoCompras/README.md`](JavaScript/DIO/CarrinhoCompras/README.md)).
 - **Docker DIO `ContainerApache`:** run `docker compose up -d` inside
   `Docker/DIO/ContainerApache/DesafioApache` for the challenge submission, or
   `docker compose up -d --build --wait` and `python tests/test_container.py` inside
