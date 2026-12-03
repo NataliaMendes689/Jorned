@@ -1,0 +1,14 @@
+{
+  "name": "desafio-carrinho-compras",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carrinho de compras no terminal com módulos ES: adicionar, remover, excluir itens e calcular o total.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
