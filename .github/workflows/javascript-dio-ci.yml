@@ -66,3 +66,19 @@ jobs:
         run: |
           npm test
           printf '1\ngaroa\n' | node bin/corrida.js --semente 7 | grep -q "Corrida entre Faísca e Garoa"
+
+  carrinho-compras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: First delivery prints the cart total
+        working-directory: JavaScript/DIO/CarrinhoCompras/DesafioCarrinho
+        run: npm start | grep -q "Total: R\$ 357.90"
+      - name: Improved version tests with 100% coverage
+        working-directory: JavaScript/DIO/CarrinhoCompras/melhorando-repos
+        run: |
+          npm test
+          printf 'add fone\nadd caneca 2\nver\n' | node bin/carrinho.js | grep -q "Total: R\$ 357,90"

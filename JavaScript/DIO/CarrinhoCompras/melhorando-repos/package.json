@@ -1,0 +1,17 @@
+{
+  "name": "carrinho-compras-melhorando-repos",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Carrinho de compras no terminal com carrinho imutável, dinheiro em centavos, catálogo com estoque, frete e menu interativo, testado com node:test.",
+  "type": "module",
+  "bin": {
+    "carrinho": "bin/carrinho.js"
+  },
+  "scripts": {
+    "start": "node bin/carrinho.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude=test/** \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
