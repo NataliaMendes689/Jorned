@@ -97,7 +97,7 @@ placa -> computador   $OK,LUZ,SALA,1*4F    |  $ERR,CRC*..  |  $ST,1010,F,2,0*..
 | | Ferramenta | Cobertura |
 |---|---|---|
 | `src/casa/` | 62 testes pytest | 100% de linhas e branches |
-| `firmware/` | 9 testes C, 73 verificações, ASan + UBSan, `-Wconversion -Werror` | 100% de linhas (gcov) |
+| `firmware/` | 9 testes C, 74 verificações, ASan + UBSan, `-Wconversion -Werror` | 100% de linhas (gcov) |
 | Sketches | `arduino/compile-sketches` para o Uno | — |
 
 Os testes não precisam de microfone, Vosk nem placa: a rede treinada vai em [`modelos/`](modelos/) (128 KB).

@@ -91,6 +91,8 @@ TESTE(portao_percorre_o_curso_e_inverte_no_meio) {
     comanda_portao(&e, 1, 5000);
     casa_avancar(&e, 5000 + 500 * CASA_PORTAO_PASSO_MS);
     VERIFICA(e.angulo == CASA_PORTAO_ABERTO_GRAUS && e.portao == PORTAO_ABERTO);
+    envia(&e, linha, 0);
+    VERIFICA(strncmp(resposta, "$ST,0000,A,", 11) == 0);
 }
 
 TESTE(portao_ja_no_destino_nao_se_move) {

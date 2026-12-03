@@ -13,6 +13,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define CASA_NUM_COMODOS 4
 #define CASA_TAM_LINHA 32          /* bytes per line without the newline */
 #define CASA_TAM_RESPOSTA 40       /* enough for the longest reply plus "\n\0" */
@@ -54,5 +58,9 @@ uint8_t casa_pwm_ventilador(uint8_t nivel);
 
 /* Siren tone in Hz at this instant, alternating two pitches, or 0 when silent. */
 unsigned int casa_sirene_hz(const CasaEstado *estado, uint32_t agora_ms);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
