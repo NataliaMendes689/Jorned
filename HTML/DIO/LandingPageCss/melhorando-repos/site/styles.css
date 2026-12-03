@@ -1,0 +1,385 @@
+/*
+ * Landing page da Trilha de CSS, versão responsiva.
+ * Todas as cores vêm dos tokens de :root (contraste verificado em test/site.test.js);
+ * larguras usam min()/max-width e tipografia usa rem/clamp().
+ */
+
+:root {
+  --bg: #000000;
+  --surface: #161b22;
+  --surface-2: #252525;
+  --text: #ffffff;
+  --muted: #9fb3c8;
+  --accent: #33a8db;
+  --accent-deep: #1472b7;
+  --on-accent: #05080d;
+  --focus: #f2c46d;
+  --danger: #ff8a8a;
+  --line: rgba(51, 168, 219, 0.5);
+  --veil: rgba(0, 0, 0, 0.6);
+  --glow: rgba(49, 168, 221, 0.2);
+  --shadow: rgba(0, 0, 0, 0.7);
+  --radius: 1.5rem;
+  --space: clamp(4rem, 10vw, 6.25rem);
+  --header-h: 4.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--on-accent);
+  background-color: var(--accent);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Cabeçalho fixo: no celular a navegação quebra para a linha de baixo. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: var(--veil);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  min-height: var(--header-h);
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  padding-block: clamp(3rem, 8vw, 5rem);
+  background-image: linear-gradient(var(--veil), var(--glow), var(--veil)), url("img/banner.svg");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__content,
+.thanks__content {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 40rem;
+  text-align: center;
+}
+
+.hero__logo {
+  width: clamp(9rem, 30vw, 15rem);
+  padding: 1rem;
+  border-radius: 50%;
+  background-color: var(--veil);
+}
+
+.gradient-text {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .gradient-text {
+    background-image: linear-gradient(var(--accent), var(--accent-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero__lead {
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+}
+
+.button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  background-color: transparent;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+/* Seções */
+.section {
+  padding-block: var(--space);
+  text-align: center;
+}
+
+.section__title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+.section__intro {
+  max-width: 50rem;
+  margin: 0 auto 2.5rem;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  text-align: left;
+}
+
+.module {
+  padding: 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background-color: var(--surface-2);
+  box-shadow: inset -5px 6px 8px var(--shadow);
+}
+
+.module__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.module__tag {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.module p {
+  color: var(--muted);
+}
+
+/* Faixa manifesto: o efeito parallax só existe com movimento liberado e mouse. */
+.statement {
+  padding-block: clamp(6rem, 18vw, 12rem);
+  background-color: var(--surface);
+  background-image: linear-gradient(90deg, var(--bg), transparent 70%), url("img/code-wall.svg");
+  background-size: cover;
+  background-position: right center;
+  border-block: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .statement {
+    background-attachment: fixed;
+  }
+}
+
+.statement__text {
+  max-width: 16rem;
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  text-shadow: 3px 2px var(--accent);
+}
+
+.career {
+  max-width: 50rem;
+}
+
+.career__figure {
+  margin-block: 2rem;
+}
+
+.career__figure img {
+  margin-inline: auto;
+}
+
+.career__figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Formulário: os erros só aparecem depois que a pessoa interage (:user-invalid). */
+.signup {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  text-align: left;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field--check {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.field input:not([type="checkbox"]),
+.field select {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.75rem;
+  color: var(--text);
+  background-color: var(--bg);
+  font: inherit;
+}
+
+.field input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+}
+
+.field small {
+  color: var(--muted);
+}
+
+.field input:user-invalid {
+  border-color: var(--danger);
+}
+
+.signup .button {
+  justify-self: center;
+}
+
+/* Rodapé e página de confirmação */
+.site-footer {
+  padding-block: 3.75rem;
+  text-align: center;
+  background-image: linear-gradient(transparent, var(--glow));
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__mark {
+  width: min(100%, 18.75rem);
+  margin: 0 auto 1rem;
+}
+
+.site-footer a {
+  font-weight: 700;
+}
+
+.thanks {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding-block: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@media print {
+  .site-header,
+  .statement,
+  .signup {
+    display: none;
+  }
+}

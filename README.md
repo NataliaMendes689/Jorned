@@ -251,6 +251,12 @@ employer-specific system names, topology and deployment details.
       <b>Face Recognition</b> — TensorFlow MTCNN Detection, FaceNet Gallery &amp; Open-Set Threshold
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/LandingPageCss/"><img src="docs/capas/49-landing-page-css.png" width="100%" alt="Landing Page CSS" /></a><br/>
+      <b>CSS Landing Page</b> — Figma Build, Fluid Layout, Gradient Text Fallback &amp; CSS Auditor
+    </td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -303,7 +309,11 @@ employer-specific system names, topology and deployment details.
   tests and 44 `node:test` tests) and [`WikiAcessivel`](HTML/DIO/WikiAcessivel/README.md) (DIO
   module 3 Wikipedia-style article on web accessibility, rebuilt from the official template with
   semantic landmarks + `melhorando-repos/` with an article and glossary, infobox, footnotes,
-  light/dark themes, a 24-rule auditor and 44 `node:test` tests including WCAG contrast checks).
+  light/dark themes, a 24-rule auditor and 44 `node:test` tests including WCAG contrast checks)
+  and [`LandingPageCss`](HTML/DIO/LandingPageCss/README.md) (DIO CSS track challenge 01 landing
+  page built from the Figma prototype with original SVG art + responsive rewrite in
+  `melhorando-repos/` with color tokens, fluid grid, gradient text behind `@supports`, an
+  accessible signup form, a zero-dependency 7-rule CSS auditor and 26 `node:test` tests at 100% coverage).
 
 ### `Java`
 
@@ -737,6 +747,10 @@ Each project has its own requirements and run instructions:
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/WikiAcessivel/melhorando-repos` for the accessible version
   ([`HTML/DIO/WikiAcessivel/README.md`](HTML/DIO/WikiAcessivel/README.md)).
+- **HTML DIO `LandingPageCss`:** open `HTML/DIO/LandingPageCss/DesafioLandingPage/index.html` for the
+  challenge submission, or run `npm test` and `npm run audit` in
+  `HTML/DIO/LandingPageCss/melhorando-repos` for the responsive version
+  ([`HTML/DIO/LandingPageCss/README.md`](HTML/DIO/LandingPageCss/README.md)).
 - **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trilha de CSS: três módulos para criar sites profissionais só com HTML e CSS, do básico ao avançado.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="styles.css">
+  <title>Trilha de CSS | Aprenda a criar sites profissionais</title>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="#topo"><img src="img/logo.svg" alt="" width="40" height="40"> Trilha de CSS</a>
+      <nav aria-label="Seções da página">
+        <ul class="nav-list">
+          <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#carreira">Carreira</a></li>
+          <li><a href="#inscricao">Inscrição</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="topo" aria-labelledby="hero-titulo">
+      <div class="container hero__content">
+        <img class="hero__logo" src="img/logo.svg" alt="Selo da Trilha de CSS" width="240" height="240">
+        <h1 class="gradient-text" id="hero-titulo">Trilha de CSS</h1>
+        <p class="hero__lead">A nova Trilha de CSS está disponível. Aprenda do zero a desenvolver sites profissionais usando só HTML e CSS.</p>
+        <a class="button" href="#inscricao">Quero me inscrever</a>
+      </div>
+    </section>
+
+    <section class="section" id="modulos" aria-labelledby="modulos-titulo">
+      <div class="container">
+        <h2 class="section__title" id="modulos-titulo">O que vou aprender?</h2>
+        <p class="section__intro">Três módulos do básico ao avançado, sem nenhuma biblioteca ou framework a mais.</p>
+        <ol class="modules">
+          <li class="module">
+            <h3 class="module__title"><span class="module__tag">Módulo 01</span> Primeiros passos com CSS</h3>
+            <p>Seletores, cascata, especificidade, cores, tipografia e o modelo de caixa.</p>
+          </li>
+          <li class="module">
+            <h3 class="module__title"><span class="module__tag">Módulo 02</span> Layouts no CSS</h3>
+            <p>Fluxo normal, posicionamento, Flexbox e Grid para montar páginas responsivas.</p>
+          </li>
+          <li class="module">
+            <h3 class="module__title"><span class="module__tag">Módulo 03</span> Refinando os estilos</h3>
+            <p>Unidades relativas, variáveis, gradientes, transições e media queries.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="statement" aria-label="Manifesto">
+      <div class="container">
+        <p class="statement__text">transforme o mundo com a gente</p>
+      </div>
+    </section>
+
+    <section class="section" id="carreira" aria-labelledby="carreira-titulo">
+      <div class="container career">
+        <h2 class="section__title" id="carreira-titulo">Evolua e encare novos desafios profissionais</h2>
+        <figure class="career__figure">
+          <img src="img/professional-challenges.svg" alt="Tablet exibindo cartões de vagas e um gráfico de evolução" width="640" height="360">
+          <figcaption>Portfólio publicado, vagas compatíveis e evolução visível a cada projeto.</figcaption>
+        </figure>
+        <p class="career__text">Junte-se ao ecossistema e transforme o mundo com a gente. Todos os dias empresas procuram talentos criativos, dinâmicos e colaborativos, além do conhecimento técnico. A missão é te preparar para se conectar com as melhores oportunidades.</p>
+      </div>
+    </section>
+
+    <section class="section" id="inscricao" aria-labelledby="inscricao-titulo">
+      <div class="container">
+        <h2 class="section__title" id="inscricao-titulo">Garanta sua vaga</h2>
+        <form class="signup" action="obrigado.html" method="get">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-dica">
+            <small id="email-dica">Usaremos só para enviar o acesso à trilha.</small>
+          </div>
+          <div class="field">
+            <label for="modulo">Por onde quer começar?</label>
+            <select id="modulo" name="modulo">
+              <option value="01">Módulo 01: primeiros passos</option>
+              <option value="02">Módulo 02: layouts</option>
+              <option value="03">Módulo 03: refinando estilos</option>
+            </select>
+          </div>
+          <div class="field field--check">
+            <input id="novidades" name="novidades" type="checkbox" value="sim">
+            <label for="novidades">Quero receber novidades da trilha</label>
+          </div>
+          <button class="button" type="submit">Quero me inscrever</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img class="site-footer__mark" src="img/wordmark.svg" alt="Trilha de CSS: aprenda, pratique, evolua" width="300" height="80">
+      <p>Acesse <a href="https://dio.me" target="_blank" rel="noopener noreferrer">dio.me</a> e se cadastre agora</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "html-dio-landing-page-css-melhorando-repos",
+  "version": "1.0.0",
+  "description": "Landing page responsiva da Trilha de CSS com tokens de cor, texto em gradiente com fallback, formulário acessível e auditor de CSS testado com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}

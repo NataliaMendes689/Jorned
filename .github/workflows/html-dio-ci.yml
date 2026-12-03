@@ -38,3 +38,9 @@ jobs:
       - name: Audit WikiAcessivel pages
         working-directory: HTML/DIO/WikiAcessivel/melhorando-repos
         run: npm run audit
+      - name: Run LandingPageCss node:test suite with coverage
+        working-directory: HTML/DIO/LandingPageCss/melhorando-repos
+        run: npm test
+      - name: Audit LandingPageCss pages and stylesheets
+        working-directory: HTML/DIO/LandingPageCss/melhorando-repos
+        run: npm run audit
