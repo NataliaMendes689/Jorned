@@ -226,7 +226,10 @@ employer-specific system names, topology and deployment details.
       <a href="JavaScript/DIO/CorridaKart/"><img src="docs/capas/43-corrida-kart.png" width="100%" alt="Corrida Kart" /></a><br/>
       <b>Corrida Kart</b> — Terminal Race Simulator, Pure Engine, Seeded RNG &amp; 100% node:test
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Java/DIO/iPhone/"><img src="docs/capas/44-iphone-uml.png" width="100%" alt="iPhone UML" /></a><br/>
+      <b>iPhone UML</b> — Class Diagram, Interfaces, Composition, Call State Machine &amp; 100% JaCoCo
+    </td>
   </tr>
 </table>
 
@@ -362,6 +365,13 @@ employer-specific system names, topology and deployment details.
   re-prompts on invalid input, computes the difference in `long` with a 100,000-line cap, offers a
   `main args` mode with exit codes, and has 22 JUnit 5 tests at 100% line and branch coverage
   enforced by JaCoCo. See its [README](Java/DIO/Contador/README.md).
+- [`DIO/iPhone`](Java/DIO/iPhone/) — DIO UML modeling challenge: class diagram (Mermaid and PlantUML)
+  of the iPhone's music player, phone and web browser roles, with `ReprodutorMusical`,
+  `AparelhoTelefonico` and `NavegadorInternet` interfaces implemented by `Iphone` + Java 21 rewrite in
+  `melhorando-repos/` where each role is a stateful component the device delegates to, a call
+  pauses and resumes the music, the phone line is a state machine with voicemail, browser tabs keep
+  their own history, and 19 JUnit 5 tests reach 100% line and branch coverage enforced by JaCoCo.
+  See its [README](Java/DIO/iPhone/README.md).
 
 ### `TypeScript`
 
@@ -645,6 +655,9 @@ Each project has its own requirements and run instructions:
   `Java/DIO/Contador/DesafioContador` for the challenge submission, or `mvn -B verify` inside
   `Java/DIO/Contador/melhorando-repos` for the Java 21 rewrite
   ([`Java/DIO/Contador/README.md`](Java/DIO/Contador/README.md)).
+- **Java DIO `iPhone`:** run `mvn -B verify` and `java -cp target/classes br.com.dio.iphone.Main` inside
+  `Java/DIO/iPhone/DesafioIphone`, or `mvn -B verify` inside `Java/DIO/iPhone/melhorando-repos`
+  ([`Java/DIO/iPhone/README.md`](Java/DIO/iPhone/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version

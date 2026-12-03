@@ -54,3 +54,11 @@ jobs:
       - name: Build and test Contador improved version with 100% coverage gate
         working-directory: Java/DIO/Contador/melhorando-repos
         run: mvn -B verify
+      - name: Build iPhone first delivery
+        working-directory: Java/DIO/iPhone/DesafioIphone
+        run: |
+          mvn -B -q verify
+          java -cp target/classes br.com.dio.iphone.Main | grep -q "Correio de voz iniciado"
+      - name: Build and test iPhone improved version with 100% coverage gate
+        working-directory: Java/DIO/iPhone/melhorando-repos
+        run: mvn -B verify
