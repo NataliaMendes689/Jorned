@@ -62,3 +62,13 @@ jobs:
       - name: Build and test iPhone improved version with 100% coverage gate
         working-directory: Java/DIO/iPhone/melhorando-repos
         run: mvn -B verify
+      - name: Build BancoDigital first delivery
+        working-directory: Java/DIO/BancoDigital/DesafioBancoDigital
+        run: |
+          mvn -B -q verify
+          java -cp target/classes br.com.dio.banco.Main | grep -q "Saldo: 100.00\|Saldo: 100,00"
+      - name: Build and test BancoDigital improved version with 100% coverage gate
+        working-directory: Java/DIO/BancoDigital/melhorando-repos
+        run: |
+          mvn -B verify
+          java -jar target/banco-digital-poo-2.0.0.jar | grep -q "Recusada: saldo insuficiente"

@@ -261,6 +261,12 @@ employer-specific system names, topology and deployment details.
       <b>QR Code E-commerce</b> — From-Scratch QR Encoder, Reed-Solomon, UTM Links &amp; SVG Labels
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Java/DIO/BancoDigital/"><img src="docs/capas/51-banco-digital.png" width="100%" alt="Banco Digital" /></a><br/>
+      <b>Digital Bank OOP</b> — Sealed Account Hierarchy, Money in Cents, Atomic Transfers &amp; JUnit 5
+    </td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -406,6 +412,13 @@ employer-specific system names, topology and deployment details.
   pauses and resumes the music, the phone line is a state machine with voicemail, browser tabs keep
   their own history, and 19 JUnit 5 tests reach 100% line and branch coverage enforced by JaCoCo.
   See its [README](Java/DIO/iPhone/README.md).
+- [`DIO/BancoDigital`](Java/DIO/BancoDigital/) — DIO digital bank OOP challenge (abstract `Conta` with
+  checking and savings accounts, deposit, withdrawal and transfer, faithful to the reference lab) +
+  Java 21 rewrite in `melhorando-repos/` with money as integer cents, a `sealed` account hierarchy whose
+  withdrawal is a template method over `limite()`, overdraft and fees on checking, banker's-rounded yield
+  on savings, a transaction ledger with masked CPF, transfers validated before any posting, CPF check
+  digits, one account per type per client, and 30 JUnit 5 tests at 100% line and branch coverage enforced
+  by JaCoCo. See its [README](Java/DIO/BancoDigital/README.md).
 
 ### `TypeScript`
 
@@ -734,6 +747,9 @@ Each project has its own requirements and run instructions:
 - **Java DIO `iPhone`:** run `mvn -B verify` and `java -cp target/classes br.com.dio.iphone.Main` inside
   `Java/DIO/iPhone/DesafioIphone`, or `mvn -B verify` inside `Java/DIO/iPhone/melhorando-repos`
   ([`Java/DIO/iPhone/README.md`](Java/DIO/iPhone/README.md)).
+- **Java DIO `BancoDigital`:** run `mvn -B verify` and `java -cp target/classes br.com.dio.banco.Main` inside
+  `Java/DIO/BancoDigital/DesafioBancoDigital`, or `mvn -B verify` and `java -jar target/banco-digital-poo-2.0.0.jar`
+  inside `Java/DIO/BancoDigital/melhorando-repos` ([`Java/DIO/BancoDigital/README.md`](Java/DIO/BancoDigital/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
