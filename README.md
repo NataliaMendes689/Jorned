@@ -231,6 +231,13 @@ employer-specific system names, topology and deployment details.
       <b>iPhone UML</b> — Class Diagram, Interfaces, Composition, Call State Machine &amp; 100% JaCoCo
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/EcommerceConceitual/"><img src="docs/capas/45-ecommerce-conceitual.png" width="100%" alt="E-commerce" /></a><br/>
+      <b>E-commerce Schema</b> — Refined ER Model, PF/PJ Exclusivity, Split Payments &amp; PostgreSQL Triggers
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -500,6 +507,16 @@ employer-specific system names, topology and deployment details.
   multi-stage Docker build, Docker Compose, and GitHub Actions CI. See its
   [README](Go/IntegracaoContinua/README.md).
 
+### `SQL`
+
+- [`DIO/EcommerceConceitual`](SQL/DIO/EcommerceConceitual/) — DIO e-commerce conceptual schema
+  refinement (customer is PF or PJ but never both, multiple payment methods, delivery with status and
+  tracking code) as DBML for dbdiagram.io and a Mermaid ER diagram with PKs and FKs + PostgreSQL 17
+  implementation in `melhorando-repos/` where the database enforces every rule: composite FKs for
+  subtype exclusivity, deferred constraint triggers for total specialization and exact split payments,
+  CPF/CNPJ check digits, a delivery status state machine with immutable tracking codes and event
+  history, and 26 pytest tests against a real PostgreSQL. See its [README](SQL/DIO/EcommerceConceitual/README.md).
+
 ### Other coursework
 
 - [`Lógica de Programação - JavaScript`](Lógica%20de%20Programação%20-%20JavaScript/) —
@@ -694,6 +711,7 @@ Each project has its own requirements and run instructions:
   - JS (`Lógica de Programação - JavaScript/melhorando-repos`): `npm test`
   - Java 21 POO (`Programação Orientada a Objetos - Java/melhorando-repos`): `mvn -B test`
   - SQL 3NF & Window Functions (`SQL/melhorando-repos`): `python -m unittest discover -v`
+  - SQL DIO E-commerce (`SQL/DIO/EcommerceConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
