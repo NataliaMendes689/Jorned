@@ -1,0 +1,14 @@
+{
+  "name": "desafio-corrida-kart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de corrida de kart no terminal: 5 rodadas com blocos de reta, curva e confronto decididos por dado.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
