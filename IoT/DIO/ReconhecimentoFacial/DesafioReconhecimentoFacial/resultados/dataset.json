@@ -1,0 +1,42 @@
+{
+  "George_W_Bush": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Colin_Powell": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Tony_Blair": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Donald_Rumsfeld": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Gerhard_Schroeder": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Ariel_Sharon": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Hugo_Chavez": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  },
+  "Junichiro_Koizumi": {
+    "treino": 36,
+    "validacao": 12,
+    "teste": 12
+  }
+}

@@ -1,0 +1,5 @@
+# recortes de rosto, modelos e caches são gerados pelos scripts
+dados/
+modelos/
+*.keras
+__pycache__/
