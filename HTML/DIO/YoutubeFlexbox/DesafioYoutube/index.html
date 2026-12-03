@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Lumen</title>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-criar" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 10l5-3v10l-5-3M9.5 9v6M6.5 12h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-curtos" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M11 9l4 3-4 3z" fill="currentColor"/></symbol>
+    <symbol id="i-inscricoes" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 5h12M8 2h8M10.5 11.5l4 3-4 3z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-biblioteca" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4l6 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-historico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-depois" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/><path d="M12 7v5l3 2" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-curtidos" viewBox="0 0 24 24"><path d="M7 10v10H3V10zM7 10l4-7c2 0 3 1 2.5 3L13 10h6a2 2 0 012 2.3l-1.2 6A2 2 0 0117.8 20H7" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="cabecalho">
+    <div class="cabecalho-esquerda">
+      <button class="botao-icone"><svg class="icone"><use href="#i-menu"/></svg></button>
+      <img class="logo" src="assets/img/logo.svg" alt="Lumen">
+    </div>
+    <div class="cabecalho-centro">
+      <div class="busca">
+        <input type="text" placeholder="Pesquisar">
+        <button class="botao-busca"><svg class="icone"><use href="#i-busca"/></svg></button>
+      </div>
+      <button class="botao-icone microfone"><svg class="icone"><use href="#i-mic"/></svg></button>
+    </div>
+    <div class="cabecalho-direita">
+      <button class="botao-icone"><svg class="icone"><use href="#i-criar"/></svg></button>
+      <button class="botao-icone"><svg class="icone"><use href="#i-sino"/></svg></button>
+      <span class="avatar avatar-usuario">N</span>
+    </div>
+  </header>
+
+  <div class="corpo">
+    <nav class="menu-lateral">
+      <div class="menu-grupo">
+        <a class="menu-item ativo" href="#"><svg class="icone"><use href="#i-inicio"/></svg>Início</a>
+        <a class="menu-item" href="#"><svg class="icone"><use href="#i-curtos"/></svg>Curtos</a>
+        <a class="menu-item" href="#"><svg class="icone"><use href="#i-inscricoes"/></svg>Inscrições</a>
+      </div>
+      <div class="menu-grupo">
+        <a class="menu-item" href="#"><svg class="icone"><use href="#i-biblioteca"/></svg>Biblioteca</a>
+        <a class="menu-item" href="#"><svg class="icone"><use href="#i-historico"/></svg>Histórico</a>
+        <a class="menu-item" href="#"><svg class="icone"><use href="#i-depois"/></svg>Assistir mais tarde</a>
+        <a class="menu-item" href="#"><svg class="icone"><use href="#i-curtidos"/></svg>Vídeos curtidos</a>
+      </div>
+    </nav>
+
+    <main class="conteudo">
+      <div class="chips">
+        <span class="chip ativo">Tudo</span>
+        <span class="chip">Flexbox</span>
+        <span class="chip">Java</span>
+        <span class="chip">Python</span>
+        <span class="chip">Arduino</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Git</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">Ao vivo</span>
+        <span class="chip">Enviados recentemente</span>
+      </div>
+      <div class="videos">
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-flexbox.svg" alt="">
+            <span class="duracao">12:41</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #2563eb;">AF</span>
+            <div class="video-texto">
+              <h3>Flexbox do zero: alinhando tudo com justify-content</h3>
+              <p>Ana Front</p>
+              <p>128 mil visualizações • há 2 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-java.svg" alt="">
+            <span class="duracao">15:02</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #ea580c;">CC</span>
+            <div class="video-texto">
+              <h3>Records e sealed classes no Java 21 em 15 minutos</h3>
+              <p>Código de Café</p>
+              <p>54 mil visualizações • há 1 semana</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-python.svg" alt="">
+            <span class="duracao">21:17</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #16a34a;">PB</span>
+            <div class="video-texto">
+              <h3>Testes com pytest: fixtures, parametrize e cobertura</h3>
+              <p>Py Brasil</p>
+              <p>89 mil visualizações • há 3 semanas</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-arduino.svg" alt="">
+            <span class="duracao">9:58</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #0d9488;">OM</span>
+            <div class="video-texto">
+              <h3>Liguei uma lâmpada com relé e Arduino (com segurança!)</h3>
+              <p>Oficina Maker</p>
+              <p>231 mil visualizações • há 1 mês</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-css.svg" alt="">
+            <span class="duracao">18:33</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #2563eb;">AF</span>
+            <div class="video-texto">
+              <h3>CSS Grid ou Flexbox? Quando usar cada um</h3>
+              <p>Ana Front</p>
+              <p>77 mil visualizações • há 5 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-sql.svg" alt="">
+            <span class="duracao">24:09</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #475569;">DM</span>
+            <div class="video-texto">
+              <h3>JOIN sem medo: INNER, LEFT e anti-join com exemplos</h3>
+              <p>Dados na Mesa</p>
+              <p>42 mil visualizações • há 2 meses</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-git.svg" alt="">
+            <span class="duracao">11:26</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #dc2626;">CD</span>
+            <div class="video-texto">
+              <h3>Git rebase explicado com desenhos</h3>
+              <p>Commit Diário</p>
+              <p>160 mil visualizações • há 4 meses</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-node.svg" alt="">
+            <span class="duracao">19:45</span>
+          </div>
+          <div class="video-info">
+            <span class="avatar" style="background-color: #ea580c;">CC</span>
+            <div class="video-texto">
+              <h3>Streams no Node.js: processando arquivos gigantes</h3>
+              <p>Código de Café</p>
+              <p>36 mil visualizações • há 6 dias</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

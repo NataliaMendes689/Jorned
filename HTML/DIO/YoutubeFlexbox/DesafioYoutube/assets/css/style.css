@@ -1,0 +1,252 @@
+/* Home de uma plataforma de vídeos montada só com Flexbox (sem grid, sem float). */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  color: #0f0f0f;
+  background-color: #ffffff;
+}
+
+.sprite {
+  display: none;
+}
+
+.icone {
+  width: 24px;
+  height: 24px;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.botao-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.botao-icone:hover {
+  background-color: #f2f2f2;
+}
+
+/* Cabeçalho: três blocos distribuídos com space-between */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 16px;
+  background-color: #ffffff;
+}
+
+.cabecalho-esquerda,
+.cabecalho-direita {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  width: 100px;
+  margin-left: 8px;
+}
+
+.cabecalho-centro {
+  display: flex;
+  align-items: center;
+  flex: 0 1 640px;
+  gap: 12px;
+}
+
+.busca {
+  display: flex;
+  flex: 1;
+  height: 40px;
+}
+
+.busca input {
+  flex: 1;
+  padding: 0 16px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+}
+
+.botao-busca {
+  width: 64px;
+  border: 1px solid #cccccc;
+  border-radius: 0 40px 40px 0;
+  background-color: #f8f8f8;
+}
+
+.microfone {
+  background-color: #f2f2f2;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.avatar-usuario {
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  background-color: #7c3aed;
+}
+
+/* Corpo: menu lateral fixo + conteúdo que ocupa o resto */
+.corpo {
+  display: flex;
+  padding-top: 56px;
+}
+
+.menu-lateral {
+  position: fixed;
+  top: 56px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.menu-grupo {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #0f0f0f;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.menu-item:hover,
+.menu-item.ativo {
+  background-color: #f2f2f2;
+}
+
+.menu-item.ativo {
+  font-weight: bold;
+}
+
+.conteudo {
+  flex: 1;
+  margin-left: 240px;
+  padding: 0 24px;
+}
+
+/* Chips de categoria: uma linha que rola na horizontal */
+.chips {
+  position: sticky;
+  top: 56px;
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  overflow-x: auto;
+  background-color: #ffffff;
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #f2f2f2;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip.ativo {
+  color: #ffffff;
+  background-color: #0f0f0f;
+}
+
+/* Grade de vídeos com flex-wrap: cada card cresce a partir de 300px */
+.videos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 16px;
+  padding: 12px 0 40px;
+}
+
+.video {
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+
+.thumb {
+  position: relative;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.duracao {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.video-info {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.video-texto h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.video-texto p {
+  color: #606060;
+  font-size: 14px;
+  line-height: 20px;
+}
