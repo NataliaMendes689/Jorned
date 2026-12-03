@@ -49,12 +49,8 @@ jobs:
         working-directory: Java/DIO/Contador/DesafioContador
         run: |
           mvn -B -q verify
-          printf '12
-30
-' | java -cp target/classes Contador | grep -q "Imprimindo o número 18"
-          printf '30
-12
-' | java -cp target/classes Contador | grep -q "deve ser maior"
+          printf '12\n30\n' | java -cp target/classes Contador | grep -q "Imprimindo o número 18"
+          printf '30\n12\n' | java -cp target/classes Contador | grep -q "deve ser maior"
       - name: Build and test Contador improved version with 100% coverage gate
         working-directory: Java/DIO/Contador/melhorando-repos
         run: mvn -B verify
