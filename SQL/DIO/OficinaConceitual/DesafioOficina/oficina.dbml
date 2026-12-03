@@ -1,0 +1,75 @@
+// Esquema conceitual da oficina mecânica (abrir em https://dbdiagram.io)
+
+Table cliente {
+  id_cliente int [pk, increment]
+  nome varchar(120) [not null]
+  documento varchar(14) [not null, unique, note: 'CPF ou CNPJ']
+  telefone varchar(20)
+  endereco varchar(255)
+}
+
+Table veiculo {
+  id_veiculo int [pk, increment]
+  id_cliente int [not null, ref: > cliente.id_cliente]
+  placa char(7) [not null, unique]
+  marca varchar(45) [not null]
+  modelo varchar(45) [not null]
+  ano int
+}
+
+Table mecanico {
+  codigo int [pk, increment]
+  nome varchar(120) [not null]
+  endereco varchar(255) [not null]
+  especialidade varchar(45) [not null]
+}
+
+Table equipe {
+  id_equipe int [pk, increment]
+  nome varchar(45) [not null, unique]
+}
+
+Table equipe_mecanico {
+  id_equipe int [pk, ref: > equipe.id_equipe]
+  codigo_mecanico int [pk, ref: > mecanico.codigo]
+}
+
+Table ordem_servico {
+  numero int [pk, increment]
+  id_veiculo int [not null, ref: > veiculo.id_veiculo]
+  id_equipe int [not null, ref: > equipe.id_equipe, note: 'a mesma equipe avalia e executa']
+  tipo varchar(10) [not null, note: 'CONSERTO ou REVISAO']
+  data_emissao date [not null]
+  data_conclusao date [not null, note: 'data prevista de entrega']
+  valor decimal(10,2) [not null, note: 'mão de obra + peças']
+  status varchar(25) [not null]
+  autorizada_em timestamp [note: 'quando o cliente autoriza a execução']
+}
+
+Table servico_referencia {
+  codigo int [pk, increment]
+  descricao varchar(120) [not null]
+  valor_mao_obra decimal(10,2) [not null, note: 'tabela de referência de mão de obra']
+}
+
+Table os_servico {
+  numero_os int [pk, ref: > ordem_servico.numero]
+  codigo_servico int [pk, ref: > servico_referencia.codigo]
+  quantidade int [not null]
+  valor_unitario decimal(10,2) [not null, note: 'copiado da tabela de referência na emissão']
+  executado_por int [ref: > mecanico.codigo]
+  executado_em timestamp
+}
+
+Table peca {
+  codigo int [pk, increment]
+  descricao varchar(120) [not null]
+  valor decimal(10,2) [not null]
+}
+
+Table os_peca {
+  numero_os int [pk, ref: > ordem_servico.numero]
+  codigo_peca int [pk, ref: > peca.codigo]
+  quantidade int [not null]
+  valor_unitario decimal(10,2) [not null]
+}
