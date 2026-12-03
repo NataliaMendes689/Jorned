@@ -214,7 +214,7 @@ employer-specific system names, topology and deployment details.
   <tr>
     <td width="50%" align="center">
       <a href="Java/DIO/ContaBanco/"><img src="docs/capas/41-conta-banco.png" width="100%" alt="Conta Banco" /></a><br/>
-      <b>Conta Banco</b> — Java Syntax, Scanner &amp; String.concat Terminal Account
+      <b>Conta Banco</b> — Scanner Syntax Challenge, BigDecimal, Re-Prompting Validation &amp; 100% JaCoCo
     </td>
     <td width="50%"></td>
   </tr>
@@ -342,7 +342,10 @@ employer-specific system names, topology and deployment details.
   [README](Java/DIO/Board/README.md).
 - [`DIO/ContaBanco`](Java/DIO/ContaBanco/) — DIO Java syntax challenge: a `ContaTerminal` class that
   reads account number, branch, customer name and balance with `Scanner` and prints the welcome
-  message built with `String.concat`. See its [README](Java/DIO/ContaBanco/README.md).
+  message built with `String.concat` + Java 21 rewrite in `melhorando-repos/` with field-by-field
+  validation that re-prompts instead of crashing, `BigDecimal` balances accepting dot or comma and
+  shown as `R$ 237,48`, a self-validating `record`, a non-interactive `main args` mode with exit
+  codes, and 36 JUnit 5 tests at 100% line and branch coverage enforced by JaCoCo. See its [README](Java/DIO/ContaBanco/README.md).
 
 ### `TypeScript`
 
@@ -610,7 +613,8 @@ Each project has its own requirements and run instructions:
   arguments), or `mvn -B verify` inside `Java/DIO/Sudoku/melhorando-repos` for the Java 21
   rewrite ([`Java/DIO/Sudoku/README.md`](Java/DIO/Sudoku/README.md)).
 - **Java DIO `ContaBanco`:** run `mvn -B verify` and `java -cp target/classes ContaTerminal` inside
-  `Java/DIO/ContaBanco/DesafioContaBanco` for the challenge submission
+  `Java/DIO/ContaBanco/DesafioContaBanco` for the challenge submission, or `mvn -B verify` inside
+  `Java/DIO/ContaBanco/melhorando-repos` for the Java 21 rewrite
   ([`Java/DIO/ContaBanco/README.md`](Java/DIO/ContaBanco/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`

@@ -42,3 +42,6 @@ jobs:
         run: |
           mvn -B -q verify
           printf '1021\n067-8\nMARIO ANDRADE\n237.48\n' | java -cp target/classes ContaTerminal | grep -q "Olá MARIO ANDRADE"
+      - name: Build and test ContaBanco improved version with 100% coverage gate
+        working-directory: Java/DIO/ContaBanco/melhorando-repos
+        run: mvn -B verify

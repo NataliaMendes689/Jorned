@@ -14,6 +14,14 @@ Resolução do desafio de **Sintaxe** da [Trilha Java Básico da DIO](https://gi
 ## Estrutura
 
 - [`DesafioContaBanco/`](DesafioContaBanco/): **primeira entrega, fiel ao enunciado.** É um projeto Maven com Java 21 e uma única classe, [`ContaTerminal.java`](DesafioContaBanco/src/main/java/ContaTerminal.java). Ela pergunta cada campo e monta a mensagem final só com `concat`.
+- [`melhorando-repos/`](melhorando-repos/): **evolução em Java 21.**
+  - Validação campo a campo, que pergunta de novo em vez de quebrar.
+  - Saldo em `BigDecimal`, aceitando ponto ou vírgula e exibido como `R$ 237,48`.
+  - `record Conta` que garante as próprias regras na construção.
+  - Modo não interativo por `main args` e códigos de saída para uso em scripts.
+  - 36 testes JUnit 5 com 100% de cobertura de linhas e branches, exigida pelo JaCoCo.
+
+  Detalhes em [`melhorando-repos/README.md`](melhorando-repos/README.md).
 
 ## Execução
 
@@ -21,6 +29,10 @@ Resolução do desafio de **Sintaxe** da [Trilha Java Básico da DIO](https://gi
 cd DesafioContaBanco
 mvn -B verify
 java -cp target/classes ContaTerminal
+
+cd ../melhorando-repos
+mvn -B verify                       # 36 testes, 100% de cobertura
+java -jar target/conta-banco-terminal-2.0.0.jar --numero 1021 --agencia 067-8 --nome "MARIO ANDRADE" --saldo 237,48
 ```
 
 ```text
