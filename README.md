@@ -216,7 +216,10 @@ employer-specific system names, topology and deployment details.
       <a href="Java/DIO/ContaBanco/"><img src="docs/capas/41-conta-banco.png" width="100%" alt="Conta Banco" /></a><br/>
       <b>Conta Banco</b> — Scanner Syntax Challenge, BigDecimal, Re-Prompting Validation &amp; 100% JaCoCo
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Java/DIO/Contador/"><img src="docs/capas/42-contador.png" width="100%" alt="Contador" /></a><br/>
+      <b>Contador</b> — Flow Control Challenge, Custom Checked Exception, Overflow-Safe Loop &amp; 100% JaCoCo
+    </td>
   </tr>
 </table>
 
@@ -346,6 +349,12 @@ employer-specific system names, topology and deployment details.
   validation that re-prompts instead of crashing, `BigDecimal` balances accepting dot or comma and
   shown as `R$ 237,48`, a self-validating `record`, a non-interactive `main args` mode with exit
   codes, and 36 JUnit 5 tests at 100% line and branch coverage enforced by JaCoCo. See its [README](Java/DIO/ContaBanco/README.md).
+- [`DIO/Contador`](Java/DIO/Contador/) — DIO Java flow control challenge: a `Contador` class that
+  reads two integers, throws a custom checked `ParametrosInvalidosException` when the first is
+  greater, and prints the count with a `for` loop + Java 21 rewrite in `melhorando-repos/` that
+  re-prompts on invalid input, computes the difference in `long` with a 100,000-line cap, offers a
+  `main args` mode with exit codes, and has 22 JUnit 5 tests at 100% line and branch coverage
+  enforced by JaCoCo. See its [README](Java/DIO/Contador/README.md).
 
 ### `TypeScript`
 
@@ -616,6 +625,10 @@ Each project has its own requirements and run instructions:
   `Java/DIO/ContaBanco/DesafioContaBanco` for the challenge submission, or `mvn -B verify` inside
   `Java/DIO/ContaBanco/melhorando-repos` for the Java 21 rewrite
   ([`Java/DIO/ContaBanco/README.md`](Java/DIO/ContaBanco/README.md)).
+- **Java DIO `Contador`:** run `mvn -B verify` and `java -cp target/classes Contador` inside
+  `Java/DIO/Contador/DesafioContador` for the challenge submission, or `mvn -B verify` inside
+  `Java/DIO/Contador/melhorando-repos` for the Java 21 rewrite
+  ([`Java/DIO/Contador/README.md`](Java/DIO/Contador/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
