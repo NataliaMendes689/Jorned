@@ -1,0 +1,17 @@
+{
+  "name": "corrida-kart-melhorando-repos",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Simulador de corrida de kart no terminal com motor puro, sorteio reproduzível por semente, escolha de pilotos pelo console e testes com node:test.",
+  "type": "module",
+  "bin": {
+    "corrida-kart": "bin/corrida.js"
+  },
+  "scripts": {
+    "start": "node bin/corrida.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude=test/** \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

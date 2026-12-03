@@ -221,6 +221,13 @@ employer-specific system names, topology and deployment details.
       <b>Contador</b> — Flow Control Challenge, Custom Checked Exception, Overflow-Safe Loop &amp; 100% JaCoCo
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="JavaScript/DIO/CorridaKart/"><img src="docs/capas/43-corrida-kart.png" width="100%" alt="Corrida Kart" /></a><br/>
+      <b>Corrida Kart</b> — Terminal Race Simulator, Pure Engine, Seeded RNG &amp; 100% node:test
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -454,6 +461,12 @@ employer-specific system names, topology and deployment details.
   rendering without `innerHTML`, protocol-filtered links and a CSP, a project filter by technology,
   an accessible accordion, timeout and retry on load errors and 25 `node:test` + jsdom tests at 100%
   line coverage. See its [README](JavaScript/DIO/Portfolio/README.md).
+- [`DIO/CorridaKart`](JavaScript/DIO/CorridaKart/) — DIO Node.js terminal kart race challenge with
+  original racers: 5 random rounds of straight, curve or clash blocks decided by a d6 plus the matching
+  attribute, never-negative scores and the oil/bomb/turbo extras + ES modules rewrite in
+  `melhorando-repos/` with a pure race engine, seeded mulberry32 RNG for reproducible races, console
+  racer selection that re-prompts, CLI flags with exit codes, and 14 `node:test` tests at 100% line,
+  branch and function coverage with zero dependencies. See its [README](JavaScript/DIO/CorridaKart/README.md).
 
 ### `Docker`
 
@@ -571,6 +584,9 @@ Each project has its own requirements and run instructions:
   `JavaScript/DIO/Portfolio/melhorando-repos` with `python -m http.server`; run `npm ci` and
   `npm test` inside `melhorando-repos` for the tests
   ([`JavaScript/DIO/Portfolio/README.md`](JavaScript/DIO/Portfolio/README.md)).
+- **JavaScript DIO `CorridaKart`:** run `npm start` inside `JavaScript/DIO/CorridaKart/DesafioCorridaKart`,
+  or `npm test` and `npm start` inside `JavaScript/DIO/CorridaKart/melhorando-repos`
+  ([`JavaScript/DIO/CorridaKart/README.md`](JavaScript/DIO/CorridaKart/README.md)).
 - **Docker DIO `ContainerApache`:** run `docker compose up -d` inside
   `Docker/DIO/ContainerApache/DesafioApache` for the challenge submission, or
   `docker compose up -d --build --wait` and `python tests/test_container.py` inside

@@ -50,3 +50,19 @@ jobs:
         run: |
           npm ci
           npm test
+
+  corrida-kart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: First delivery runs a full race
+        working-directory: JavaScript/DIO/CorridaKart/DesafioCorridaKart
+        run: npm start | grep -q "Resultado final"
+      - name: Improved version tests with 100% coverage
+        working-directory: JavaScript/DIO/CorridaKart/melhorando-repos
+        run: |
+          npm test
+          printf '1\ngaroa\n' | node bin/corrida.js --semente 7 | grep -q "Corrida entre Faísca e Garoa"
