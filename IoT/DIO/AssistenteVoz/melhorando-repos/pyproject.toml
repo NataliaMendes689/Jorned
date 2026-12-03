@@ -1,0 +1,14 @@
+[project]
+name = "casa"
+version = "1.0.0"
+description = "Assistente de automação residencial: rede neural de intenções em NumPy, protocolo serial com CRC-8 e simulador da placa"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+voz = ["vosk>=0.3.45", "pyserial>=3.5"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "--cov=casa --cov-branch --cov-report=term-missing --cov-fail-under=100"

@@ -1,0 +1,257 @@
+{
+  "resumo": {
+    "comandos_corretos": "20/20",
+    "fora_do_escopo_recusadas": "5/5",
+    "voz": "Microsoft Maria Desktop (SAPI)",
+    "asr": "vosk-model-small-pt-0.3"
+  },
+  "comandos": [
+    {
+      "falado": "Acenda a luz da sala",
+      "transcrito": "acenda a luz da sala",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_LUZ",
+        "sala",
+        1
+      ]
+    },
+    {
+      "falado": "Apague a luz do quarto",
+      "transcrito": "apague a luz do quarto",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "DESLIGAR_LUZ",
+        "quarto",
+        0
+      ]
+    },
+    {
+      "falado": "Liga a lâmpada da cozinha, por favor",
+      "transcrito": "liga lâmpada da cozinha por favor",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_LUZ",
+        "cozinha",
+        1
+      ]
+    },
+    {
+      "falado": "Desligue as luzes da garagem",
+      "transcrito": "desligue as luzes da garagem",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "DESLIGAR_LUZ",
+        "garagem",
+        0
+      ]
+    },
+    {
+      "falado": "Acenda as luzes de todos os cômodos",
+      "transcrito": "acender as luzes de todos os cômodos",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_LUZ",
+        "todos",
+        1
+      ]
+    },
+    {
+      "falado": "Apaga todas as luzes",
+      "transcrito": "apaga todas as luzes",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "DESLIGAR_LUZ",
+        "todos",
+        0
+      ]
+    },
+    {
+      "falado": "Abra o portão da garagem",
+      "transcrito": "abra o portão da garagem",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "ABRIR_PORTAO",
+        null,
+        1
+      ]
+    },
+    {
+      "falado": "Casa, feche o portão",
+      "transcrito": "casa feche o portão",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "FECHAR_PORTAO",
+        null,
+        0
+      ]
+    },
+    {
+      "falado": "Levante o portão agora",
+      "transcrito": "levante o portão agora",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "ABRIR_PORTAO",
+        null,
+        1
+      ]
+    },
+    {
+      "falado": "Ligue o ventilador do quarto",
+      "transcrito": "ligue o ventilador do quarto",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_VENTILADOR",
+        null,
+        2
+      ]
+    },
+    {
+      "falado": "Desliga o ventilador",
+      "transcrito": "desliga o ventiladores",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "DESLIGAR_VENTILADOR",
+        null,
+        0
+      ]
+    },
+    {
+      "falado": "Coloque o ventilador na velocidade três",
+      "transcrito": "coloque o ventilador na velocidade três",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "VELOCIDADE_VENTILADOR",
+        null,
+        3
+      ]
+    },
+    {
+      "falado": "Deixa o ventilador na velocidade um",
+      "transcrito": "deixa o ventilador na velocidade um",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "VELOCIDADE_VENTILADOR",
+        null,
+        1
+      ]
+    },
+    {
+      "falado": "Dispare o alarme",
+      "transcrito": "disparar o alarme",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_ALARME",
+        null,
+        1
+      ]
+    },
+    {
+      "falado": "Ative a sirene",
+      "transcrito": "tive a sirene",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_ALARME",
+        null,
+        1
+      ]
+    },
+    {
+      "falado": "Desative o alarme da casa",
+      "transcrito": "desativar o alarme da casa",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "DESLIGAR_ALARME",
+        null,
+        0
+      ]
+    },
+    {
+      "falado": "Silencie a sirene",
+      "transcrito": "silêncio a sirene",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "DESLIGAR_ALARME",
+        null,
+        0
+      ]
+    },
+    {
+      "falado": "Como está a casa?",
+      "transcrito": "como está a casa",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "STATUS",
+        null,
+        0
+      ]
+    },
+    {
+      "falado": "Qual o estado dos dispositivos?",
+      "transcrito": "qual o estado dos dispositivos",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "STATUS",
+        null,
+        0
+      ]
+    },
+    {
+      "falado": "Assistente, acende a luz da sala pra mim",
+      "transcrito": "assistente acende a luz da sala pra mim",
+      "situacao": "ok",
+      "correto": true,
+      "comando": [
+        "LIGAR_LUZ",
+        "sala",
+        1
+      ]
+    }
+  ],
+  "fora_do_escopo": [
+    {
+      "falado": "Que horas são?",
+      "transcrito": "que horas são",
+      "recusada": true
+    },
+    {
+      "falado": "Toque uma música animada",
+      "transcrito": "toque uma música animada",
+      "recusada": true
+    },
+    {
+      "falado": "Qual a previsão do tempo para amanhã?",
+      "transcrito": "qual a previsão do tempo para amanhã",
+      "recusada": true
+    },
+    {
+      "falado": "Conte uma piada",
+      "transcrito": "conte uma piada",
+      "recusada": true
+    },
+    {
+      "falado": "Ligue a televisão",
+      "transcrito": "liguei a televisão",
+      "recusada": true
+    }
+  ]
+}

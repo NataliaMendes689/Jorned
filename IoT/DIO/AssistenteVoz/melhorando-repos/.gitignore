@@ -1,0 +1,7 @@
+.coverage
+firmware/build_test
+firmware/build_cov
+firmware/*.gcda
+firmware/*.gcno
+firmware/*.gcov
+firmware/coverage.txt

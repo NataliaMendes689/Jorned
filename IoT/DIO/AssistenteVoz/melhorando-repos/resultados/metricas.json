@@ -1,0 +1,54 @@
+{
+  "treino": {
+    "frases": 604,
+    "validacao": 132,
+    "epocas": 115,
+    "segundos": 1.4,
+    "classes": [
+      "ABRIR_PORTAO",
+      "DESLIGAR_ALARME",
+      "DESLIGAR_LUZ",
+      "DESLIGAR_VENTILADOR",
+      "FECHAR_PORTAO",
+      "FORA",
+      "LIGAR_ALARME",
+      "LIGAR_LUZ",
+      "LIGAR_VENTILADOR",
+      "STATUS",
+      "VELOCIDADE_VENTILADOR"
+    ]
+  },
+  "limiar": 0.5,
+  "teste": {
+    "total": 126,
+    "corretas": 126,
+    "erradas": 0,
+    "rejeitadas": 0,
+    "acuracia": 1.0,
+    "taxa_erro": 0.0,
+    "taxa_rejeicao": 0.0,
+    "confusoes": {}
+  },
+  "ineditas": {
+    "total": 202,
+    "corretas": 168,
+    "erradas": 16,
+    "rejeitadas": 18,
+    "acuracia": 0.8317,
+    "taxa_erro": 0.0792,
+    "taxa_rejeicao": 0.0891,
+    "confusoes": {
+      "LIGAR_LUZ -> DESLIGAR_LUZ": 10,
+      "ABRIR_PORTAO -> FECHAR_PORTAO": 2,
+      "LIGAR_ALARME -> DESLIGAR_ALARME": 2,
+      "ABRIR_PORTAO -> LIGAR_LUZ": 1,
+      "DESLIGAR_VENTILADOR -> LIGAR_VENTILADOR": 1
+    }
+  },
+  "fora_do_escopo_teste": {
+    "total": 20,
+    "aceitas": 0,
+    "taxa_falsa_aceitacao": 0.0,
+    "exemplos_aceitos": []
+  }
+}

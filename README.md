@@ -271,6 +271,13 @@ employer-specific system names, topology and deployment details.
       <b>Video Home Clone</b> — Flexbox-Only Layout, Container Queries, :has() Filter &amp; CSS Auditor
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="IoT/DIO/AssistenteVoz/"><img src="docs/capas/53-assistente-voz.png" width="100%" alt="Assistente de Voz" /></a><br/>
+      <b>Voice Home Assistant</b> — Offline Vosk ASR, NumPy Intent Network, CRC-8 Serial &amp; C99 Firmware
+    </td>
+    <td width="50%" align="center"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -480,6 +487,15 @@ employer-specific system names, topology and deployment details.
   similarity threshold chosen on unseen validation people, lifting known-face accuracy to 98.2% with
   zero identity swaps while unknown faces wrongly named drop from 73.3% to 1.7%, and 14 pytest tests
   at 100% coverage for boxes, NMS, identification, threshold and metrics. See its [README](IoT/DIO/ReconhecimentoFacial/README.md).
+- [`DIO/AssistenteVoz`](IoT/DIO/AssistenteVoz/) — DIO voice-command home automation challenge: a Python
+  assistant using Google speech recognition, keyword rules and pyttsx3 that sends single characters to an
+  Arduino driving a relay lamp, a servo gate, a PWM fan and a two-tone siren + `melhorando-repos/` with
+  offline Vosk transcription, an own NumPy MLP intent classifier over hashed n-grams with a learned
+  out-of-scope class and a calibrated rejection threshold (100% on test, 83% on phrasings with unseen
+  verbs, 0/20 out-of-scope accepted, 20/20 synthesized spoken commands executed end to end), a CRC-8 line
+  protocol shared byte for byte by Python and a C99 firmware library (non-blocking gate travel, siren
+  timeout, `millis()` wrap safety) checked against 40 generated vectors, 62 pytest tests at 100% line and
+  branch coverage and 9 C tests under sanitizers. See its [README](IoT/DIO/AssistenteVoz/README.md).
 - [`DIO/DeteccaoYolo`](IoT/DIO/DeteccaoYolo/) — DIO smart sensors challenge: a YOLO11n detector for
   cats and dogs trained by transfer learning on a reproducible COCO 2017 subset (mAP50 0.765) +
   `melhorando-repos/` turning the model into a smart sensor with a pure-Python package (COCO→YOLO
@@ -662,6 +678,11 @@ Each project has its own requirements and run instructions:
   `graficos.py` inside `IoT/DIO/TransferLearning/DesafioTransferLearning` (GPU recommended), or
   `pytest -q` inside `IoT/DIO/TransferLearning/melhorando-repos` for the camera logic
   ([`IoT/DIO/TransferLearning/README.md`](IoT/DIO/TransferLearning/README.md)).
+- **IoT DIO `AssistenteVoz`:** run `python assistente.py --texto --simular` inside
+  `IoT/DIO/AssistenteVoz/DesafioAssistenteVoz`, or `pip install -e .[voz,dev]`, `pytest` and
+  `python scripts/assistente.py --texto "acenda a luz da sala"` inside `IoT/DIO/AssistenteVoz/melhorando-repos`
+  (`make test coverage` in its `firmware/` folder for the C tests)
+  ([`IoT/DIO/AssistenteVoz/README.md`](IoT/DIO/AssistenteVoz/README.md)).
 - **UX/UI DIO `WireframeFoco`:** serve `UXUI/DIO/WireframeFoco` with `python -m http.server 5190`
   and open `/DesafioWireframe/wireframe.html` or `/melhorando-repos/prototipo/`; run `npm test` inside
   `UXUI/DIO/WireframeFoco/melhorando-repos` for the checks

@@ -22,6 +22,11 @@ jobs:
         run: |
           make test
           make coverage
+      - name: Voice assistant firmware tests with sanitizers and coverage gate
+        working-directory: IoT/DIO/AssistenteVoz/melhorando-repos/firmware
+        run: |
+          make test
+          make coverage
 
   compile-sketches:
     runs-on: ubuntu-latest
@@ -32,9 +37,13 @@ jobs:
         with:
           fqbn: arduino:avr:uno
           enable-warnings-report: true
+          libraries: |
+            - name: Servo
           sketch-paths: |
             - IoT/DIO/EstufaArduino/DesafioEstufa
             - IoT/DIO/EstufaArduino/melhorando-repos/EstufaControlada
+            - IoT/DIO/AssistenteVoz/DesafioAssistenteVoz/firmware/AssistenteCasa
+            - IoT/DIO/AssistenteVoz/melhorando-repos/firmware/AssistenteCasa
 
   yolo-logic-tests:
     runs-on: ubuntu-latest
@@ -86,3 +95,21 @@ jobs:
           python -m pip install -e .[dev]
           python -m pytest
           python -m py_compile scripts/*.py
+
+  assistente-voz-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery script compiles
+        working-directory: IoT/DIO/AssistenteVoz/DesafioAssistenteVoz
+        run: python -m py_compile assistente.py
+      - name: Intent network, protocol and simulator tests with 100% line and branch coverage
+        working-directory: IoT/DIO/AssistenteVoz/melhorando-repos
+        run: |
+          python -m pip install -e .[dev]
+          python -m pytest
+          python -m py_compile scripts/*.py
+          python scripts/assistente.py --texto "acenda a luz da sala"
