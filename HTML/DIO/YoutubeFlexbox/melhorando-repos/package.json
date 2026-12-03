@@ -1,0 +1,14 @@
+{
+  "name": "html-dio-youtube-flexbox-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Home de plataforma de vídeos só com Flexbox: container queries, filtro por :has() sem JavaScript, menu responsivo, temas claro/escuro e auditor de CSS/HTML testado com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}

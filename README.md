@@ -266,6 +266,10 @@ employer-specific system names, topology and deployment details.
       <a href="Java/DIO/BancoDigital/"><img src="docs/capas/51-banco-digital.png" width="100%" alt="Banco Digital" /></a><br/>
       <b>Digital Bank OOP</b> — Sealed Account Hierarchy, Money in Cents, Atomic Transfers &amp; JUnit 5
     </td>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/YoutubeFlexbox/"><img src="docs/capas/52-youtube-flexbox.png" width="100%" alt="Clone Flexbox" /></a><br/>
+      <b>Video Home Clone</b> — Flexbox-Only Layout, Container Queries, :has() Filter &amp; CSS Auditor
+    </td>
   </tr>
 </table>
 
@@ -323,7 +327,12 @@ employer-specific system names, topology and deployment details.
   and [`LandingPageCss`](HTML/DIO/LandingPageCss/README.md) (DIO CSS track challenge 01 landing
   page built from the Figma prototype with original SVG art + responsive rewrite in
   `melhorando-repos/` with color tokens, fluid grid, gradient text behind `@supports`, an
-  accessible signup form, a zero-dependency 7-rule CSS auditor and 26 `node:test` tests at 100% coverage).
+  accessible signup form, a zero-dependency 7-rule CSS auditor and 26 `node:test` tests at 100% coverage)
+  and [`YoutubeFlexbox`](HTML/DIO/YoutubeFlexbox/README.md) (DIO CSS track video-platform home clone with an
+  original "Lumen" identity built only with Flexbox + rewrite in `melhorando-repos/` with equal-width cards
+  from container-query columns, a JavaScript-free category filter using `:has()` over native radios, a menu
+  that becomes an icon rail and a bottom bar, light/dark tokens with tested contrast and 28 `node:test` tests
+  at 100% coverage, including a `flexbox-only` audit rule).
 
 ### `Java`
 
@@ -782,6 +791,10 @@ Each project has its own requirements and run instructions:
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/LandingPageCss/melhorando-repos` for the responsive version
   ([`HTML/DIO/LandingPageCss/README.md`](HTML/DIO/LandingPageCss/README.md)).
+- **HTML DIO `YoutubeFlexbox`:** open `HTML/DIO/YoutubeFlexbox/DesafioYoutube/index.html` for the
+  challenge submission, or run `npm test` and `npm run audit` in
+  `HTML/DIO/YoutubeFlexbox/melhorando-repos` for the responsive version
+  ([`HTML/DIO/YoutubeFlexbox/README.md`](HTML/DIO/YoutubeFlexbox/README.md)).
 - **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version

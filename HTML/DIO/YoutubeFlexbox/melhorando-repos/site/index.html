@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumen: página inicial de uma plataforma de vídeos de tecnologia feita com HTML e CSS Flexbox.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="styles.css">
+  <title>Lumen | Vídeos de tecnologia</title>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-criar" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 10l5-3v10l-5-3M9.5 9v6M6.5 12h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-curtos" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M11 9l4 3-4 3z" fill="currentColor"/></symbol>
+    <symbol id="i-inscricoes" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 5h12M8 2h8M10.5 11.5l4 3-4 3z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-biblioteca" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4l6 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-historico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  </svg>
+  <a class="skip-link" href="#conteudo">Pular para os vídeos</a>
+  <input class="menu-toggle sr-only" type="checkbox" id="menu-compacto">
+
+  <header class="cabecalho">
+    <div class="cabecalho__inicio">
+      <label class="botao-icone menu-toggle__rotulo" for="menu-compacto">
+        <svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">Menu compacto</span>
+      </label>
+      <a class="marca" href="#">
+          <svg class="logo" viewBox="0 0 120 32" aria-hidden="true" focusable="false">
+            <rect x="0" y="4" width="36" height="24" rx="8" fill="var(--marca)"/>
+            <path d="M15 10l10 6-10 6z" fill="var(--sobre-marca)"/>
+            <text x="44" y="23" font-size="20" font-weight="800" fill="currentColor">Lumen</text>
+          </svg>
+          <span class="sr-only">Lumen, página inicial</span>
+      </a>
+    </div>
+    <form class="busca" role="search" action="#" method="get">
+      <label class="sr-only" for="q">Pesquisar vídeos</label>
+      <input class="busca__campo" id="q" name="q" type="search" placeholder="Pesquisar" autocomplete="off">
+      <button class="busca__botao" type="submit" aria-label="Pesquisar"><svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg></button>
+      <button class="botao-icone busca__voz" type="button" aria-label="Pesquisar por voz"><svg class="icone" aria-hidden="true"><use href="#i-mic"/></svg></button>
+    </form>
+    <div class="cabecalho__fim">
+      <button class="botao-icone" type="button" aria-label="Enviar vídeo"><svg class="icone" aria-hidden="true"><use href="#i-criar"/></svg></button>
+      <button class="botao-icone" type="button" aria-label="Notificações"><svg class="icone" aria-hidden="true"><use href="#i-sino"/></svg></button>
+      <button class="avatar avatar--usuario" type="button" aria-label="Sua conta">N</button>
+    </div>
+  </header>
+
+  <div class="corpo">
+    <nav class="menu" aria-label="Principal">
+      <ul class="menu__grupo">
+          <li><a class="menu__item" href="#" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-inicio"/></svg><span class="menu__texto">Início</span></a></li>
+          <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-curtos"/></svg><span class="menu__texto">Curtos</span></a></li>
+          <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-inscricoes"/></svg><span class="menu__texto">Inscrições</span></a></li>
+      </ul>
+      <ul class="menu__grupo menu__grupo--extra">
+          <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-biblioteca"/></svg><span class="menu__texto">Biblioteca</span></a></li>
+          <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-historico"/></svg><span class="menu__texto">Histórico</span></a></li>
+      </ul>
+    </nav>
+
+    <main class="conteudo" id="conteudo">
+      <h1 class="sr-only">Vídeos recomendados</h1>
+      <fieldset class="chips">
+        <legend class="sr-only">Filtrar por categoria</legend>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-tudo" value="tudo" checked>
+            <label class="chip" for="cat-tudo">Tudo</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-css" value="css">
+            <label class="chip" for="cat-css">CSS</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-java" value="java">
+            <label class="chip" for="cat-java">Java</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-python" value="python">
+            <label class="chip" for="cat-python">Python</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-arduino" value="arduino">
+            <label class="chip" for="cat-arduino">Arduino</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-sql" value="sql">
+            <label class="chip" for="cat-sql">SQL</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-git" value="git">
+            <label class="chip" for="cat-git">Git</label>
+            <input class="chip__radio sr-only" type="radio" name="categoria" id="cat-node" value="node">
+            <label class="chip" for="cat-node">Node.js</label>
+      </fieldset>
+      <section aria-label="Recomendados">
+        <ul class="videos">
+          <li class="video" data-cat="css">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-flexbox.svg" alt="" width="320" height="180">
+                <span class="duracao">12:41</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c1" aria-hidden="true">AF</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">Flexbox do zero: alinhando tudo com justify-content</a></h3>
+                  <p>Ana Front</p>
+                  <p>128 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-30">há 2 dias</time></p>
+                  <p class="sr-only">Duração: 12 minutos e 41 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="java">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-java.svg" alt="" width="320" height="180">
+                <span class="duracao">15:02</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c2" aria-hidden="true">CC</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">Records e sealed classes no Java 21 em 15 minutos</a></h3>
+                  <p>Código de Café</p>
+                  <p>54 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-25">há 1 semana</time></p>
+                  <p class="sr-only">Duração: 15 minutos e 2 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="python">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-python.svg" alt="" width="320" height="180">
+                <span class="duracao">21:17</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c3" aria-hidden="true">PB</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">Testes com pytest: fixtures, parametrize e cobertura</a></h3>
+                  <p>Py Brasil</p>
+                  <p>89 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-11">há 3 semanas</time></p>
+                  <p class="sr-only">Duração: 21 minutos e 17 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="arduino">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-arduino.svg" alt="" width="320" height="180">
+                <span class="duracao">9:58</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c4" aria-hidden="true">OM</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">Liguei uma lâmpada com relé e Arduino (com segurança!)</a></h3>
+                  <p>Oficina Maker</p>
+                  <p>231 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-02">há 1 mês</time></p>
+                  <p class="sr-only">Duração: 9 minutos e 58 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="css">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-css.svg" alt="" width="320" height="180">
+                <span class="duracao">18:33</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c1" aria-hidden="true">AF</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">CSS Grid ou Flexbox? Quando usar cada um</a></h3>
+                  <p>Ana Front</p>
+                  <p>77 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-27">há 5 dias</time></p>
+                  <p class="sr-only">Duração: 18 minutos e 33 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="sql">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-sql.svg" alt="" width="320" height="180">
+                <span class="duracao">24:09</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c5" aria-hidden="true">DM</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">JOIN sem medo: INNER, LEFT e anti-join com exemplos</a></h3>
+                  <p>Dados na Mesa</p>
+                  <p>42 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-10-01">há 2 meses</time></p>
+                  <p class="sr-only">Duração: 24 minutos e 9 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="git">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-git.svg" alt="" width="320" height="180">
+                <span class="duracao">11:26</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c6" aria-hidden="true">CD</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">Git rebase explicado com desenhos</a></h3>
+                  <p>Commit Diário</p>
+                  <p>160 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-08-03">há 4 meses</time></p>
+                  <p class="sr-only">Duração: 11 minutos e 26 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="video" data-cat="node">
+            <article class="video__card">
+              <a class="thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-node.svg" alt="" width="320" height="180">
+                <span class="duracao">19:45</span>
+              </a>
+              <div class="video__info">
+                <span class="avatar avatar--c2" aria-hidden="true">CC</span>
+                <div class="video__texto">
+                  <h3 class="video__titulo"><a href="#">Streams no Node.js: processando arquivos gigantes</a></h3>
+                  <p>Código de Café</p>
+                  <p>36 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-27">há 6 dias</time></p>
+                  <p class="sr-only">Duração: 19 minutos e 45 segundos</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -44,3 +44,9 @@ jobs:
       - name: Audit LandingPageCss pages and stylesheets
         working-directory: HTML/DIO/LandingPageCss/melhorando-repos
         run: npm run audit
+      - name: Run YoutubeFlexbox node:test suite with coverage
+        working-directory: HTML/DIO/YoutubeFlexbox/melhorando-repos
+        run: npm test
+      - name: Audit YoutubeFlexbox pages and stylesheets
+        working-directory: HTML/DIO/YoutubeFlexbox/melhorando-repos
+        run: npm run audit
