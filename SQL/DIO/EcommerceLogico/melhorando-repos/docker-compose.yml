@@ -1,0 +1,13 @@
+name: ecommerce-logico
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ecommerce
+    ports:
+      - "${MYSQL_PORT:-53306}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pecommerce"]
+      interval: 2s
+      retries: 60
