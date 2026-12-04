@@ -1,0 +1,13 @@
+name: views-triggers
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: views
+    ports:
+      - "${MYSQL_PORT:-53309}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pviews"]
+      interval: 2s
+      retries: 60
