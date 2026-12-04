@@ -142,3 +142,40 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pytest
+
+  indices-procedures:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: indices
+        ports:
+          - 53308:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pindices"
+          --health-interval 2s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery scripts declare the company tables, indexes, questions and procedures
+        working-directory: SQL/DIO/IndicesProcedures/DesafioIndicesProcedures
+        run: |
+          for t in department employee dept_locations project works_on dependent; do
+            grep -q "^CREATE TABLE $t " 01_company_esquema.sql
+          done
+          grep -q "^CREATE INDEX idx_employee_dno_nome" 03_company_indices.sql
+          grep -q "^ALTER TABLE dept_locations ADD INDEX" 03_company_indices.sql
+          test "$(grep -c '^-- Pergunta:' 04_company_consultas.sql)" -ge 3
+          grep -q "CREATE PROCEDURE sp_gerenciar_aluno" 05_universidade_procedure.sql
+          grep -q "CREATE PROCEDURE sp_gerenciar_produto" 06_ecommerce_procedure.sql
+      - name: Index plans, procedures and first delivery tested against MySQL 8.4
+        working-directory: SQL/DIO/IndicesProcedures/melhorando-repos
+        env:
+          MYSQL_PORT: "53308"
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest

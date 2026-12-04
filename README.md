@@ -321,6 +321,13 @@ employer-specific system names, topology and deployment details.
       <b>Streaming Clone</b> — Animated Landing &amp; Login, Reduced Motion &amp; Auditor
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/IndicesProcedures/"><img src="docs/capas/62-indices-procedures.png" width="100%" alt="Índices e Procedures" /></a><br/>
+      <b>Indexes &amp; Procedures</b> — MySQL, EXPLAIN-Verified BTREE Indexes, CASE/IF Procedures &amp; pytest
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -712,6 +719,15 @@ employer-specific system names, topology and deployment details.
   parts, client authorization before execution, status transitions and parts stock, plus 3 views,
   CTE/window-function queries, EXPLAIN-verified indexes and 61 pytest tests against a real MySQL with 100%
   coverage and a rule-coverage gate. See its [README](SQL/DIO/OficinaLogico/README.md).
+- [`DIO/IndicesProcedures`](SQL/DIO/IndicesProcedures/) — DIO indexes and procedures challenge: the classic
+  COMPANY schema with fictional data, 3 queries (largest department, departments by city, employees by
+  department) and 2 justified BTREE indexes (a composite covering `employee (dno, fname, lname)` that replaces
+  the FK index, and `dept_locations (dlocation)`), plus university and e-commerce procedures whose control
+  variable picks select/update/delete/insert via CASE/IF. `melhorando-repos/` on MySQL 8.4 checks the
+  EXPLAIN / EXPLAIN ANALYZE plans before and after the indexes, InnoDB's HASH-to-BTREE behavior and that no
+  index is redundant, hardens the procedures with SIGNAL validation, transactional rollback and OUT row
+  counts, and runs 64 pytest tests with 100% coverage and an index/procedure-action coverage gate. See its
+  [README](SQL/DIO/IndicesProcedures/README.md).
 
 ### Other coursework
 
@@ -956,6 +972,7 @@ Each project has its own requirements and run instructions:
   - SQL DIO Oficina (`SQL/DIO/OficinaConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
   - SQL DIO E-commerce lógico (`SQL/DIO/EcommerceLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53306)
   - SQL DIO Oficina lógica (`SQL/DIO/OficinaLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53307, override with `MYSQL_PORT`)
+  - SQL DIO Índices e procedures (`SQL/DIO/IndicesProcedures/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53308, override with `MYSQL_PORT`)
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
