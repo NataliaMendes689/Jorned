@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Ecoa: salas de voz, vídeo e texto para a sua turma conversar todo dia.">
+  <title>Ecoa — seu lugar para conversar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="menu.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho__barra">
+      <a href="#" class="logo"><img src="img/logo.svg" alt="Ecoa, página inicial" width="124" height="36"></a>
+      <nav class="menu" aria-label="Principal">
+        <button type="button" class="menu__botao" aria-expanded="false" aria-controls="menu-painel">
+          <span class="menu__icone" aria-hidden="true"></span>
+          <span class="sr-only">Menu</span>
+        </button>
+        <div class="menu__painel" id="menu-painel">
+          <ul class="menu__lista">
+            <li><a href="#">Baixar</a></li>
+            <li><a href="#">Ecoa Plus</a></li>
+            <li><a href="#">Segurança</a></li>
+            <li><a href="#">Suporte</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+          <a href="#" class="botao botao--claro">Entrar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__conteudo">
+        <div class="hero__texto">
+          <h1 id="hero-titulo">Imagine um lugar para a sua turma</h1>
+          <p>Um clube de leitura, um grupo de estudos, um time de jogo ou só a galera de sempre. A Ecoa junta voz, vídeo e texto para vocês conversarem todo dia e marcarem de se ver com mais frequência.</p>
+          <div class="hero__acoes">
+            <a href="#" class="botao botao--claro">Baixar para Windows</a>
+            <a href="#" class="botao botao--escuro">Abrir a Ecoa no navegador</a>
+          </div>
+        </div>
+        <picture class="hero__imagem">
+          <source media="(prefers-color-scheme: dark)" srcset="img/hero-escuro.svg">
+          <source media="(width < 40em)" srcset="img/hero-estreito.svg">
+          <img src="img/hero.svg" alt="" width="600" height="360">
+        </picture>
+      </div>
+    </section>
+
+    <section class="destaque" aria-labelledby="convite-titulo">
+      <div class="destaque__conteudo">
+        <img src="img/convite.svg" alt="" width="480" height="360" loading="lazy">
+        <div class="destaque__texto">
+          <h2 id="convite-titulo">Crie uma sala só para convidados</h2>
+          <p>As salas da Ecoa são organizadas em canais por assunto, onde vocês podem colaborar, compartilhar e simplesmente contar como foi o dia sem lotar o grupo da família.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="destaque destaque--alternado" aria-labelledby="voz-titulo">
+      <div class="destaque__conteudo">
+        <img src="img/voz.svg" alt="" width="480" height="360" loading="lazy">
+        <div class="destaque__texto">
+          <h2 id="voz-titulo">É só chegar quando estiver livre</h2>
+          <p>Entre num canal de voz quando tiver tempo. Quem está na sala vê que você chegou e pode puxar conversa na hora, sem precisar ligar para ninguém.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="destaque" aria-labelledby="comunidade-titulo">
+      <div class="destaque__conteudo">
+        <img src="img/comunidade.svg" alt="" width="480" height="360" loading="lazy">
+        <div class="destaque__texto">
+          <h2 id="comunidade-titulo">Do grupinho a uma grande comunidade</h2>
+          <p>Ferramentas de moderação e cargos personalizados ajudam a organizar quem entra, quem modera e quem acessa cada canal, seja uma sala de cinco ou de cinco mil pessoas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="destaque destaque--alternado" aria-labelledby="video-titulo">
+      <div class="destaque__conteudo">
+        <img src="img/video.svg" alt="" width="480" height="360" loading="lazy">
+        <div class="destaque__texto">
+          <h2 id="video-titulo">Mostre a tela, não só a cara</h2>
+          <p>Transmita a tela para a sala, compartilhe o progresso do trabalho em grupo ou assista junto com a turma, com áudio de baixa latência.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chamada" aria-labelledby="chamada-titulo">
+      <h2 id="chamada-titulo">Pronto para começar sua jornada?</h2>
+      <a href="#" class="botao botao--destaque">Baixar para Windows</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <p class="rodape__lema">Converse do seu jeito</p>
+        <p>Português, Brasil</p>
+      </div>
+      <nav class="rodape__coluna" aria-labelledby="rodape-produto">
+        <h2 id="rodape-produto">Produto</h2>
+        <ul><li><a href="#">Baixar</a></li><li><a href="#">Ecoa Plus</a></li><li><a href="#">Status</a></li></ul>
+      </nav>
+      <nav class="rodape__coluna" aria-labelledby="rodape-empresa">
+        <h2 id="rodape-empresa">Empresa</h2>
+        <ul><li><a href="#">Sobre</a></li><li><a href="#">Vagas</a></li><li><a href="#">Marca</a></li></ul>
+      </nav>
+      <nav class="rodape__coluna" aria-labelledby="rodape-recursos">
+        <h2 id="rodape-recursos">Recursos</h2>
+        <ul><li><a href="#">Suporte</a></li><li><a href="#">Segurança</a></li><li><a href="#">Blog</a></li></ul>
+      </nav>
+      <nav class="rodape__coluna" aria-labelledby="rodape-politicas">
+        <h2 id="rodape-politicas">Políticas</h2>
+        <ul><li><a href="#">Termos</a></li><li><a href="#">Privacidade</a></li><li><a href="#">Diretrizes</a></li></ul>
+      </nav>
+    </div>
+    <div class="rodape__base">
+      <img src="img/logo.svg" alt="Ecoa" width="124" height="36">
+      <a href="#" class="botao botao--destaque">Cadastre-se</a>
+    </div>
+  </footer>
+</body>
+</html>

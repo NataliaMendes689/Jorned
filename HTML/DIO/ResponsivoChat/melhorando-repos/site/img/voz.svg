@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="t">
+  <title id="t">Canal de voz aberto com três pessoas e ondas de som</title>
+  <rect x="40" y="40" width="400" height="280" rx="28" fill="#145a60"/>
+  <rect x="70" y="70" width="160" height="16" rx="8" fill="#7fd1c7"/>
+  <circle cx="130" cy="180" r="44" fill="#ffd166"/><circle cx="240" cy="180" r="44" fill="#ff7a59"/><circle cx="350" cy="180" r="44" fill="#b8a6ff"/>
+  <circle cx="240" cy="180" r="56" fill="none" stroke="#7fd1c7" stroke-width="6"/>
+  <path d="M110 270h40M200 270h80M320 270h60" stroke="#fff8ef" stroke-width="10" stroke-linecap="round"/>
+</svg>

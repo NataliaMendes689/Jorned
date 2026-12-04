@@ -1,0 +1,14 @@
+{
+  "name": "html-dio-responsivo-chat-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing responsiva de uma plataforma fictícia de chat: mobile-first, tipografia fluida com clamp(), container queries, menu disclosure acessível, temas claro/escuro e auditor de CSS/HTML testado com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-include=site/*.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}

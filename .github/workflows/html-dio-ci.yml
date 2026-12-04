@@ -56,3 +56,9 @@ jobs:
       - name: Audit YoutubeGrid pages and stylesheets
         working-directory: HTML/DIO/YoutubeGrid/melhorando-repos
         run: npm run audit
+      - name: Run ResponsivoChat node:test suite with coverage
+        working-directory: HTML/DIO/ResponsivoChat/melhorando-repos
+        run: npm test
+      - name: Audit ResponsivoChat pages and stylesheets
+        working-directory: HTML/DIO/ResponsivoChat/melhorando-repos
+        run: npm run audit
