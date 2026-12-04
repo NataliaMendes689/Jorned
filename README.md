@@ -341,6 +341,13 @@ employer-specific system names, topology and deployment details.
       <b>Digital Gym</b> — Spring Data JPA, DTOs, N+1-Free Queries &amp; Flyway
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/TransacoesBackup/"><img src="docs/capas/67-transacoes-backup.png" width="100%" alt="Transações e Backup" /></a><br/>
+      <b>Transactions &amp; Backup</b> — Savepoints, Row Locks, mysqldump &amp; Restore Round Trip
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -763,6 +770,15 @@ employer-specific system names, topology and deployment details.
   connects as each user to prove allowed SELECTs and 1142 denials, tests every trigger branch and runs 55
   pytest tests with 100% coverage and a view/grant/role/trigger coverage gate. See its
   [README](SQL/DIO/ViewsTriggers/README.md).
+- [`DIO/TransacoesBackup`](SQL/DIO/TransacoesBackup/) — DIO transactions, backup and recovery challenge on a
+  fictional MySQL e-commerce: a manual transaction (autocommit off, `SELECT ... FOR UPDATE`, COMMIT and
+  ROLLBACK), a stored procedure with an EXIT HANDLER doing full ROLLBACK or ROLLBACK TO SAVEPOINT, and mysqldump
+  backups of two databases with routines, triggers and events committed alongside bash backup/restore scripts.
+  `melhorando-repos/` on MySQL 8.4 adds RESIGNAL-ing procedures, per-item savepoints, an event-driven order
+  expiry and ordered locking; with two sessions it proves atomicity, that FOR UPDATE prevents overselling, lost
+  updates without locks, deadlock victim rollback and deadlock-free opposite transfers; it round-trips backup →
+  DROP → restore compared with CHECKSUM TABLE and runs 41 pytest tests with 100% coverage and a
+  procedure/trigger/event coverage gate. See its [README](SQL/DIO/TransacoesBackup/README.md).
 
 ### Other coursework
 
@@ -1014,6 +1030,7 @@ Each project has its own requirements and run instructions:
   - SQL DIO Oficina lógica (`SQL/DIO/OficinaLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53307, override with `MYSQL_PORT`)
   - SQL DIO Índices e procedures (`SQL/DIO/IndicesProcedures/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53308, override with `MYSQL_PORT`)
   - SQL DIO Views e gatilhos (`SQL/DIO/ViewsTriggers/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53309, override with `MYSQL_PORT`)
+  - SQL DIO Transações e backup (`SQL/DIO/TransacoesBackup/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53310, override with `MYSQL_PORT`; backup tests use `mysqldump` from PATH or from the compose container)
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
