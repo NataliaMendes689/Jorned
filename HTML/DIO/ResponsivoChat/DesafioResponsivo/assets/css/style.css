@@ -1,0 +1,306 @@
+/* Mobile-first: estilos base para celular, ampliados por media queries de min-width. */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #23272a;
+  background: #fff8ef;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+img {
+  height: auto;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.8em 1.6em;
+  border-radius: 2em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.botao--claro {
+  background: #ffffff;
+  color: #0c3b40;
+}
+
+.botao--escuro {
+  background: #23272a;
+  color: #ffffff;
+}
+
+.botao--destaque {
+  background: #ff7a59;
+  color: #0c3b40;
+}
+
+/* Cabeçalho e menu hambúrguer (checkbox) */
+.cabecalho {
+  background: #0c3b40;
+  position: relative;
+}
+
+.cabecalho__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em 0;
+}
+
+.logo img {
+  width: 7em;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.hamburguer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburguer span {
+  width: 28px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 1.5em 5%;
+  background: #145a60;
+}
+
+.menu ul {
+  list-style: none;
+  margin-bottom: 1em;
+}
+
+.menu li a {
+  display: block;
+  padding: 0.5em 0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.menu-toggle:checked ~ .menu {
+  display: block;
+}
+
+/* Hero */
+.hero {
+  background: #0c3b40;
+  color: #ffffff;
+  padding: 3em 0 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin-bottom: 0.6em;
+}
+
+.hero p {
+  margin-bottom: 1.5em;
+}
+
+.hero__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  align-items: center;
+}
+
+.hero__imagem {
+  margin: 2em auto 0;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Seções alternadas */
+.destaque {
+  padding: 4em 0;
+}
+
+.destaque--alternado {
+  background: #ffffff;
+}
+
+.destaque__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.destaque img {
+  width: 100%;
+}
+
+.destaque h2 {
+  font-size: 1.75em;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  color: #0c3b40;
+}
+
+.chamada {
+  padding: 4em 0;
+  text-align: center;
+}
+
+.chamada h2 {
+  font-size: 1.75em;
+  margin-bottom: 1em;
+  color: #0c3b40;
+}
+
+/* Rodapé */
+.rodape {
+  background: #23272a;
+  color: #ffffff;
+  padding: 3em 0 2em;
+}
+
+.rodape__grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+}
+
+.rodape__marca {
+  grid-column: 1 / -1;
+}
+
+.rodape h4 {
+  font-size: 1.75em;
+  line-height: 1.2;
+  color: #ff7a59;
+  text-transform: uppercase;
+}
+
+.rodape h5 {
+  color: #7fd1c7;
+  margin-bottom: 0.5em;
+}
+
+.rodape ul {
+  list-style: none;
+}
+
+.rodape__base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2em;
+  padding-top: 2em;
+  border-top: 1px solid #7fd1c7;
+}
+
+.rodape__base img {
+  width: 7em;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .hero__acoes {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .destaque__conteudo {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .destaque__conteudo > * {
+    flex: 1;
+  }
+
+  .destaque--alternado .destaque__conteudo {
+    flex-direction: row-reverse;
+  }
+
+  .rodape__grade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Desktop: menu horizontal e hero em duas colunas */
+@media (min-width: 1024px) {
+  .hamburguer {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: 2em;
+    padding: 0;
+    background: none;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 2em;
+    margin: 0;
+  }
+
+  .hero {
+    padding: 5em 0;
+    text-align: left;
+  }
+
+  .hero__conteudo {
+    display: flex;
+    align-items: center;
+    gap: 3em;
+  }
+
+  .hero__texto {
+    flex: 1;
+  }
+
+  .hero h1 {
+    font-size: 2.75em;
+  }
+
+  .hero__acoes {
+    justify-content: flex-start;
+  }
+
+  .hero__imagem {
+    flex: 1;
+    margin: 0;
+  }
+
+  .destaque h2,
+  .chamada h2 {
+    font-size: 2.5em;
+  }
+
+  .rodape__grade {
+    grid-template-columns: 2fr repeat(4, 1fr);
+  }
+
+  .rodape__marca {
+    grid-column: auto;
+  }
+}
