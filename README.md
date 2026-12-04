@@ -316,7 +316,10 @@ employer-specific system names, topology and deployment details.
       <a href="TypeScript/DIO/ChampionsApi/"><img src="docs/capas/61-champions-api.png" width="100%" alt="Champions API" /></a><br/>
       <b>Champions API</b> — Layered Express, zod, RFC 9457 &amp; Vitest
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/StreamingClone/"><img src="docs/capas/63-streaming-clone.png" width="100%" alt="Clone de Streaming" /></a><br/>
+      <b>Streaming Clone</b> — Animated Landing &amp; Login, Reduced Motion &amp; Auditor
+    </td>
   </tr>
 </table>
 
@@ -392,7 +395,12 @@ employer-specific system names, topology and deployment details.
   `melhorando-repos/` with fluid `clamp()` typography, container queries, an accessible disclosure menu with
   focus trap and Esc, picture art direction, light/dark themes with WCAG contrast tests,
   `prefers-reduced-motion` and 43 `node:test` tests at 100% coverage, including a new `responsive` audit
-  rule; the expert's Figma link provided by DIO is broken).
+  rule; the expert's Figma link provided by DIO is broken) and [`StreamingClone`](HTML/DIO/StreamingClone/README.md)
+  (DIO CSS challenge cloning the expert's HBO Max landing and sign-in pages with their CSS animations, using
+  the original fictional "Vesper" streaming brand and SVG art + rewrite in `melhorando-repos/` with
+  animations guarded by `prefers-reduced-motion`, focus states matching hover, accessible form validation,
+  the chosen plan saved in `localStorage` and `node:test` tests at 100% coverage, including new animation
+  audit rules).
 
 ### `Java`
 
@@ -933,6 +941,9 @@ Each project has its own requirements and run instructions:
 - **HTML DIO `ResponsivoChat`:** open `HTML/DIO/ResponsivoChat/DesafioResponsivo/index.html`, or run
   `npm test` and `npm run audit` in `HTML/DIO/ResponsivoChat/melhorando-repos`
   ([`HTML/DIO/ResponsivoChat/README.md`](HTML/DIO/ResponsivoChat/README.md)).
+- **HTML DIO `StreamingClone`:** open `HTML/DIO/StreamingClone/DesafioStreaming/index.html`, or run
+  `npm test` and `npm run audit` in `HTML/DIO/StreamingClone/melhorando-repos`
+  ([`HTML/DIO/StreamingClone/README.md`](HTML/DIO/StreamingClone/README.md)).
 - **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version

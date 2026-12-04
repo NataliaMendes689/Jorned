@@ -62,3 +62,9 @@ jobs:
       - name: Audit ResponsivoChat pages and stylesheets
         working-directory: HTML/DIO/ResponsivoChat/melhorando-repos
         run: npm run audit
+      - name: Run StreamingClone node:test suite with coverage
+        working-directory: HTML/DIO/StreamingClone/melhorando-repos
+        run: npm test
+      - name: Audit StreamingClone pages and stylesheets
+        working-directory: HTML/DIO/StreamingClone/melhorando-repos
+        run: npm run audit
