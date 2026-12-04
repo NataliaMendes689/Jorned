@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t">
+  <title id="t">Pessoas conectadas ao redor de um planeta</title>
+  <ellipse cx="480" cy="230" rx="400" ry="150" fill="none" stroke="#7fd1c7" stroke-width="4" stroke-dasharray="12 12"/>
+  <circle cx="480" cy="230" r="120" fill="#0c3b40"/>
+  <path d="M390 170q50 30 40 80t60 40M520 130q-20 50 30 70t40 60" fill="none" stroke="#7fd1c7" stroke-width="10" stroke-linecap="round"/>
+  <line x1="480" y1="230" x2="480" y2="60" stroke="#ff9f85" stroke-width="3"/>
+  <line x1="480" y1="230" x2="700" y2="120" stroke="#ff9f85" stroke-width="3"/>
+  <line x1="480" y1="230" x2="790" y2="260" stroke="#ff9f85" stroke-width="3"/>
+  <line x1="480" y1="230" x2="640" y2="370" stroke="#ff9f85" stroke-width="3"/>
+  <line x1="480" y1="230" x2="320" y2="370" stroke="#ff9f85" stroke-width="3"/>
+  <line x1="480" y1="230" x2="170" y2="260" stroke="#ff9f85" stroke-width="3"/>
+  <line x1="480" y1="230" x2="260" y2="120" stroke="#ff9f85" stroke-width="3"/>
+  <circle cx="480" cy="60" r="30" fill="#ff7a59"/><circle cx="480" cy="54" r="10" fill="#0c3b40"/><rect x="466" y="66" width="28" height="12" rx="6" fill="#0c3b40"/>
+  <circle cx="700" cy="120" r="30" fill="#ffd166"/><circle cx="700" cy="114" r="10" fill="#0c3b40"/><rect x="686" y="126" width="28" height="12" rx="6" fill="#0c3b40"/>
+  <circle cx="790" cy="260" r="30" fill="#7fd1c7"/><circle cx="790" cy="254" r="10" fill="#0c3b40"/><rect x="776" y="266" width="28" height="12" rx="6" fill="#0c3b40"/>
+  <circle cx="640" cy="370" r="30" fill="#b8a6ff"/><circle cx="640" cy="364" r="10" fill="#0c3b40"/><rect x="626" y="376" width="28" height="12" rx="6" fill="#0c3b40"/>
+  <circle cx="320" cy="370" r="30" fill="#ff7a59"/><circle cx="320" cy="364" r="10" fill="#0c3b40"/><rect x="306" y="376" width="28" height="12" rx="6" fill="#0c3b40"/>
+  <circle cx="170" cy="260" r="30" fill="#ffd166"/><circle cx="170" cy="254" r="10" fill="#0c3b40"/><rect x="156" y="266" width="28" height="12" rx="6" fill="#0c3b40"/>
+  <circle cx="260" cy="120" r="30" fill="#7fd1c7"/><circle cx="260" cy="114" r="10" fill="#0c3b40"/><rect x="246" y="126" width="28" height="12" rx="6" fill="#0c3b40"/>
+</svg>

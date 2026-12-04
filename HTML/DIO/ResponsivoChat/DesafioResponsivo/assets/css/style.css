@@ -4,7 +4,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: #23272a;
-  background: #fff8ef;
+  background: #ffffff;
 }
 
 .container {
@@ -25,6 +25,16 @@ img {
   text-align: center;
 }
 
+.botao--pequeno {
+  padding: 0.5em 1.2em;
+  font-size: 0.875em;
+}
+
+.botao--grande {
+  padding: 1em 2.2em;
+  font-size: 1.125em;
+}
+
 .botao--claro {
   background: #ffffff;
   color: #0c3b40;
@@ -40,17 +50,20 @@ img {
   color: #0c3b40;
 }
 
-/* Cabeçalho e menu hambúrguer (checkbox) */
+/* Cabeçalho: logo, links ao centro e "Entrar"; no celular os links viram menu lateral (checkbox). */
 .cabecalho {
   background: #0c3b40;
-  position: relative;
 }
 
 .cabecalho__barra {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1em;
   padding: 1em 0;
+}
+
+.logo {
+  margin-right: auto;
 }
 
 .logo img {
@@ -62,6 +75,8 @@ img {
 }
 
 .hamburguer {
+  position: relative;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -77,23 +92,24 @@ img {
 
 .menu {
   display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
+  position: fixed;
+  top: 0;
   right: 0;
-  z-index: 10;
-  padding: 1.5em 5%;
+  bottom: 0;
+  z-index: 20;
+  width: 80%;
+  max-width: 320px;
+  padding: 5em 2em 2em;
   background: #145a60;
 }
 
 .menu ul {
   list-style: none;
-  margin-bottom: 1em;
 }
 
 .menu li a {
   display: block;
-  padding: 0.5em 0;
+  padding: 0.6em 0;
   color: #ffffff;
   font-weight: 600;
 }
@@ -102,17 +118,33 @@ img {
   display: block;
 }
 
-/* Hero */
+.menu-toggle:checked ~ .hamburguer span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle:checked ~ .hamburguer span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle:checked ~ .hamburguer span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Hero: texto centralizado e ilustração ampla na base */
 .hero {
   background: #0c3b40;
   color: #ffffff;
-  padding: 3em 0 0;
+  padding-top: 3em;
   text-align: center;
+}
+
+.hero__texto {
+  max-width: 800px;
 }
 
 .hero h1 {
   font-size: 2em;
-  line-height: 1.2;
+  line-height: 1.15;
   text-transform: uppercase;
   margin-bottom: 0.6em;
 }
@@ -129,9 +161,9 @@ img {
 }
 
 .hero__imagem {
-  margin: 2em auto 0;
+  display: block;
   width: 100%;
-  max-width: 600px;
+  margin-top: 2em;
 }
 
 /* Seções alternadas */
@@ -140,7 +172,7 @@ img {
 }
 
 .destaque--alternado {
-  background: #ffffff;
+  background: #f3efe8;
 }
 
 .destaque__conteudo {
@@ -154,21 +186,41 @@ img {
 }
 
 .destaque h2 {
-  font-size: 1.75em;
+  font-size: 1.6em;
   line-height: 1.2;
   margin-bottom: 0.5em;
   color: #0c3b40;
 }
 
-.chamada {
+/* Seção final centralizada */
+.alcance {
+  background: #f3efe8;
   padding: 4em 0;
   text-align: center;
 }
 
-.chamada h2 {
+.alcance h2 {
   font-size: 1.75em;
-  margin-bottom: 1em;
+  line-height: 1.2;
+  text-transform: uppercase;
   color: #0c3b40;
+  margin-bottom: 0.5em;
+}
+
+.alcance p {
+  max-width: 640px;
+  margin: 0 auto 2em;
+}
+
+.alcance img {
+  width: 100%;
+  max-width: 900px;
+}
+
+.alcance h3 {
+  font-size: 1.5em;
+  color: #0c3b40;
+  margin: 1.5em 0 1em;
 }
 
 /* Rodapé */
@@ -204,13 +256,30 @@ img {
   list-style: none;
 }
 
+.rodape__redes {
+  display: flex;
+  gap: 0.75em;
+  margin-top: 1em;
+}
+
+.rodape__redes a {
+  display: block;
+  width: 2.25em;
+  line-height: 2.25em;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #23272a;
+  font-weight: 700;
+  text-align: center;
+}
+
 .rodape__base {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 2em;
   padding-top: 2em;
-  border-top: 1px solid #7fd1c7;
+  border-top: 1px solid #ff7a59;
 }
 
 .rodape__base img {
@@ -219,6 +288,10 @@ img {
 
 /* Tablet */
 @media (min-width: 768px) {
+  .hero h1 {
+    font-size: 2.5em;
+  }
+
   .hero__acoes {
     flex-direction: row;
     justify-content: center;
@@ -229,8 +302,13 @@ img {
     align-items: center;
   }
 
-  .destaque__conteudo > * {
-    flex: 1;
+  .destaque__conteudo img {
+    flex: 3 1 0;
+    min-width: 0;
+  }
+
+  .destaque__texto {
+    flex: 2 1 0;
   }
 
   .destaque--alternado .destaque__conteudo {
@@ -242,58 +320,54 @@ img {
   }
 }
 
-/* Desktop: menu horizontal e hero em duas colunas */
+/* Desktop: links no centro do cabeçalho e títulos maiores */
 @media (min-width: 1024px) {
   .hamburguer {
     display: none;
   }
 
+  .logo {
+    margin-right: 0;
+  }
+
   .menu {
     display: flex;
+    flex: 1;
+    justify-content: center;
     position: static;
-    align-items: center;
-    gap: 2em;
+    width: auto;
+    max-width: none;
     padding: 0;
     background: none;
   }
 
   .menu ul {
     display: flex;
-    gap: 2em;
-    margin: 0;
+    gap: 1.75em;
   }
 
   .hero {
-    padding: 5em 0;
-    text-align: left;
-  }
-
-  .hero__conteudo {
-    display: flex;
-    align-items: center;
-    gap: 3em;
-  }
-
-  .hero__texto {
-    flex: 1;
+    padding-top: 5em;
   }
 
   .hero h1 {
-    font-size: 2.75em;
+    font-size: 3.5em;
   }
 
-  .hero__acoes {
-    justify-content: flex-start;
+  .destaque {
+    padding: 6em 0;
   }
 
-  .hero__imagem {
-    flex: 1;
-    margin: 0;
-  }
-
-  .destaque h2,
-  .chamada h2 {
+  .destaque h2 {
     font-size: 2.5em;
+  }
+
+  .alcance h2 {
+    font-size: 3em;
+  }
+
+  .alcance h3 {
+    font-size: 2em;
   }
 
   .rodape__grade {

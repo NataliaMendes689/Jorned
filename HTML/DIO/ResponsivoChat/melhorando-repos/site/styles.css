@@ -1,12 +1,12 @@
 /*
- * Ecoa: landing mobile-first.
+ * Ecoa: landing mobile-first que reproduz a estrutura de uma landing de plataforma de chat.
  * Breakpoints em em (respeitam o zoom de texto), tipografia fluida com clamp(),
  * seções e rodapé reorganizados por container query, temas claro e escuro por tokens.
  */
 :root {
   color-scheme: light dark;
-  --bg: #fff8ef;
-  --superficie: #ffffff;
+  --bg: #fffaf3;
+  --superficie: #f1ebe1;
   --texto: #1f2a2c;
   --texto-suave: #4a5a5c;
   --titulo: #0c3b40;
@@ -136,7 +136,7 @@ ul {
   color: var(--sobre-destaque);
 }
 
-/* Cabeçalho: menu disclosure no celular, barra horizontal a partir de 64em. */
+/* Cabeçalho: logo, links ao centro e "Entrar"; no celular os links viram menu lateral. */
 .cabecalho {
   position: relative;
   background: var(--hero);
@@ -144,19 +144,37 @@ ul {
 }
 
 .cabecalho__barra {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "logo entrar menu";
   align-items: center;
-  justify-content: space-between;
+  gap: 1rem;
   max-width: var(--largura-max);
   margin-inline: auto;
   padding: 1rem var(--margem);
+}
+
+.logo {
+  grid-area: logo;
 }
 
 .logo img {
   width: 7.75rem;
 }
 
+.menu {
+  grid-area: menu;
+}
+
+.cabecalho__entrar {
+  grid-area: entrar;
+  padding: 0.5em 1.2em;
+  font-size: 0.875rem;
+}
+
 .menu__botao {
+  position: relative;
+  z-index: 30;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -212,19 +230,21 @@ ul {
 }
 
 .menu__painel {
-  position: absolute;
-  inset: 100% 0 auto;
-  z-index: 10;
-  padding: 1.5rem var(--margem);
+  padding-block: 1rem;
+}
+
+.js .menu__painel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 20;
+  width: min(20rem, 85%);
+  padding: 5rem 2rem 2rem;
+  overflow-y: auto;
   background: var(--painel);
 }
 
 .js .menu__painel:not([data-aberto]) {
   display: none;
-}
-
-.menu__lista {
-  margin-bottom: 1rem;
 }
 
 .menu__lista a {
@@ -234,69 +254,50 @@ ul {
   text-decoration: none;
 }
 
-/* Hero */
+/* Hero: texto centralizado em fundo escuro, ilustração ampla na base. */
 .hero {
   background: var(--hero);
   color: var(--sobre-hero);
-  padding-block: var(--espaco-secao) 0;
+  padding-block-start: var(--espaco-secao);
+  text-align: center;
   container: hero / inline-size;
 }
 
 .hero__texto {
-  padding-block-end: 2rem;
-}
-
-.hero__conteudo {
-  display: grid;
-  gap: 2rem;
-  max-width: var(--largura-max);
+  max-width: 52rem;
   margin-inline: auto;
   padding-inline: var(--margem);
-  text-align: center;
 }
 
 .hero h1 {
   font-size: var(--fonte-h1);
-  line-height: 1.15;
+  line-height: 1.1;
   text-transform: uppercase;
   text-wrap: balance;
-  margin-bottom: 0.6em;
+  margin-bottom: 0.5em;
 }
 
 .hero p {
-  max-width: 40em;
+  max-width: 44em;
   margin: 0 auto 1.5em;
 }
 
 .hero__acoes {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: 1rem;
 }
 
 .hero__imagem img {
   width: 100%;
-  margin-inline: auto;
+  margin-block-start: 2rem;
 }
 
-@container hero (width >= 60rem) {
-  .hero__conteudo {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    text-align: start;
-  }
-
-  .hero p {
-    margin-inline: 0;
-  }
-
+@container hero (width >= 40rem) {
   .hero__acoes {
-    justify-content: flex-start;
-  }
-
-  .hero__imagem {
-    align-self: end;
+    flex-direction: row;
+    justify-content: center;
   }
 }
 
@@ -319,7 +320,7 @@ ul {
 }
 
 .destaque h2,
-.chamada h2 {
+.alcance h2 {
   font-size: var(--fonte-h2);
   line-height: 1.2;
   text-wrap: balance;
@@ -334,9 +335,13 @@ ul {
 
 @container destaque (width >= 44rem) {
   .destaque__conteudo {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 3fr 2fr;
     align-items: center;
     gap: clamp(2rem, 6cqi, 5rem);
+  }
+
+  .destaque--alternado .destaque__conteudo {
+    grid-template-columns: 2fr 3fr;
   }
 
   .destaque--alternado .destaque__conteudo img {
@@ -345,9 +350,39 @@ ul {
   }
 }
 
-.chamada {
+/* Seção final centralizada: confiabilidade, alcance e chamada para baixar. */
+.alcance {
   padding: var(--espaco-secao) var(--margem);
+  background: var(--superficie);
   text-align: center;
+}
+
+.alcance h2 {
+  text-transform: uppercase;
+}
+
+.alcance p {
+  max-width: 40em;
+  margin: 0 auto 2rem;
+  color: var(--texto-suave);
+}
+
+.alcance img {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.alcance h3 {
+  font-size: calc(var(--fonte-h2) * 0.75);
+  line-height: 1.2;
+  color: var(--titulo);
+  margin: 2rem 0 1.5rem;
+}
+
+.botao--grande {
+  padding: 1em 2.2em;
+  font-size: 1.125rem;
 }
 
 /* Rodapé: colunas reorganizadas pela largura do próprio rodapé. */
@@ -380,6 +415,24 @@ ul {
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--rodape-lema);
+}
+
+.rodape__redes {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.rodape__redes a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--botao-claro);
+  color: var(--sobre-botao-claro);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .rodape h2 {
@@ -424,18 +477,24 @@ ul {
   }
 }
 
-/* Desktop: o menu vira barra horizontal e o botão some. */
+/* Desktop: links no centro do cabeçalho e o botão some. */
 @media (width >= 64em) {
+  .cabecalho__barra {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo menu entrar";
+  }
+
   .menu__botao {
     display: none;
   }
 
   .menu__painel,
+  .js .menu__painel,
   .js .menu__painel:not([data-aberto]) {
     position: static;
     display: flex;
-    align-items: center;
-    gap: 2rem;
+    justify-content: center;
+    width: auto;
     padding: 0;
     background: none;
   }
@@ -443,7 +502,6 @@ ul {
   .menu__lista {
     display: flex;
     gap: clamp(1rem, 2vw, 2.25rem);
-    margin: 0;
   }
 }
 
