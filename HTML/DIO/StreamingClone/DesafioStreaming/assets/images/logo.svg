@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48" role="img" aria-label="Vesper">
+<defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs>
+<circle cx="22" cy="24" r="18" fill="url(#l)"/><circle cx="30" cy="18" r="15" fill="#0a1022"/>
+<path d="M34 30l3 -7 3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5z" fill="#38d1c0" transform="translate(-2 -8) scale(.8)"/>
+<text x="52" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#f6f1e7">vesper</text>
+</svg>
