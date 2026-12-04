@@ -311,6 +311,13 @@ employer-specific system names, topology and deployment details.
       <b>Responsive Chat Landing</b> — Mobile-First, clamp(), Accessible Menu &amp; Auditor
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/ChampionsApi/"><img src="docs/capas/61-champions-api.png" width="100%" alt="Champions API" /></a><br/>
+      <b>Champions API</b> — Layered Express, zod, RFC 9457 &amp; Vitest
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -531,6 +538,12 @@ employer-specific system names, topology and deployment details.
   car number, a team with drivers cannot be deleted), RFC 9457 problem details, an injectable repository,
   OpenAPI 3 via `@fastify/swagger` and 25 Vitest tests with `fastify.inject` at 100% coverage. All teams and
   drivers are fictional. See its [README](TypeScript/DIO/Formula1Api/README.md).
+- [`DIO/ChampionsApi`](TypeScript/DIO/ChampionsApi/) — DIO Node.js + Express layered API challenge (first
+  delivery faithful to the expert project: routes, controllers, services and repositories under `/api`,
+  player CRUD, clubs read from JSON, CORS and a 9-check smoke test) + `melhorando-repos/` with zod validation,
+  RFC 9457 errors, filters by club, position and nationality, pagination, club create/delete with integrity
+  rules, atomic JSON persistence and 43 Vitest tests at 100% coverage. All clubs and players are fictional.
+  See its [README](TypeScript/DIO/ChampionsApi/README.md).
 
 ### `Python`
 
@@ -891,6 +904,9 @@ Each project has its own requirements and run instructions:
 - **TypeScript DIO `Formula1Api`:** run `npm ci` and `npm test` inside
   `TypeScript/DIO/Formula1Api/DesafioFormula1`, or `npm ci`, `npm test` and `npm run build` inside
   `TypeScript/DIO/Formula1Api/melhorando-repos` ([`TypeScript/DIO/Formula1Api/README.md`](TypeScript/DIO/Formula1Api/README.md)).
+- **TypeScript DIO `ChampionsApi`:** run `npm install` and `npm run start:dev` (or `npm test`) inside
+  `TypeScript/DIO/ChampionsApi/DesafioChampionsApi`, or `npm ci`, `npm run lint`, `npm test` and `npm run build`
+  inside `TypeScript/DIO/ChampionsApi/melhorando-repos` ([`TypeScript/DIO/ChampionsApi/README.md`](TypeScript/DIO/ChampionsApi/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`
