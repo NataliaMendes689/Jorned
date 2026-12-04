@@ -326,7 +326,10 @@ employer-specific system names, topology and deployment details.
       <a href="SQL/DIO/IndicesProcedures/"><img src="docs/capas/62-indices-procedures.png" width="100%" alt="Índices e Procedures" /></a><br/>
       <b>Indexes &amp; Procedures</b> — MySQL, EXPLAIN-Verified BTREE Indexes, CASE/IF Procedures &amp; pytest
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/ViewsTriggers/"><img src="docs/capas/64-views-triggers.png" width="100%" alt="Views e Gatilhos" /></a><br/>
+      <b>Views &amp; Triggers</b> — MySQL Views, Role Grants, Archive &amp; Salary Triggers
+    </td>
   </tr>
 </table>
 
@@ -728,6 +731,15 @@ employer-specific system names, topology and deployment details.
   index is redundant, hardens the procedures with SIGNAL validation, transactional rollback and OUT row
   counts, and runs 64 pytest tests with 100% coverage and an index/procedure-action coverage gate. See its
   [README](SQL/DIO/IndicesProcedures/README.md).
+- [`DIO/ViewsTriggers`](SQL/DIO/ViewsTriggers/) — DIO views and triggers challenge: 5 views over the classic
+  COMPANY schema with fictional data (employees per department and location, departments and managers, projects
+  ranked by headcount, projects with departments and managers, employees with dependents and whether they
+  manage) with per-account grants (`gerente` vs `employee`), plus e-commerce BEFORE DELETE (deleted-account
+  archive) and BEFORE INSERT/UPDATE (base salary defaults, validation and history) triggers. `melhorando-repos/`
+  on MySQL 8.4 uses SQL SECURITY DEFINER views, roles (CREATE ROLE) and a WITH CHECK OPTION updatable view,
+  connects as each user to prove allowed SELECTs and 1142 denials, tests every trigger branch and runs 55
+  pytest tests with 100% coverage and a view/grant/role/trigger coverage gate. See its
+  [README](SQL/DIO/ViewsTriggers/README.md).
 
 ### Other coursework
 
@@ -973,6 +985,7 @@ Each project has its own requirements and run instructions:
   - SQL DIO E-commerce lógico (`SQL/DIO/EcommerceLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53306)
   - SQL DIO Oficina lógica (`SQL/DIO/OficinaLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53307, override with `MYSQL_PORT`)
   - SQL DIO Índices e procedures (`SQL/DIO/IndicesProcedures/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53308, override with `MYSQL_PORT`)
+  - SQL DIO Views e gatilhos (`SQL/DIO/ViewsTriggers/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53309, override with `MYSQL_PORT`)
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.

@@ -179,3 +179,38 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pytest
+
+  views-triggers:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: views
+        ports:
+          - 53309:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pviews"
+          --health-interval 2s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery scripts declare the views, grants and triggers
+        working-directory: SQL/DIO/ViewsTriggers/DesafioViewsTriggers
+        run: |
+          test "$(grep -c '^CREATE OR REPLACE VIEW' 03_company_views.sql)" -eq 5
+          grep -q "^CREATE USER 'gerente'" 04_company_usuarios.sql
+          grep -q "^CREATE USER 'employee'" 04_company_usuarios.sql
+          grep -q "^GRANT SELECT ON company.vw_" 04_company_usuarios.sql
+          grep -q "^BEFORE DELETE ON cliente" 06_ecommerce_triggers.sql
+          grep -q "^BEFORE UPDATE ON colaborador" 06_ecommerce_triggers.sql
+      - name: Views, role grants and triggers tested against MySQL 8.4
+        working-directory: SQL/DIO/ViewsTriggers/melhorando-repos
+        env:
+          MYSQL_PORT: "53309"
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest
