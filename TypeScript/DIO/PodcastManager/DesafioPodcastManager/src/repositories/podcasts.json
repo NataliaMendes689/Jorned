@@ -1,0 +1,50 @@
+[
+  {
+    "podcastName": "papo-de-bancada",
+    "episode": "Impressão 3D em casa: por onde começar - Papo de Bancada #12",
+    "videoId": "pdb012aXk9",
+    "cover": "https://videos.example.com/thumbs/pdb012aXk9.jpg",
+    "link": "https://videos.example.com/watch?v=pdb012aXk9",
+    "categories": ["tecnologia", "maker"]
+  },
+  {
+    "podcastName": "papo-de-bancada",
+    "episode": "Solda, multímetro e paciência - Papo de Bancada #13",
+    "videoId": "pdb013Qw7z",
+    "cover": "https://videos.example.com/thumbs/pdb013Qw7z.jpg",
+    "link": "https://videos.example.com/watch?v=pdb013Qw7z",
+    "categories": ["maker", "eletrônica"]
+  },
+  {
+    "podcastName": "mente-em-movimento",
+    "episode": "Corrida de rua para iniciantes - Mente em Movimento #40",
+    "videoId": "mem040Lp3s",
+    "cover": "https://videos.example.com/thumbs/mem040Lp3s.jpg",
+    "link": "https://videos.example.com/watch?v=mem040Lp3s",
+    "categories": ["saúde", "esporte", "corrida"]
+  },
+  {
+    "podcastName": "mente-em-movimento",
+    "episode": "Sono, foco e rotina - Mente em Movimento #41",
+    "videoId": "mem041Hn8d",
+    "cover": "https://videos.example.com/thumbs/mem041Hn8d.jpg",
+    "link": "https://videos.example.com/watch?v=mem041Hn8d",
+    "categories": ["saúde", "mentalidade"]
+  },
+  {
+    "podcastName": "codigo-aberto-cast",
+    "episode": "Testes que dão confiança - Código Aberto Cast #7",
+    "videoId": "cac007Rt2m",
+    "cover": "https://videos.example.com/thumbs/cac007Rt2m.jpg",
+    "link": "https://videos.example.com/watch?v=cac007Rt2m",
+    "categories": ["tecnologia", "programação"]
+  },
+  {
+    "podcastName": "riso-solto",
+    "episode": "Histórias de feira livre - Riso Solto #3",
+    "videoId": "rso003Vb6c",
+    "cover": "https://videos.example.com/thumbs/rso003Vb6c.jpg",
+    "link": "https://videos.example.com/watch?v=rso003Vb6c",
+    "categories": ["humor"]
+  }
+]

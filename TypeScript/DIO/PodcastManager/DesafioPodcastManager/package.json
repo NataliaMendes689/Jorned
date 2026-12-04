@@ -1,0 +1,26 @@
+{
+  "name": "podcast-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Podcast Manager: API Node.js + TypeScript sem frameworks, só com o módulo http nativo",
+  "main": "dist/server.js",
+  "scripts": {
+    "start:dev": "tsx src/server.ts",
+    "start:watch": "tsx watch src/server.ts",
+    "dist": "tsup src/server.ts --format cjs --clean",
+    "start:dist": "npm run dist && node dist/server.js",
+    "build": "tsc --noEmit && npm run dist",
+    "pretest": "npm run build",
+    "test": "node scripts/smoke.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "esbuild": "^0.28.2"
+  }
+}
