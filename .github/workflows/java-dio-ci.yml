@@ -72,3 +72,13 @@ jobs:
         run: |
           mvn -B verify
           java -jar target/banco-digital-poo-2.0.0.jar | grep -q "Recusada: saldo insuficiente"
+      - name: Build BootcampPoo first delivery
+        working-directory: Java/DIO/BootcampPoo/DesafioBootcampPoo
+        run: |
+          mvn -B -q verify
+          java -cp target/classes Main | grep -q "XP:150.0"
+      - name: Build and test BootcampPoo improved version with 100% coverage gate
+        working-directory: Java/DIO/BootcampPoo/melhorando-repos
+        run: |
+          mvn -B verify
+          java -jar target/bootcamp-poo-2.0.0.jar | grep -q "Certificamos que Bianca Rocha concluiu"
