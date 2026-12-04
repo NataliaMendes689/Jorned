@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs>
+  <rect width="320" height="180" fill="url(#g)"/>
+  <g fill="#ffffff" fill-opacity=".2"><rect x="200" y="28" width="96" height="14" rx="7"/><rect x="200" y="50" width="72" height="14" rx="7"/><rect x="200" y="72" width="84" height="14" rx="7"/></g>
+  <text x="22" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="900" fill="#ffffff">Python</text>
+  <text x="22" y="156" font-family="Consolas, monospace" font-size="16" fill="#ffffff" fill-opacity=".9">dataclasses</text>
+</svg>

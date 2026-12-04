@@ -1,0 +1,14 @@
+{
+  "name": "html-dio-youtube-grid-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Listagem de vídeos com CSS Grid: áreas nomeadas por breakpoint e container query, subgrid nos cards, destaque com span, trilho de curtos com scroll-snap, temas claro/escuro e auditor de CSS/HTML testado com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}

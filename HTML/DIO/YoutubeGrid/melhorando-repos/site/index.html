@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumen: listagem de vídeos de tecnologia montada com CSS Grid, subgrid e container queries.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="styles.css">
+  <title>Lumen | Vídeos de tecnologia</title>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-criar" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 10l5-3v10l-5-3M9.5 9v6M6.5 12h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-curtos" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M11 9l4 3-4 3z" fill="currentColor"/></symbol>
+    <symbol id="i-inscricoes" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 5h12M8 2h8M10.5 11.5l4 3-4 3z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-biblioteca" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4l6 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-historico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-trilhas" viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M17 14v7l5-3.5z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a class="skip-link" href="#conteudo">Pular para os vídeos</a>
+
+  <div class="app">
+    <header class="cabecalho">
+      <a class="marca" href="#">
+        <svg class="logo" viewBox="0 0 120 32" aria-hidden="true" focusable="false">
+          <rect x="0" y="4" width="36" height="24" rx="8" fill="var(--marca)"/>
+          <path d="M15 10l10 6-10 6z" fill="var(--sobre-marca)"/>
+          <text x="44" y="23" font-size="20" font-weight="800" fill="currentColor">Lumen</text>
+        </svg>
+        <span class="sr-only">Lumen, página inicial</span>
+      </a>
+      <form class="busca" role="search" action="#" method="get">
+        <label class="sr-only" for="q">Pesquisar vídeos</label>
+        <input class="busca__campo" id="q" name="q" type="search" placeholder="Pesquisar" autocomplete="off">
+        <button class="busca__botao" type="submit" aria-label="Pesquisar"><svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg></button>
+        <button class="botao-icone busca__voz" type="button" aria-label="Pesquisar por voz"><svg class="icone" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      </form>
+      <div class="cabecalho__acoes">
+        <button class="botao-icone acao-extra" type="button" aria-label="Enviar vídeo"><svg class="icone" aria-hidden="true"><use href="#i-criar"/></svg></button>
+        <button class="botao-icone acao-extra" type="button" aria-label="Notificações"><svg class="icone" aria-hidden="true"><use href="#i-sino"/></svg></button>
+        <button class="avatar avatar--usuario" type="button" aria-label="Sua conta">N</button>
+      </div>
+    </header>
+
+    <nav class="menu" aria-label="Principal">
+      <ul class="menu__grupo">
+        <li><a class="menu__item" href="#" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-inicio"/></svg><span class="menu__texto">Início</span></a></li>
+        <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-curtos"/></svg><span class="menu__texto">Curtos</span></a></li>
+        <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-inscricoes"/></svg><span class="menu__texto">Inscrições</span></a></li>
+        <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-trilhas"/></svg><span class="menu__texto">Trilhas</span></a></li>
+      </ul>
+      <ul class="menu__grupo menu__grupo--extra">
+        <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-biblioteca"/></svg><span class="menu__texto">Biblioteca</span></a></li>
+        <li><a class="menu__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-historico"/></svg><span class="menu__texto">Histórico</span></a></li>
+      </ul>
+    </nav>
+
+    <main class="conteudo" id="conteudo">
+      <h1 class="sr-only">Lumen: vídeos de tecnologia</h1>
+      <div class="conteudo__grade">
+        <nav class="chips" aria-label="Categorias">
+          <ul class="chips__lista">
+            <li><a class="chip" href="#" aria-current="true">Tudo</a></li>
+            <li><a class="chip" href="#">CSS Grid</a></li>
+            <li><a class="chip" href="#">Flexbox</a></li>
+            <li><a class="chip" href="#">Acessibilidade</a></li>
+            <li><a class="chip" href="#">TypeScript</a></li>
+            <li><a class="chip" href="#">Python</a></li>
+            <li><a class="chip" href="#">Java</a></li>
+            <li><a class="chip" href="#">SQL</a></li>
+            <li><a class="chip" href="#">Docker</a></li>
+            <li><a class="chip" href="#">Git</a></li>
+            <li><a class="chip" href="#">Ao vivo</a></li>
+            <li><a class="chip" href="#">Enviados recentemente</a></li>
+          </ul>
+        </nav>
+
+        <section class="recomendados" aria-labelledby="titulo-recomendados">
+          <h2 class="secao__titulo" id="titulo-recomendados">Recomendados</h2>
+          <ul class="videos">
+            <li class="video video--destaque">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-grid-areas.svg" alt="" width="320" height="180">
+                <span class="duracao">14:32</span>
+              </a>
+              <span class="avatar avatar--c1" aria-hidden="true">AF</span>
+              <h3 class="video__titulo"><a href="#">grid-template-areas: monte um layout inteiro só com nomes</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Ana Front</span>
+                <span>128 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-12-01">há 2 dias</time></span>
+                <span class="sr-only">Duração: 14 minutos e 32 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-subgrid.svg" alt="" width="320" height="180">
+                <span class="duracao">9:47</span>
+              </a>
+              <span class="avatar avatar--c2" aria-hidden="true">LL</span>
+              <h3 class="video__titulo"><a href="#">Subgrid: títulos e metadados alinhados em todos os cards</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Layout Lab</span>
+                <span>41 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-28">há 5 dias</time></span>
+                <span class="sr-only">Duração: 9 minutos e 47 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-container.svg" alt="" width="320" height="180">
+                <span class="duracao">18:05</span>
+              </a>
+              <span class="avatar avatar--c1" aria-hidden="true">AF</span>
+              <h3 class="video__titulo"><a href="#">Container queries: componentes que se adaptam ao espaço</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Ana Front</span>
+                <span>76 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-26">há 1 semana</time></span>
+                <span class="sr-only">Duração: 18 minutos e 5 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-auto-fill.svg" alt="" width="320" height="180">
+                <span class="duracao">6:12</span>
+              </a>
+              <span class="avatar avatar--c3" aria-hidden="true">PP</span>
+              <h3 class="video__titulo"><a href="#">auto-fill ou auto-fit? A diferença em 6 minutos</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Pixel Paulista</span>
+                <span>203 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-12">há 3 semanas</time></span>
+                <span class="sr-only">Duração: 6 minutos e 12 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-a11y.svg" alt="" width="320" height="180">
+                <span class="duracao">11:20</span>
+              </a>
+              <span class="avatar avatar--c4" aria-hidden="true">AJ</span>
+              <h3 class="video__titulo"><a href="#">Foco visível e landmarks: navegando só pelo teclado</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Acesso Já</span>
+                <span>22 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-29">há 4 dias</time></span>
+                <span class="sr-only">Duração: 11 minutos e 20 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-typescript.svg" alt="" width="320" height="180">
+                <span class="duracao">16:44</span>
+              </a>
+              <span class="avatar avatar--c5" aria-hidden="true">CC</span>
+              <h3 class="video__titulo"><a href="#">Tipos utilitários do TypeScript que uso todo dia</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Código de Café</span>
+                <span>95 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-19">há 2 semanas</time></span>
+                <span class="sr-only">Duração: 16 minutos e 44 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-docker.svg" alt="" width="320" height="180" loading="lazy">
+                <span class="duracao">10:03</span>
+              </a>
+              <span class="avatar avatar--c6" aria-hidden="true">NR</span>
+              <h3 class="video__titulo"><a href="#">Docker Compose para quem nunca subiu um banco local</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Nuvem Rasa</span>
+                <span>61 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-27">há 6 dias</time></span>
+                <span class="sr-only">Duração: 10 minutos e 3 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-sql.svg" alt="" width="320" height="180" loading="lazy">
+                <span class="duracao">22:18</span>
+              </a>
+              <span class="avatar avatar--c1" aria-hidden="true">DM</span>
+              <h3 class="video__titulo"><a href="#">JOIN sem medo: INNER, LEFT e o famoso NULL</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Dados na Mesa</span>
+                <span>150 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-03">há 1 mês</time></span>
+                <span class="sr-only">Duração: 22 minutos e 18 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-git.svg" alt="" width="320" height="180" loading="lazy">
+                <span class="duracao">13:09</span>
+              </a>
+              <span class="avatar avatar--c2" aria-hidden="true">CD</span>
+              <h3 class="video__titulo"><a href="#">git rebase interativo para um histórico limpo</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Commit Diário</span>
+                <span>88 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-30">há 3 dias</time></span>
+                <span class="sr-only">Duração: 13 minutos e 9 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-python.svg" alt="" width="320" height="180" loading="lazy">
+                <span class="duracao">12:51</span>
+              </a>
+              <span class="avatar avatar--c3" aria-hidden="true">PB</span>
+              <h3 class="video__titulo"><a href="#">dataclasses e slots: Python mais enxuto</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Py Brasil</span>
+                <span>47 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-19">há 2 semanas</time></span>
+                <span class="sr-only">Duração: 12 minutos e 51 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-java.svg" alt="" width="320" height="180" loading="lazy">
+                <span class="duracao">19:36</span>
+              </a>
+              <span class="avatar avatar--c5" aria-hidden="true">CC</span>
+              <h3 class="video__titulo"><a href="#">Virtual threads no Java 21 sem mistério</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Código de Café</span>
+                <span>69 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-11-26">há 1 semana</time></span>
+                <span class="sr-only">Duração: 19 minutos e 36 segundos</span>
+              </p>
+            </li>
+            <li class="video">
+              <a class="video__thumb" href="#" tabindex="-1" aria-hidden="true">
+                <img src="img/thumb-dense.svg" alt="" width="320" height="180" loading="lazy">
+                <span class="duracao">8:27</span>
+              </a>
+              <span class="avatar avatar--c2" aria-hidden="true">LL</span>
+              <h3 class="video__titulo"><a href="#">grid-auto-flow: dense e a ordem de leitura</a></h3>
+              <p class="video__meta">
+                <span class="video__canal">Layout Lab</span>
+                <span>18 mil visualizações <span aria-hidden="true">•</span> <time datetime="2026-12-02">há 1 dia</time></span>
+                <span class="sr-only">Duração: 8 minutos e 27 segundos</span>
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="curtos" aria-labelledby="titulo-curtos">
+          <h2 class="secao__titulo" id="titulo-curtos"><svg class="icone" aria-hidden="true"><use href="#i-curtos"/></svg>Curtos</h2>
+          <ul class="curtos__lista">
+            <li class="curto curto--1">
+              <span class="curto__capa" aria-hidden="true">gap: 1rem</span>
+              <h3 class="curto__titulo"><a href="#">gap no lugar de margin em 30 segundos</a></h3>
+              <p class="curto__meta">312 mil visualizações</p>
+            </li>
+            <li class="curto curto--2">
+              <span class="curto__capa" aria-hidden="true">place-items</span>
+              <h3 class="curto__titulo"><a href="#">Centralizar com uma linha de CSS</a></h3>
+              <p class="curto__meta">1,2 mi visualizações</p>
+            </li>
+            <li class="curto curto--3">
+              <span class="curto__capa" aria-hidden="true">minmax()</span>
+              <h3 class="curto__titulo"><a href="#">minmax() explicado com post-its</a></h3>
+              <p class="curto__meta">87 mil visualizações</p>
+            </li>
+            <li class="curto curto--4">
+              <span class="curto__capa" aria-hidden="true">1fr</span>
+              <h3 class="curto__titulo"><a href="#">fr não é porcentagem</a></h3>
+              <p class="curto__meta">240 mil visualizações</p>
+            </li>
+            <li class="curto curto--5">
+              <span class="curto__capa" aria-hidden="true">span 2</span>
+              <h3 class="curto__titulo"><a href="#">span 2 sem quebrar a grade</a></h3>
+              <p class="curto__meta">56 mil visualizações</p>
+            </li>
+            <li class="curto curto--6">
+              <span class="curto__capa" aria-hidden="true">16 / 9</span>
+              <h3 class="curto__titulo"><a href="#">aspect-ratio nas miniaturas</a></h3>
+              <p class="curto__meta">133 mil visualizações</p>
+            </li>
+          </ul>
+        </section>
+
+        <aside class="trilhas" aria-labelledby="titulo-trilhas">
+          <h2 class="secao__titulo" id="titulo-trilhas">Trilhas em alta</h2>
+          <ol class="trilhas__lista">
+            <li class="trilha">
+              <a class="trilha__nome" href="#">Layout moderno com CSS</a>
+              <p class="trilha__meta">Ana Front <span aria-hidden="true">•</span> 12 vídeos</p>
+            </li>
+            <li class="trilha">
+              <a class="trilha__nome" href="#">Acessibilidade na prática</a>
+              <p class="trilha__meta">Acesso Já <span aria-hidden="true">•</span> 8 vídeos</p>
+            </li>
+            <li class="trilha">
+              <a class="trilha__nome" href="#">Banco de dados do zero</a>
+              <p class="trilha__meta">Dados na Mesa <span aria-hidden="true">•</span> 15 vídeos</p>
+            </li>
+            <li class="trilha">
+              <a class="trilha__nome" href="#">Git para o dia a dia</a>
+              <p class="trilha__meta">Commit Diário <span aria-hidden="true">•</span> 9 vídeos</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,680 @@
+/*
+ * Lumen: listagem de vídeos com CSS Grid.
+ * A página troca de grid-template-areas por @media; o conteúdo troca as próprias áreas por
+ * @container; cada card é um subgrid de três linhas (miniatura, título, metadados), então
+ * títulos e metadados ficam alinhados entre os cards da mesma linha.
+ */
+
+:root {
+  --bg: #ffffff;
+  --superficie: #f2f2f2;
+  --superficie-forte: #e5e5e5;
+  --texto: #0f0f0f;
+  --texto-suave: #5f5f5f;
+  --linha: #d9d9d9;
+  --chip-ativo: #0f0f0f;
+  --sobre-chip-ativo: #ffffff;
+  --marca: #f59e0b;
+  --sobre-marca: #111827;
+  --foco: #1d4ed8;
+  --selo: rgba(0, 0, 0, 0.82);
+  --sobre-selo: #ffffff;
+  --sobre-avatar: #ffffff;
+  --c1: #1d4ed8;
+  --c2: #c2410c;
+  --c3: #15803d;
+  --c4: #0f766e;
+  --c5: #475569;
+  --c6: #b91c1c;
+  --c-usuario: #6d28d9;
+  --sobre-curto: #ffffff;
+  --curto-1-de: #0c4a6e;
+  --curto-1-ate: #0369a1;
+  --curto-2-de: #3b0764;
+  --curto-2-ate: #7e22ce;
+  --curto-3-de: #064e3b;
+  --curto-3-ate: #047857;
+  --curto-4-de: #7c2d12;
+  --curto-4-ate: #c2410c;
+  --curto-5-de: #1e3a8a;
+  --curto-5-ate: #4338ca;
+  --curto-6-de: #4a044e;
+  --curto-6-ate: #a21caf;
+  --altura-cabecalho: 3.5rem;
+  --largura-menu: 15rem;
+  --largura-trilho: 4.5rem;
+  --largura-trilhas: 18rem;
+  --gap: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --superficie: #272727;
+    --superficie-forte: #3a3a3a;
+    --texto: #f1f1f1;
+    --texto-suave: #aaaaaa;
+    --linha: #3a3a3a;
+    --chip-ativo: #f1f1f1;
+    --sobre-chip-ativo: #0f0f0f;
+    --foco: #93c5fd;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  color: var(--texto);
+  background-color: var(--bg);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sprite {
+  display: none;
+}
+
+.icone {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--sobre-chip-ativo);
+  background-color: var(--chip-ativo);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.botao-icone {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.botao-icone:hover {
+  background-color: var(--superficie);
+}
+
+/* Página: três layouts de áreas nomeadas, um por faixa de largura. */
+.app {
+  display: grid;
+  grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+  grid-template-rows: var(--altura-cabecalho) 1fr;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu conteudo";
+  min-height: 100vh;
+}
+
+@media (width < 1100px) {
+  .app {
+    grid-template-columns: var(--largura-trilho) minmax(0, 1fr);
+  }
+}
+
+@media (width < 640px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--altura-cabecalho) 1fr auto;
+    grid-template-areas:
+      "cabecalho"
+      "conteudo"
+      "menu";
+  }
+}
+
+/* Cabeçalho: marca | busca | ações, com a busca encolhendo primeiro. */
+.cabecalho {
+  grid-area: cabecalho;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 40rem) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 1rem;
+  background-color: var(--bg);
+}
+
+.marca {
+  border-radius: 0.5rem;
+}
+
+.logo {
+  display: block;
+  width: 6.25rem;
+  height: 2rem;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.busca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem auto;
+  align-items: center;
+}
+
+.busca__campo {
+  min-width: 0;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  color: var(--texto);
+  background-color: var(--bg);
+  border: 1px solid var(--linha);
+  border-right: 0;
+  border-radius: 2.5rem 0 0 2.5rem;
+}
+
+.busca__botao {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border: 1px solid var(--linha);
+  border-radius: 0 2.5rem 2.5rem 0;
+  background-color: var(--superficie);
+}
+
+.busca__voz {
+  margin-left: 0.75rem;
+  background-color: var(--superficie);
+}
+
+.cabecalho__acoes {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--sobre-avatar);
+}
+
+.avatar--usuario { background-color: var(--c-usuario); }
+.avatar--c1 { background-color: var(--c1); }
+.avatar--c2 { background-color: var(--c2); }
+.avatar--c3 { background-color: var(--c3); }
+.avatar--c4 { background-color: var(--c4); }
+.avatar--c5 { background-color: var(--c5); }
+.avatar--c6 { background-color: var(--c6); }
+
+/* Menu: coluna completa, trilho de ícones (< 1100px) ou barra inferior (< 640px). */
+.menu {
+  grid-area: menu;
+  position: sticky;
+  top: var(--altura-cabecalho);
+  align-self: start;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  max-height: calc(100vh - var(--altura-cabecalho));
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.menu__grupo {
+  display: grid;
+  gap: 0.125rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.menu__item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 2.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.menu__item:hover,
+.menu__item[aria-current="page"] {
+  background-color: var(--superficie);
+}
+
+.menu__item[aria-current="page"] {
+  font-weight: 700;
+}
+
+@media (width < 1100px) {
+  .menu {
+    padding-inline: 0.25rem;
+  }
+
+  .menu__grupo {
+    border: 0;
+  }
+
+  .menu__item {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.375rem;
+    padding-block: 1rem;
+    padding-inline: 0;
+    font-size: 0.625rem;
+  }
+
+  .menu__grupo--extra {
+    display: none;
+  }
+}
+
+@media (width < 640px) {
+  .busca__voz,
+  .acao-extra {
+    display: none;
+  }
+
+  .cabecalho {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .busca {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+  }
+
+  .menu {
+    top: auto;
+    bottom: 0;
+    z-index: 20;
+    max-height: none;
+    padding: 0;
+    background-color: var(--bg);
+    border-top: 1px solid var(--linha);
+  }
+
+  .menu__grupo {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .menu__item {
+    padding-block: 0.5rem;
+  }
+}
+
+/* Conteúdo: as seções trocam de área conforme a largura do próprio conteúdo. */
+.conteudo {
+  grid-area: conteudo;
+  container: conteudo / inline-size;
+  min-width: 0;
+}
+
+
+.conteudo__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "chips"
+    "recomendados"
+    "curtos"
+    "trilhas";
+  gap: 1.5rem;
+  padding: 0 1.5rem 2.5rem;
+}
+
+@container conteudo (width >= 46rem) {
+  .conteudo__grade {
+    grid-template-columns: minmax(0, 1fr) var(--largura-trilhas);
+    grid-template-areas:
+      "chips chips"
+      "recomendados recomendados"
+      "curtos trilhas";
+  }
+}
+
+@container conteudo (width >= 70rem) {
+  .conteudo__grade {
+    grid-template-areas:
+      "chips chips"
+      "recomendados trilhas"
+      "curtos trilhas";
+  }
+}
+
+@container conteudo (width < 30rem) {
+  .conteudo__grade {
+    padding-inline: 0.75rem;
+  }
+}
+
+.chips { grid-area: chips; }
+.recomendados { grid-area: recomendados; }
+.curtos { grid-area: curtos; }
+.trilhas { grid-area: trilhas; }
+
+.recomendados,
+.curtos {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.secao__titulo {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Chips: uma linha de colunas do tamanho do conteúdo, com rolagem horizontal. */
+.chips {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  z-index: 10;
+  min-width: 0;
+  background-color: var(--bg);
+}
+
+.chips__lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  background-color: var(--superficie);
+}
+
+.chip:hover {
+  background-color: var(--superficie-forte);
+}
+
+.chip[aria-current="true"] {
+  color: var(--sobre-chip-ativo);
+  background-color: var(--chip-ativo);
+}
+
+/*
+ * Grade de vídeos: auto-fill + minmax e linhas em trios. Cada card ocupa três linhas e herda
+ * essas linhas por subgrid. dense só preenche buracos; o destaque é o primeiro item do DOM,
+ * então a ordem visual continua igual à ordem de leitura.
+ */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  grid-auto-flow: row dense;
+  gap: 0.5rem var(--gap);
+}
+
+.video {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding-bottom: 1.75rem;
+}
+
+.video__thumb {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  border-radius: 0.75rem;
+}
+
+.video__thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.duracao {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sobre-selo);
+  background-color: var(--selo);
+}
+
+.video .avatar {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+}
+
+.video__titulo {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 1rem;
+  line-height: 1.375;
+}
+
+.video__titulo a:hover {
+  text-decoration: underline;
+}
+
+.video__meta {
+  grid-column: 2;
+  grid-row: 3;
+  display: grid;
+  align-content: start;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  color: var(--texto-suave);
+}
+
+/* Destaque: duas colunas e dois trios de linhas quando há espaço para duas colunas. */
+@container (width >= 32rem) {
+  .video--destaque {
+    grid-column: span 2;
+    grid-row: span 6;
+  }
+
+  .video--destaque .video__thumb {
+    grid-row: 1 / 5;
+  }
+
+  .video--destaque .video__thumb img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .video--destaque .avatar {
+    grid-row: 5 / span 2;
+  }
+
+  .video--destaque .video__titulo {
+    grid-row: 5;
+    font-size: 1.125rem;
+  }
+
+  .video--destaque .video__meta {
+    grid-row: 6;
+  }
+}
+
+/* Curtos: trilho horizontal de colunas implícitas com scroll-snap. */
+.curtos__lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9.5rem, 11rem);
+  gap: var(--gap);
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.curto {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+}
+
+.curto__capa {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  border-radius: 0.75rem;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sobre-curto);
+  background-image: linear-gradient(160deg, var(--de), var(--ate));
+}
+
+.curto--1 { --de: var(--curto-1-de); --ate: var(--curto-1-ate); }
+.curto--2 { --de: var(--curto-2-de); --ate: var(--curto-2-ate); }
+.curto--3 { --de: var(--curto-3-de); --ate: var(--curto-3-ate); }
+.curto--4 { --de: var(--curto-4-de); --ate: var(--curto-4-ate); }
+.curto--5 { --de: var(--curto-5-de); --ate: var(--curto-5-ate); }
+.curto--6 { --de: var(--curto-6-de); --ate: var(--curto-6-ate); }
+
+.curto__titulo {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.curto__meta {
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}
+
+/* Trilhas em alta: lista numerada em duas colunas (número | texto). */
+.trilhas {
+  align-self: start;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.75rem;
+}
+
+.trilhas__lista {
+  display: grid;
+  gap: 1rem;
+  counter-reset: trilha;
+}
+
+.trilha {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-areas:
+    "numero nome"
+    "numero meta";
+  counter-increment: trilha;
+}
+
+.trilha::before {
+  grid-area: numero;
+  content: counter(trilha);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--texto-suave);
+}
+
+.trilha__nome {
+  grid-area: nome;
+  font-weight: 700;
+}
+
+.trilha__nome:hover {
+  text-decoration: underline;
+}
+
+.trilha__meta {
+  grid-area: meta;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip:hover,
+  .botao-icone:hover,
+  .menu__item:hover {
+    transition: background-color 0.15s ease;
+  }
+
+  .curtos__lista {
+    scroll-behavior: smooth;
+  }
+}

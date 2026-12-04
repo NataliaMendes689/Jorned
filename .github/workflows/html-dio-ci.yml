@@ -50,3 +50,9 @@ jobs:
       - name: Audit YoutubeFlexbox pages and stylesheets
         working-directory: HTML/DIO/YoutubeFlexbox/melhorando-repos
         run: npm run audit
+      - name: Run YoutubeGrid node:test suite with coverage
+        working-directory: HTML/DIO/YoutubeGrid/melhorando-repos
+        run: npm test
+      - name: Audit YoutubeGrid pages and stylesheets
+        working-directory: HTML/DIO/YoutubeGrid/melhorando-repos
+        run: npm run audit
