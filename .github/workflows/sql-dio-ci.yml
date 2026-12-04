@@ -109,3 +109,36 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pytest
+
+  oficina-logico:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: oficina
+        ports:
+          - 53307:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -poficina"
+          --health-interval 2s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: First delivery scripts declare the workshop tables and questions
+        working-directory: SQL/DIO/OficinaLogico/DesafioOficinaLogico
+        run: |
+          for t in cliente veiculo mecanico equipe equipe_mecanico servico_referencia peca ordem_servico os_servico os_peca; do
+            grep -q "^CREATE TABLE $t " 01_esquema.sql
+          done
+          test "$(grep -c '^-- Pergunta:' 03_consultas.sql)" -ge 14
+      - name: Narrative rules, queries and first delivery tested against MySQL 8.4
+        working-directory: SQL/DIO/OficinaLogico/melhorando-repos
+        env:
+          MYSQL_PORT: "53307"
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest

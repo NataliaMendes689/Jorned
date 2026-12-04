@@ -1,0 +1,4 @@
+PyMySQL==1.2.4
+cryptography==46.0.3
+pytest==8.4.2
+pytest-cov==7.1.0
