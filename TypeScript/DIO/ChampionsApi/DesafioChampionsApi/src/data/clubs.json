@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Atlético Vale Sereno", "city": "Porto Brisa" },
+  { "id": 2, "name": "Real Montanha Azul", "city": "Serra Clara" },
+  { "id": 3, "name": "Sporting Ribeira Alta", "city": "Ribeira Alta" },
+  { "id": 4, "name": "Unión Faro Norte", "city": "Faro Norte" },
+  { "id": 5, "name": "Olympique Lago Verde", "city": "Lago Verde" },
+  { "id": 6, "name": "Dínamo Pedra Branca", "city": "Pedra Branca" }
+]
