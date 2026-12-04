@@ -82,3 +82,11 @@ jobs:
         run: |
           mvn -B verify
           java -jar target/bootcamp-poo-2.0.0.jar | grep -q "Certificamos que Bianca Rocha concluiu"
+      - name: Build PadroesProjeto first delivery
+        working-directory: Java/DIO/PadroesProjeto/DesafioPadroes
+        run: |
+          mvn -B -q verify
+          java -cp target/classes one.digitalinnovation.gof.Main | grep -q "Movendo-se agressivamente"
+      - name: Build and test PadroesProjeto improved version with 100% coverage gate
+        working-directory: Java/DIO/PadroesProjeto/melhorando-repos
+        run: mvn -B verify

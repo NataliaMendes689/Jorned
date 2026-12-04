@@ -331,6 +331,13 @@ employer-specific system names, topology and deployment details.
       <b>Views &amp; Triggers</b> — MySQL Views, Role Grants, Archive &amp; Salary Triggers
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="Java/DIO/PadroesProjeto/"><img src="docs/capas/65-padroes-projeto.png" width="100%" alt="Padrões de Projeto" /></a><br/>
+      <b>Design Patterns</b> — Singleton, Strategy, Facade, Chain &amp; Spring Boot
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Repository structure
@@ -514,6 +521,12 @@ employer-specific system names, topology and deployment details.
   enrollment deadline, in-order progress with percentage, completion certificate, XP ranking with ties,
   immutable collections, domain exceptions and 35 JUnit 5 tests with 100% line and branch coverage enforced
   by JaCoCo. See its [README](Java/DIO/BootcampPoo/README.md).
+- [`DIO/PadroesProjeto`](Java/DIO/PadroesProjeto/) — DIO design patterns challenge: the pure Java lab
+  (Singleton lazy/eager/holder, Strategy robot behaviors, Facade) + `melhorando-repos/` evolving the Spring lab
+  into a Spring Boot 3 / Java 21 customer API with address lookup by postal code (CEP) behind a Strategy
+  (offline fictional source by default, ViaCEP by profile), a Chain of Responsibility validation chain, a
+  caching Proxy, an Adapter for the ViaCEP response, H2, Problem Details and 13 network-free tests at 100%
+  line and branch coverage enforced by JaCoCo. See its [README](Java/DIO/PadroesProjeto/README.md).
 
 ### `TypeScript`
 
@@ -917,6 +930,9 @@ Each project has its own requirements and run instructions:
 - **Java DIO `BootcampPoo`:** run `mvn -B verify` and `java -cp target/classes Main` inside
   `Java/DIO/BootcampPoo/DesafioBootcampPoo`, or `mvn -B verify` and `java -jar target/bootcamp-poo-2.0.0.jar`
   inside `Java/DIO/BootcampPoo/melhorando-repos` ([`Java/DIO/BootcampPoo/README.md`](Java/DIO/BootcampPoo/README.md)).
+- **Java DIO `PadroesProjeto`:** run `mvn -B verify` and `java -cp target/classes one.digitalinnovation.gof.Main`
+  inside `Java/DIO/PadroesProjeto/DesafioPadroes`, or `mvn -B verify` inside
+  `Java/DIO/PadroesProjeto/melhorando-repos` ([`Java/DIO/PadroesProjeto/README.md`](Java/DIO/PadroesProjeto/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
