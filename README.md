@@ -276,6 +276,26 @@ employer-specific system names, topology and deployment details.
       <a href="IoT/DIO/AssistenteVoz/"><img src="docs/capas/53-assistente-voz.png" width="100%" alt="Assistente de Voz" /></a><br/>
       <b>Voice Home Assistant</b> — Offline Vosk ASR, NumPy Intent Network, CRC-8 Serial &amp; C99 Firmware
     </td>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/EcommerceLogico/"><img src="docs/capas/54-ecommerce-logico.png" width="100%" alt="E-commerce Lógico" /></a><br/>
+      <b>E-commerce Logical Schema</b> — MySQL, Exclusive PF/PJ, Triggers, Window Functions &amp; pytest
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/PodcastManager/"><img src="docs/capas/55-podcast-manager.png" width="100%" alt="Podcast Manager" /></a><br/>
+      <b>Podcast Manager</b> — node:http Router, RSS 2.0 Feeds, Subscriptions &amp; Audience Analytics
+    </td>
+    <td width="50%" align="center">
+      <a href="Java/DIO/BootcampPoo/"><img src="docs/capas/56-bootcamp-poo.png" width="100%" alt="Bootcamp POO" /></a><br/>
+      <b>Bootcamp OOP</b> — Sealed Content, Injectable Clock, Ranking &amp; Certificates
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/YoutubeGrid/"><img src="docs/capas/57-youtube-grid.png" width="100%" alt="Listagem com Grid" /></a><br/>
+      <b>Video Listing</b> — CSS Grid Areas, Subgrid, Container Queries &amp; Grid-First Auditor
+    </td>
     <td width="50%" align="center"></td>
   </tr>
 </table>
@@ -339,7 +359,14 @@ employer-specific system names, topology and deployment details.
   original "Lumen" identity built only with Flexbox + rewrite in `melhorando-repos/` with equal-width cards
   from container-query columns, a JavaScript-free category filter using `:has()` over native radios, a menu
   that becomes an icon rail and a bottom bar, light/dark tokens with tested contrast and 28 `node:test` tests
-  at 100% coverage, including a `flexbox-only` audit rule).
+  at 100% coverage, including a `flexbox-only` audit rule) and [`YoutubeGrid`](HTML/DIO/YoutubeGrid/README.md)
+  (DIO CSS track video listing page with the same "Lumen" identity built mainly with CSS Grid: named page
+  areas, an `auto-fill` + `minmax()` video grid and media queries + rewrite in `melhorando-repos/` with page
+  areas per breakpoint, content areas per container query, cards aligned through a three-row `subgrid`, a
+  featured card spanning two columns without changing the reading order, a scroll-snap shorts rail,
+  light/dark tokens with 26 contrast pairs tested per theme and 33 `node:test` tests at 100% coverage,
+  including a new `grid-first` audit rule; the expert's Figma link provided by DIO is broken, so the layout
+  follows the challenge description).
 
 ### `Java`
 
@@ -435,6 +462,14 @@ employer-specific system names, topology and deployment details.
   on savings, a transaction ledger with masked CPF, transfers validated before any posting, CPF check
   digits, one account per type per client, and 30 JUnit 5 tests at 100% line and branch coverage enforced
   by JaCoCo. See its [README](Java/DIO/BancoDigital/README.md).
+- [`DIO/BootcampPoo`](Java/DIO/BootcampPoo/) — DIO "Abstraindo um Bootcamp Usando Orientação a Objetos em
+  Java" challenge: a first delivery faithful to the reference implementation (abstract `Conteudo`, `Curso`,
+  `Mentoria`, `Bootcamp`, `Dev` with XP) + `melhorando-repos/` fixing the reference's real defects (`Dev`
+  vanishing from the bootcamp `HashSet` after progressing, mutable getters, content added after enrollment)
+  with a sealed `Conteudo` hierarchy (`Curso`, `Mentoria`, `DesafioDeProjeto`), injectable `Clock`,
+  enrollment deadline, in-order progress with percentage, completion certificate, XP ranking with ties,
+  immutable collections, domain exceptions and 35 JUnit 5 tests with 100% line and branch coverage enforced
+  by JaCoCo. See its [README](Java/DIO/BootcampPoo/README.md).
 
 ### `TypeScript`
 
@@ -461,6 +496,15 @@ employer-specific system names, topology and deployment details.
   with domain, application, infrastructure and HTTP layers, REST routes by UUID, zod validation,
   normalized unique emails, RFC 9457 problem details and 31 Vitest unit and supertest integration
   tests at 100% coverage. See its [README](TypeScript/DIO/DioBankApi/README.md).
+- [`DIO/PodcastManager`](TypeScript/DIO/PodcastManager/) — DIO Node.js + TypeScript without frameworks
+  challenge (podcast manager on the native `http` module: list episodes and filter by podcast name,
+  controller/service/repository layers over a JSON file and a smoke test on the built server) +
+  `melhorando-repos/` still on `node:http` only, with its own router with route params, 404/405, filters by
+  podcast, category and accent-insensitive search with pagination, validated episode upload, RFC 9457
+  problem details, CORS, ETag/304, RSS 2.0 feeds per podcast, subscriptions, an audience report (top
+  episodes, unique listeners, by category), injectable in-memory or JSON-file repositories and 85 Vitest
+  unit and port-0 integration tests at 100% coverage. All podcasts are fictional. See its
+  [README](TypeScript/DIO/PodcastManager/README.md).
 
 ### `Python`
 
@@ -606,6 +650,14 @@ employer-specific system names, topology and deployment details.
   diagram + PostgreSQL 17 implementation in `melhorando-repos/` with trigger-maintained order totals,
   frozen quotes after evaluation, a status lifecycle gated by authorization, composite FKs so only
   the order's own team executes it, and 21 pytest tests against a real PostgreSQL. See its [README](SQL/DIO/OficinaConceitual/README.md).
+- [`DIO/EcommerceLogico`](SQL/DIO/EcommerceLogico/) — DIO "Construindo seu Primeiro Projeto Lógico de Banco
+  de Dados" challenge: the e-commerce conceptual model mapped to MySQL 8 (exclusive PF/PJ via composite FK +
+  CHECK, multiple payment methods, delivery with status and tracking code), synthetic data and 14
+  question-driven queries covering SELECT, WHERE, derived attributes, ORDER BY, HAVING and JOINs +
+  `melhorando-repos/` with a MySQL 8.4 schema hardened by 25 triggers and 15 CHECKs (CPF/CNPJ check digits,
+  derived order total that never drops below what was paid, owner-only payments, delivery state machine),
+  3 views, CTE/window-function queries, EXPLAIN-verified indexes and 97 pytest tests against a real MySQL with
+  100% line/branch coverage and a rule-coverage gate. See its [README](SQL/DIO/EcommerceLogico/README.md).
 
 ### Other coursework
 
@@ -780,6 +832,9 @@ Each project has its own requirements and run instructions:
 - **Java DIO `BancoDigital`:** run `mvn -B verify` and `java -cp target/classes br.com.dio.banco.Main` inside
   `Java/DIO/BancoDigital/DesafioBancoDigital`, or `mvn -B verify` and `java -jar target/banco-digital-poo-2.0.0.jar`
   inside `Java/DIO/BancoDigital/melhorando-repos` ([`Java/DIO/BancoDigital/README.md`](Java/DIO/BancoDigital/README.md)).
+- **Java DIO `BootcampPoo`:** run `mvn -B verify` and `java -cp target/classes Main` inside
+  `Java/DIO/BootcampPoo/DesafioBootcampPoo`, or `mvn -B verify` and `java -jar target/bootcamp-poo-2.0.0.jar`
+  inside `Java/DIO/BootcampPoo/melhorando-repos` ([`Java/DIO/BootcampPoo/README.md`](Java/DIO/BootcampPoo/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
@@ -796,6 +851,10 @@ Each project has its own requirements and run instructions:
   `TypeScript/DIO/DioBankApi/DesafioApi` for the challenge submission, or the same inside
   `TypeScript/DIO/DioBankApi/melhorando-repos` for the Express 5 version
   ([`TypeScript/DIO/DioBankApi/README.md`](TypeScript/DIO/DioBankApi/README.md)).
+- **TypeScript DIO `PodcastManager`:** run `npm ci`, `npm run build` and `npm test` inside
+  `TypeScript/DIO/PodcastManager/DesafioPodcastManager` for the challenge submission, or `npm ci`, `npm test`
+  and `npm run dev` inside `TypeScript/DIO/PodcastManager/melhorando-repos` for the framework-free API with
+  RSS, subscriptions and analytics ([`TypeScript/DIO/PodcastManager/README.md`](TypeScript/DIO/PodcastManager/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`
@@ -816,6 +875,9 @@ Each project has its own requirements and run instructions:
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/YoutubeFlexbox/melhorando-repos` for the responsive version
   ([`HTML/DIO/YoutubeFlexbox/README.md`](HTML/DIO/YoutubeFlexbox/README.md)).
+- **HTML DIO `YoutubeGrid`:** open `HTML/DIO/YoutubeGrid/DesafioYoutubeGrid/index.html` for the
+  challenge submission, or run `npm test` and `npm run audit` in `HTML/DIO/YoutubeGrid/melhorando-repos`
+  for the Grid-first version ([`HTML/DIO/YoutubeGrid/README.md`](HTML/DIO/YoutubeGrid/README.md)).
 - **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version
@@ -826,6 +888,7 @@ Each project has its own requirements and run instructions:
   - SQL 3NF & Window Functions (`SQL/melhorando-repos`): `python -m unittest discover -v`
   - SQL DIO E-commerce (`SQL/DIO/EcommerceConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
   - SQL DIO Oficina (`SQL/DIO/OficinaConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
+  - SQL DIO E-commerce lógico (`SQL/DIO/EcommerceLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53306)
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
