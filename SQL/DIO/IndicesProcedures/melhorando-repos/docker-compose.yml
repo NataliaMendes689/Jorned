@@ -1,0 +1,13 @@
+name: indices-procedures
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: indices
+    ports:
+      - "${MYSQL_PORT:-53308}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pindices"]
+      interval: 2s
+      retries: 60
