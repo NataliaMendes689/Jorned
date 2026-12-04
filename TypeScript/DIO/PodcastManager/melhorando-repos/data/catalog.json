@@ -1,0 +1,114 @@
+{
+  "podcasts": [
+    {
+      "slug": "papo-de-bancada",
+      "title": "Papo de Bancada",
+      "description": "Conversas sobre impressão 3D, eletrônica e projetos maker feitos em casa.",
+      "author": "Estúdio Bancada (fictício)",
+      "language": "pt-br"
+    },
+    {
+      "slug": "mente-em-movimento",
+      "title": "Mente em Movimento",
+      "description": "Saúde, esporte e rotina com convidados fictícios.",
+      "author": "Coletivo Movimento (fictício)",
+      "language": "pt-br"
+    },
+    {
+      "slug": "codigo-aberto-cast",
+      "title": "Código Aberto Cast",
+      "description": "Programação, testes e carreira em tecnologia.",
+      "author": "Rede Código Aberto (fictícia)",
+      "language": "pt-br"
+    },
+    {
+      "slug": "riso-solto",
+      "title": "Riso Solto",
+      "description": "Histórias curtas e humor do dia a dia.",
+      "author": "Trupe Riso Solto (fictícia)",
+      "language": "pt-br"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep-pdb-012",
+      "podcast": "papo-de-bancada",
+      "title": "Impressão 3D em casa: por onde começar",
+      "description": "Escolha da primeira impressora, filamentos e calibração.",
+      "videoId": "pdb012aXk9",
+      "durationSeconds": 3120,
+      "publishedAt": "2026-03-02T12:00:00.000Z",
+      "categories": ["tecnologia", "maker"]
+    },
+    {
+      "id": "ep-pdb-013",
+      "podcast": "papo-de-bancada",
+      "title": "Solda, multímetro e paciência",
+      "description": "Ferramentas básicas de eletrônica & segurança na bancada.",
+      "videoId": "pdb013Qw7z",
+      "durationSeconds": 2840,
+      "publishedAt": "2026-03-16T12:00:00.000Z",
+      "categories": ["maker", "eletrônica"]
+    },
+    {
+      "id": "ep-pdb-014",
+      "podcast": "papo-de-bancada",
+      "title": "Peças funcionais: tolerância e encaixe",
+      "description": "Como projetar peças que encaixam de primeira.",
+      "videoId": "pdb014Mn4f",
+      "durationSeconds": 3300,
+      "publishedAt": "2026-03-30T12:00:00.000Z",
+      "categories": ["maker", "tecnologia"]
+    },
+    {
+      "id": "ep-mem-040",
+      "podcast": "mente-em-movimento",
+      "title": "Corrida de rua para iniciantes",
+      "description": "Planilha leve, tênis e o primeiro 5 km.",
+      "videoId": "mem040Lp3s",
+      "durationSeconds": 2700,
+      "publishedAt": "2026-03-05T09:00:00.000Z",
+      "categories": ["saúde", "esporte", "corrida"]
+    },
+    {
+      "id": "ep-mem-041",
+      "podcast": "mente-em-movimento",
+      "title": "Sono, foco e rotina",
+      "description": "Hábitos simples para dormir melhor.",
+      "videoId": "mem041Hn8d",
+      "durationSeconds": 2460,
+      "publishedAt": "2026-03-19T09:00:00.000Z",
+      "categories": ["saúde", "mentalidade"]
+    },
+    {
+      "id": "ep-cac-007",
+      "podcast": "codigo-aberto-cast",
+      "title": "Testes que dão confiança",
+      "description": "Pirâmide de testes, cobertura e testes de integração.",
+      "videoId": "cac007Rt2m",
+      "durationSeconds": 3600,
+      "publishedAt": "2026-03-10T18:00:00.000Z",
+      "categories": ["tecnologia", "programação"]
+    },
+    {
+      "id": "ep-cac-008",
+      "podcast": "codigo-aberto-cast",
+      "title": "APIs sem framework com node:http",
+      "description": "Roteador próprio, ETag e Problem Details na prática.",
+      "videoId": "cac008Yu5k",
+      "durationSeconds": 3480,
+      "publishedAt": "2026-03-24T18:00:00.000Z",
+      "categories": ["tecnologia", "programação"]
+    },
+    {
+      "id": "ep-rso-003",
+      "podcast": "riso-solto",
+      "title": "Histórias de feira livre",
+      "description": "Pastel, barganha e o vendedor mais rápido da cidade.",
+      "videoId": "rso003Vb6c",
+      "durationSeconds": 1500,
+      "publishedAt": "2026-03-08T20:00:00.000Z",
+      "categories": ["humor"]
+    }
+  ]
+}
