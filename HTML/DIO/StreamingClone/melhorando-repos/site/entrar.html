@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Login de demonstração de um serviço de streaming fictício." />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+    <title>Entrar | Vesper</title>
+  </head>
+  <body class="pagina-login">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho">
+      <nav class="menu" aria-label="Principal">
+        <a href="index.html" class="menu__logo">
+          <img src="img/logo.svg" alt="Vesper, página inicial" width="200" height="48" />
+        </a>
+        <div class="menu__acoes">
+          <a href="entrar.html" class="menu__item">Entrar</a>
+          <a href="index.html#assinatura" class="menu__item menu__item--botao">Assine agora</a>
+        </div>
+      </nav>
+    </header>
+    <main id="conteudo" class="conteudo-login">
+      <form class="login" id="login" novalidate aria-labelledby="login-titulo">
+        <h1 class="login__titulo" id="login-titulo">Entrar</h1>
+        <p>Você tem uma conta da Vesper? Use qualquer e-mail fictício: nada é enviado.</p>
+        <p class="login__plano" id="plano-escolhido" hidden></p>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" name="email" id="email" autocomplete="email" placeholder="nome@exemplo.com" required aria-describedby="email-erro" />
+          <p class="campo__erro" id="email-erro"></p>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha (mínimo de 8 caracteres)</label>
+          <input type="password" name="senha" id="senha" autocomplete="current-password" minlength="8" required aria-describedby="senha-erro" />
+          <p class="campo__erro" id="senha-erro"></p>
+        </div>
+        <div class="login__acoes">
+          <button type="submit" class="botao botao--gradiente">Entrar</button>
+          <a href="entrar.html" class="login__link">Esqueceu a senha?</a>
+        </div>
+        <p class="status" id="login-status" role="status"></p>
+      </form>
+    </main>
+
+    <footer class="rodape container">
+      <nav aria-label="Rodapé">
+        <ul class="rodape__links">
+          <li><a class="rodape__link" href="index.html#universos">Agora na Vesper</a></li>
+          <li><a class="rodape__link" href="index.html#universos">Em breve</a></li>
+          <li><a class="rodape__link" href="index.html#universos">Filme em destaque</a></li>
+          <li><a class="rodape__link" href="index.html#universos">Séries</a></li>
+          <li><a class="rodape__link" href="entrar.html">Ajuda</a></li>
+        </ul>
+      </nav>
+      <p class="rodape__legal">© Vesper Streaming, marca fictícia. Projeto de estudo, sem fins comerciais.</p>
+      <nav aria-label="Canais da Vesper">
+        <ul class="rodape__social">
+          <li><a href="#conteudo"><img src="img/icone-videos.svg" alt="Vídeos" width="40" height="40" /></a></li>
+          <li><a href="#conteudo"><img src="img/icone-fotos.svg" alt="Fotos" width="40" height="40" /></a></li>
+          <li><a href="#conteudo"><img src="img/icone-comunidade.svg" alt="Comunidade" width="40" height="40" /></a></li>
+          <li><a href="#conteudo"><img src="img/icone-novidades.svg" alt="Novidades" width="40" height="40" /></a></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Landing de um serviço de streaming fictício, feita para estudo." />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+    <title>Vesper: histórias para todo mundo</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho">
+      <nav class="menu" aria-label="Principal">
+        <a href="index.html" class="menu__logo">
+          <img src="img/logo.svg" alt="Vesper, página inicial" width="200" height="48" />
+        </a>
+        <div class="menu__acoes">
+          <a href="entrar.html" class="menu__item">Entrar</a>
+          <a href="index.html#assinatura" class="menu__item menu__item--botao">Assine agora</a>
+        </div>
+      </nav>
+    </header>
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="hero__conteudo">
+          <ul class="hero__selos" aria-label="Canais incluídos">
+          <li><img src="img/selo-originais.svg" alt="Vesper Originais" width="200" height="40" /></li>
+          <li><img src="img/selo-noir.svg" alt="Noir" width="68" height="40" /></li>
+          <li><img src="img/selo-cosmo.svg" alt="Cosmo Kids" width="134" height="40" /></li>
+          <li><img src="img/selo-arena.svg" alt="Arena" width="79" height="40" /></li>
+          <li><img src="img/selo-terra.svg" alt="Terra Docs" width="134" height="40" /></li>
+          </ul>
+          <h1 class="hero__titulo" id="hero-titulo">
+            <span class="hero__titulo-leve">Curta as melhores histórias</span>
+            Para todo mundo
+          </h1>
+          <div class="divisor"></div>
+          <div class="oferta">
+            <p>Assinaturas a partir de</p>
+            <p class="oferta__preco">R$ 12,90 <small>/mês*</small></p>
+          </div>
+          <a href="#assinatura" class="botao botao--gradiente hero__cta">Assine agora</a>
+          <p class="texto-pequeno">*Valor fictício do plano anual com pagamento antecipado.</p>
+        </div>
+      </section>
+
+      <section id="assinatura" class="assinatura" aria-labelledby="planos-titulo">
+        <div class="container">
+          <h2 class="titulo" id="planos-titulo">Conheça nossos planos e economize na assinatura trimestral ou anual com o pagamento antecipado.</h2>
+          <ul class="planos">
+          <li class="plano">
+            <div>
+              <div class="plano__topo">
+                <h3 id="plano-mobile">Mobile</h3>
+                <p class="plano__preco">R$ 16,90 <small>/mês</small></p>
+              </div>
+              <ul class="plano__lista" aria-labelledby="plano-mobile">
+              <li>Aproveite em smartphones e tablets, onde quiser.</li>
+              <li>Assista em 1 tela por vez.</li>
+              <li>Tenha conteúdo em resolução adaptada para cada dispositivo.</li>
+              <li>Baixe suas séries e filmes favoritos, assista onde e quando quiser.</li>
+              </ul>
+            </div>
+            <button type="button" class="botao botao--gradiente" data-plano="mobile" aria-pressed="false">Escolher o plano Mobile</button>
+          </li>
+          <li class="plano">
+            <div>
+              <div class="plano__topo">
+                <h3 id="plano-multitelas">Multitelas</h3>
+                <p class="plano__preco">R$ 24,90 <small>/mês</small></p>
+              </div>
+              <ul class="plano__lista" aria-labelledby="plano-multitelas">
+              <li>Aproveite em todos os seus dispositivos.</li>
+              <li>Espelhe na TV pela rede de casa.</li>
+              <li>Assista em até 3 telas ao mesmo tempo.</li>
+              <li>Tenha conteúdo em alta definição, com qualidade 4K.</li>
+              <li>Baixe suas séries e filmes favoritos, assista onde e quando quiser.</li>
+              <li>Crie até 5 perfis diferentes.</li>
+              </ul>
+            </div>
+            <button type="button" class="botao botao--gradiente" data-plano="multitelas" aria-pressed="false">Escolher o plano Multitelas</button>
+          </li>
+          </ul>
+          <p class="status" id="plano-status" role="status"></p>
+        </div>
+      </section>
+
+      <section id="universos" class="universos-secao container" aria-labelledby="universos-titulo">
+        <h2 class="titulo" id="universos-titulo">Descubra novos universos</h2>
+        <ul class="universos">
+          <li>
+            <a class="universo" href="entrar.html">
+              <img class="universo__cena" src="img/universo-originais-cena.svg" alt="" width="480" height="270" loading="lazy" />
+              <img class="universo__capa" src="img/universo-originais.svg" alt="Explorar Vesper Originais" width="480" height="270" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a class="universo" href="entrar.html">
+              <img class="universo__cena" src="img/universo-noir-cena.svg" alt="" width="480" height="270" loading="lazy" />
+              <img class="universo__capa" src="img/universo-noir.svg" alt="Explorar Noir Clássicos" width="480" height="270" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a class="universo" href="entrar.html">
+              <img class="universo__cena" src="img/universo-cosmo-cena.svg" alt="" width="480" height="270" loading="lazy" />
+              <img class="universo__capa" src="img/universo-cosmo.svg" alt="Explorar Cosmo Kids" width="480" height="270" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a class="universo" href="entrar.html">
+              <img class="universo__cena" src="img/universo-arena-cena.svg" alt="" width="480" height="270" loading="lazy" />
+              <img class="universo__capa" src="img/universo-arena.svg" alt="Explorar Arena Esportes" width="480" height="270" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a class="universo" href="entrar.html">
+              <img class="universo__cena" src="img/universo-terra-cena.svg" alt="" width="480" height="270" loading="lazy" />
+              <img class="universo__capa" src="img/universo-terra.svg" alt="Explorar Terra Docs" width="480" height="270" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a class="universo" href="entrar.html">
+              <img class="universo__cena" src="img/universo-anima-cena.svg" alt="" width="480" height="270" loading="lazy" />
+              <img class="universo__capa" src="img/universo-anima.svg" alt="Explorar Anima Studio" width="480" height="270" loading="lazy" />
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="rodape container">
+      <nav aria-label="Rodapé">
+        <ul class="rodape__links">
+          <li><a class="rodape__link" href="index.html#universos">Agora na Vesper</a></li>
+          <li><a class="rodape__link" href="index.html#universos">Em breve</a></li>
+          <li><a class="rodape__link" href="index.html#universos">Filme em destaque</a></li>
+          <li><a class="rodape__link" href="index.html#universos">Séries</a></li>
+          <li><a class="rodape__link" href="entrar.html">Ajuda</a></li>
+        </ul>
+      </nav>
+      <p class="rodape__legal">© Vesper Streaming, marca fictícia. Projeto de estudo, sem fins comerciais.</p>
+      <nav aria-label="Canais da Vesper">
+        <ul class="rodape__social">
+          <li><a href="#conteudo"><img src="img/icone-videos.svg" alt="Vídeos" width="40" height="40" /></a></li>
+          <li><a href="#conteudo"><img src="img/icone-fotos.svg" alt="Fotos" width="40" height="40" /></a></li>
+          <li><a href="#conteudo"><img src="img/icone-comunidade.svg" alt="Comunidade" width="40" height="40" /></a></li>
+          <li><a href="#conteudo"><img src="img/icone-novidades.svg" alt="Novidades" width="40" height="40" /></a></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>

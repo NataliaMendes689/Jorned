@@ -1,0 +1,14 @@
+{
+  "name": "html-dio-streaming-clone-melhorando-repos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clone acessível da landing e do login de um streaming fictício: animações em CSS só com movimento permitido, foco igual ao hover, validação acessível, plano salvo no localStorage e auditor de CSS/HTML testado com node:test.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-include=site/*.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "audit": "node scripts/audit.js"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}
