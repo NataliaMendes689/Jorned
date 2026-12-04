@@ -32,6 +32,8 @@ jobs:
             TypeScript/DIO/DioBankApi/melhorando-repos/package-lock.json
             TypeScript/DIO/PodcastManager/DesafioPodcastManager/package-lock.json
             TypeScript/DIO/PodcastManager/melhorando-repos/package-lock.json
+            TypeScript/DIO/Formula1Api/DesafioFormula1/package-lock.json
+            TypeScript/DIO/Formula1Api/melhorando-repos/package-lock.json
       - name: Dio Bank first delivery (build, run and test)
         working-directory: TypeScript/DIO/DioBank/DesafioDioBank
         run: |
@@ -104,6 +106,19 @@ jobs:
           npm test
       - name: Podcast Manager improved version (lint, type-check, test with coverage, build)
         working-directory: TypeScript/DIO/PodcastManager/melhorando-repos
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Formula 1 API first delivery (build and smoke test)
+        working-directory: TypeScript/DIO/Formula1Api/DesafioFormula1
+        run: |
+          npm ci
+          npm test
+      - name: Formula 1 API improved version (lint, type-check, test with coverage, build)
+        working-directory: TypeScript/DIO/Formula1Api/melhorando-repos
         run: |
           npm ci
           npm run lint
