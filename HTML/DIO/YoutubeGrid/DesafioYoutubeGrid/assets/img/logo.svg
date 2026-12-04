@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" role="img" aria-labelledby="t">
+  <title id="t">Lumen</title>
+  <rect x="0" y="4" width="36" height="24" rx="8" fill="#f59e0b"/>
+  <path d="M15 10l10 6-10 6z" fill="#111827"/>
+  <text x="44" y="23" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f0f0f">Lumen</text>
+</svg>

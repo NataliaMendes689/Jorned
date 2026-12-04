@@ -1,0 +1,303 @@
+/*
+ * Listagem de vídeos montada com CSS Grid: a página é uma grade de áreas nomeadas
+ * (cabeçalho, menu e conteúdo) e os vídeos ocupam uma grade auto-fill com minmax().
+ */
+
+body {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  color: #0f0f0f;
+  background-color: #ffffff;
+}
+
+.sprite {
+  display: none;
+}
+
+.icone {
+  width: 24px;
+  height: 24px;
+}
+
+/* Página: três áreas nomeadas */
+.pagina {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 56px 1fr;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu conteudo";
+  min-height: 100vh;
+}
+
+/* Cabeçalho: início | busca | fim */
+.cabecalho {
+  grid-area: cabecalho;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto minmax(0, 640px) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background-color: #ffffff;
+}
+
+.cabecalho-inicio,
+.cabecalho-fim {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  width: 100px;
+}
+
+.botao-icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.botao-icone:hover {
+  background-color: #f2f2f2;
+}
+
+.busca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 40px;
+  align-items: center;
+}
+
+.busca input {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d3d3d3;
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+}
+
+.botao-busca {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 1px solid #d3d3d3;
+  border-radius: 0 40px 40px 0;
+  background-color: #f8f8f8;
+}
+
+.microfone {
+  margin-left: 12px;
+  background-color: #f2f2f2;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.avatar-usuario { background-color: #6d28d9; }
+.avatar-c1 { background-color: #1d4ed8; }
+.avatar-c2 { background-color: #c2410c; }
+.avatar-c3 { background-color: #15803d; }
+.avatar-c4 { background-color: #0f766e; }
+.avatar-c5 { background-color: #475569; }
+.avatar-c6 { background-color: #b91c1c; }
+
+/* Menu lateral: uma coluna de itens ícone + texto */
+.menu {
+  grid-area: menu;
+  position: sticky;
+  top: 56px;
+  align-self: start;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+}
+
+.menu hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid #e5e5e5;
+}
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.menu-item:hover,
+.menu-item.ativo {
+  background-color: #f2f2f2;
+}
+
+.menu-item.ativo {
+  font-weight: 700;
+}
+
+/* Conteúdo: chips em uma linha e a grade de vídeos */
+.conteudo {
+  grid-area: conteudo;
+  min-width: 0;
+  padding: 0 24px 40px;
+}
+
+.chips {
+  position: sticky;
+  top: 56px;
+  z-index: 5;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 12px;
+  padding: 12px 0;
+  overflow-x: auto;
+  background-color: #ffffff;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #f2f2f2;
+}
+
+.chip.ativo {
+  color: #ffffff;
+  background-color: #0f0f0f;
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px 16px;
+  padding-top: 12px;
+}
+
+.video {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+}
+
+.thumb {
+  position: relative;
+}
+
+.thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+
+.duracao {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: start;
+  gap: 12px;
+}
+
+.info h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.info p {
+  font-size: 14px;
+  line-height: 20px;
+  color: #606060;
+}
+
+/* Tablet: o menu vira um trilho de ícones com o texto embaixo */
+@media (max-width: 1100px) {
+  .pagina {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .menu {
+    padding: 4px;
+  }
+
+  .menu-item {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 6px;
+    height: auto;
+    padding: 16px 0;
+    font-size: 10px;
+  }
+
+  .menu hr,
+  .menu-item:nth-of-type(n + 4) {
+    display: none;
+  }
+}
+
+/* Celular: só cabeçalho e conteúdo, busca ocupa o espaço livre */
+@media (max-width: 640px) {
+  .pagina {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cabecalho"
+      "conteudo";
+  }
+
+  .menu,
+  .microfone,
+  .cabecalho-fim .botao-icone {
+    display: none;
+  }
+
+  .cabecalho {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .cabecalho-inicio .botao-icone {
+    display: none;
+  }
+
+  .busca {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+
+  .conteudo {
+    padding: 0 12px 32px;
+  }
+
+  .videos {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Lumen | Vídeos</title>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-criar" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 10l5-3v10l-5-3M9.5 9v6M6.5 12h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-curtos" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M11 9l4 3-4 3z" fill="currentColor"/></symbol>
+    <symbol id="i-inscricoes" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 5h12M8 2h8M10.5 11.5l4 3-4 3z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-biblioteca" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4l6 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-historico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-trilhas" viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M17 14v7l5-3.5z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="pagina">
+    <header class="cabecalho">
+      <div class="cabecalho-inicio">
+        <button class="botao-icone"><svg class="icone"><use href="#i-menu"/></svg></button>
+        <img class="logo" src="assets/img/logo.svg" alt="Lumen">
+      </div>
+      <div class="busca">
+        <input type="text" placeholder="Pesquisar">
+        <button class="botao-busca"><svg class="icone"><use href="#i-busca"/></svg></button>
+        <button class="botao-icone microfone"><svg class="icone"><use href="#i-mic"/></svg></button>
+      </div>
+      <div class="cabecalho-fim">
+        <button class="botao-icone"><svg class="icone"><use href="#i-criar"/></svg></button>
+        <button class="botao-icone"><svg class="icone"><use href="#i-sino"/></svg></button>
+        <span class="avatar avatar-usuario">N</span>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <a class="menu-item ativo" href="#"><svg class="icone"><use href="#i-inicio"/></svg><span>Início</span></a>
+      <a class="menu-item" href="#"><svg class="icone"><use href="#i-curtos"/></svg><span>Curtos</span></a>
+      <a class="menu-item" href="#"><svg class="icone"><use href="#i-inscricoes"/></svg><span>Inscrições</span></a>
+      <hr>
+      <a class="menu-item" href="#"><svg class="icone"><use href="#i-biblioteca"/></svg><span>Biblioteca</span></a>
+      <a class="menu-item" href="#"><svg class="icone"><use href="#i-historico"/></svg><span>Histórico</span></a>
+      <a class="menu-item" href="#"><svg class="icone"><use href="#i-trilhas"/></svg><span>Trilhas</span></a>
+    </nav>
+
+    <main class="conteudo">
+      <div class="chips">
+        <span class="chip ativo">Tudo</span>
+        <span class="chip">CSS Grid</span>
+        <span class="chip">Flexbox</span>
+        <span class="chip">Acessibilidade</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Python</span>
+        <span class="chip">Java</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Docker</span>
+        <span class="chip">Git</span>
+        <span class="chip">Ao vivo</span>
+        <span class="chip">Enviados recentemente</span>
+      </div>
+
+      <div class="videos">
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-grid-areas.svg" alt="grid-template-areas: monte um layout inteiro só com nomes">
+            <span class="duracao">14:32</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c1">AF</span>
+            <div>
+              <h3>grid-template-areas: monte um layout inteiro só com nomes</h3>
+              <p>Ana Front</p>
+              <p>128 mil visualizações • há 2 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-subgrid.svg" alt="Subgrid: títulos e metadados alinhados em todos os cards">
+            <span class="duracao">9:47</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c2">LL</span>
+            <div>
+              <h3>Subgrid: títulos e metadados alinhados em todos os cards</h3>
+              <p>Layout Lab</p>
+              <p>41 mil visualizações • há 5 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-container.svg" alt="Container queries: componentes que se adaptam ao espaço">
+            <span class="duracao">18:05</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c1">AF</span>
+            <div>
+              <h3>Container queries: componentes que se adaptam ao espaço</h3>
+              <p>Ana Front</p>
+              <p>76 mil visualizações • há 1 semana</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-auto-fill.svg" alt="auto-fill ou auto-fit? A diferença em 6 minutos">
+            <span class="duracao">6:12</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c3">PP</span>
+            <div>
+              <h3>auto-fill ou auto-fit? A diferença em 6 minutos</h3>
+              <p>Pixel Paulista</p>
+              <p>203 mil visualizações • há 3 semanas</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-a11y.svg" alt="Foco visível e landmarks: navegando só pelo teclado">
+            <span class="duracao">11:20</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c4">AJ</span>
+            <div>
+              <h3>Foco visível e landmarks: navegando só pelo teclado</h3>
+              <p>Acesso Já</p>
+              <p>22 mil visualizações • há 4 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-typescript.svg" alt="Tipos utilitários do TypeScript que uso todo dia">
+            <span class="duracao">16:44</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c5">CC</span>
+            <div>
+              <h3>Tipos utilitários do TypeScript que uso todo dia</h3>
+              <p>Código de Café</p>
+              <p>95 mil visualizações • há 2 semanas</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-docker.svg" alt="Docker Compose para quem nunca subiu um banco local">
+            <span class="duracao">10:03</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c6">NR</span>
+            <div>
+              <h3>Docker Compose para quem nunca subiu um banco local</h3>
+              <p>Nuvem Rasa</p>
+              <p>61 mil visualizações • há 6 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-sql.svg" alt="JOIN sem medo: INNER, LEFT e o famoso NULL">
+            <span class="duracao">22:18</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c1">DM</span>
+            <div>
+              <h3>JOIN sem medo: INNER, LEFT e o famoso NULL</h3>
+              <p>Dados na Mesa</p>
+              <p>150 mil visualizações • há 1 mês</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-git.svg" alt="git rebase interativo para um histórico limpo">
+            <span class="duracao">13:09</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c2">CD</span>
+            <div>
+              <h3>git rebase interativo para um histórico limpo</h3>
+              <p>Commit Diário</p>
+              <p>88 mil visualizações • há 3 dias</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-python.svg" alt="dataclasses e slots: Python mais enxuto">
+            <span class="duracao">12:51</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c3">PB</span>
+            <div>
+              <h3>dataclasses e slots: Python mais enxuto</h3>
+              <p>Py Brasil</p>
+              <p>47 mil visualizações • há 2 semanas</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-java.svg" alt="Virtual threads no Java 21 sem mistério">
+            <span class="duracao">19:36</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c5">CC</span>
+            <div>
+              <h3>Virtual threads no Java 21 sem mistério</h3>
+              <p>Código de Café</p>
+              <p>69 mil visualizações • há 1 semana</p>
+            </div>
+          </div>
+        </div>
+        <div class="video">
+          <div class="thumb">
+            <img src="assets/img/thumb-dense.svg" alt="grid-auto-flow: dense e a ordem de leitura">
+            <span class="duracao">8:27</span>
+          </div>
+          <div class="info">
+            <span class="avatar avatar-c2">LL</span>
+            <div>
+              <h3>grid-auto-flow: dense e a ordem de leitura</h3>
+              <p>Layout Lab</p>
+              <p>18 mil visualizações • há 1 dia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
