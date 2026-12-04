@@ -296,7 +296,20 @@ employer-specific system names, topology and deployment details.
       <a href="HTML/DIO/YoutubeGrid/"><img src="docs/capas/57-youtube-grid.png" width="100%" alt="Listagem com Grid" /></a><br/>
       <b>Video Listing</b> — CSS Grid Areas, Subgrid, Container Queries &amp; Grid-First Auditor
     </td>
-    <td width="50%" align="center"></td>
+    <td width="50%" align="center">
+      <a href="SQL/DIO/OficinaLogico/"><img src="docs/capas/58-oficina-logico.png" width="100%" alt="Oficina Lógica" /></a><br/>
+      <b>Workshop Logical Schema</b> — MySQL, Team-Only Execution, Triggers &amp; pytest
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="TypeScript/DIO/Formula1Api/"><img src="docs/capas/59-formula1-api.png" width="100%" alt="Formula 1 API" /></a><br/>
+      <b>Formula 1 API</b> — Fastify CRUD, TypeBox, RFC 9457 &amp; OpenAPI
+    </td>
+    <td width="50%" align="center">
+      <a href="HTML/DIO/ResponsivoChat/"><img src="docs/capas/60-responsivo-chat.png" width="100%" alt="Página Responsiva" /></a><br/>
+      <b>Responsive Chat Landing</b> — Mobile-First, clamp(), Accessible Menu &amp; Auditor
+    </td>
   </tr>
 </table>
 
@@ -366,7 +379,13 @@ employer-specific system names, topology and deployment details.
   featured card spanning two columns without changing the reading order, a scroll-snap shorts rail,
   light/dark tokens with 26 contrast pairs tested per theme and 33 `node:test` tests at 100% coverage,
   including a new `grid-first` audit rule; the expert's Figma link provided by DIO is broken, so the layout
-  follows the challenge description).
+  follows the challenge description) and [`ResponsivoChat`](HTML/DIO/ResponsivoChat/README.md) (DIO CSS
+  responsiveness challenge: landing page of a voice/text community platform with the original fictional
+  "Ecoa" brand and SVG art, mobile-first with media queries and a hamburger menu + rewrite in
+  `melhorando-repos/` with fluid `clamp()` typography, container queries, an accessible disclosure menu with
+  focus trap and Esc, picture art direction, light/dark themes with WCAG contrast tests,
+  `prefers-reduced-motion` and 43 `node:test` tests at 100% coverage, including a new `responsive` audit
+  rule; the expert's Figma link provided by DIO is broken).
 
 ### `Java`
 
@@ -505,6 +524,13 @@ employer-specific system names, topology and deployment details.
   episodes, unique listeners, by category), injectable in-memory or JSON-file repositories and 85 Vitest
   unit and port-0 integration tests at 100% coverage. All podcasts are fictional. See its
   [README](TypeScript/DIO/PodcastManager/README.md).
+- [`DIO/Formula1Api`](TypeScript/DIO/Formula1Api/) — DIO Node.js + Fastify lightweight API challenge (first
+  delivery faithful to the expert project: `GET /teams`, `GET /drivers`, `GET /drivers/:id` with 404,
+  `@fastify/cors` and a smoke test on the built server) + `melhorando-repos/` with full CRUD for teams and
+  drivers validated by TypeBox JSON Schemas, pagination and filters, integrity rules (existing team, unique
+  car number, a team with drivers cannot be deleted), RFC 9457 problem details, an injectable repository,
+  OpenAPI 3 via `@fastify/swagger` and 25 Vitest tests with `fastify.inject` at 100% coverage. All teams and
+  drivers are fictional. See its [README](TypeScript/DIO/Formula1Api/README.md).
 
 ### `Python`
 
@@ -658,6 +684,13 @@ employer-specific system names, topology and deployment details.
   derived order total that never drops below what was paid, owner-only payments, delivery state machine),
   3 views, CTE/window-function queries, EXPLAIN-verified indexes and 97 pytest tests against a real MySQL with
   100% line/branch coverage and a rule-coverage gate. See its [README](SQL/DIO/EcommerceLogico/README.md).
+- [`DIO/OficinaLogico`](SQL/DIO/OficinaLogico/) — DIO workshop logical schema challenge derived from the
+  `OficinaConceitual` model: 10 MySQL tables, fictional data and 14 question-driven queries (SELECT, WHERE,
+  derived attributes, ORDER BY, HAVING, JOINs) + `melhorando-repos/` on MySQL 8.4 with 15 triggers and 12
+  CHECKs enforcing team-only execution through a composite FK, order value derived from services plus
+  parts, client authorization before execution, status transitions and parts stock, plus 3 views,
+  CTE/window-function queries, EXPLAIN-verified indexes and 61 pytest tests against a real MySQL with 100%
+  coverage and a rule-coverage gate. See its [README](SQL/DIO/OficinaLogico/README.md).
 
 ### Other coursework
 
@@ -855,6 +888,9 @@ Each project has its own requirements and run instructions:
   `TypeScript/DIO/PodcastManager/DesafioPodcastManager` for the challenge submission, or `npm ci`, `npm test`
   and `npm run dev` inside `TypeScript/DIO/PodcastManager/melhorando-repos` for the framework-free API with
   RSS, subscriptions and analytics ([`TypeScript/DIO/PodcastManager/README.md`](TypeScript/DIO/PodcastManager/README.md)).
+- **TypeScript DIO `Formula1Api`:** run `npm ci` and `npm test` inside
+  `TypeScript/DIO/Formula1Api/DesafioFormula1`, or `npm ci`, `npm test` and `npm run build` inside
+  `TypeScript/DIO/Formula1Api/melhorando-repos` ([`TypeScript/DIO/Formula1Api/README.md`](TypeScript/DIO/Formula1Api/README.md)).
 - **Python DIO `ApiBancaria`:** run `alembic upgrade head` and `uvicorn src.main:app` inside
   `Python/DIO/ApiBancaria/DesafioApiBancaria` for the challenge submission, or install
   `melhorando-repos` with its dev extras and run `pytest`, or `docker compose up --build`
@@ -878,6 +914,9 @@ Each project has its own requirements and run instructions:
 - **HTML DIO `YoutubeGrid`:** open `HTML/DIO/YoutubeGrid/DesafioYoutubeGrid/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in `HTML/DIO/YoutubeGrid/melhorando-repos`
   for the Grid-first version ([`HTML/DIO/YoutubeGrid/README.md`](HTML/DIO/YoutubeGrid/README.md)).
+- **HTML DIO `ResponsivoChat`:** open `HTML/DIO/ResponsivoChat/DesafioResponsivo/index.html`, or run
+  `npm test` and `npm run audit` in `HTML/DIO/ResponsivoChat/melhorando-repos`
+  ([`HTML/DIO/ResponsivoChat/README.md`](HTML/DIO/ResponsivoChat/README.md)).
 - **HTML DIO `ClinicaMedica`:** open `HTML/DIO/ClinicaMedica/DesafioClinica/index.html` for the
   challenge submission, or run `npm test` and `npm run audit` in
   `HTML/DIO/ClinicaMedica/melhorando-repos` for the accessible version
@@ -889,6 +928,7 @@ Each project has its own requirements and run instructions:
   - SQL DIO E-commerce (`SQL/DIO/EcommerceConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
   - SQL DIO Oficina (`SQL/DIO/OficinaConceitual/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest -q tests`
   - SQL DIO E-commerce lógico (`SQL/DIO/EcommerceLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53306)
+  - SQL DIO Oficina lógica (`SQL/DIO/OficinaLogico/melhorando-repos`): `docker compose up -d --wait` then `python -m pytest` (MySQL 8.4 on port 53307, override with `MYSQL_PORT`)
   - MCIO Terraform & Policy (`MCIO/Infrastucture/melhorando-repos`): `python -m unittest discover -s tests -v` e `terraform -chdir=terraform validate`
 - **Other coursework:** see the README in each project when available. Browser-based
   JavaScript exercises can be opened through their `index.html` file.
