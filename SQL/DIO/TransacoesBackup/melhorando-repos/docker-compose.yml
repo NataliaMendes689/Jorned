@@ -1,0 +1,13 @@
+name: transacoes-backup
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: transacoes
+    ports:
+      - "${MYSQL_PORT:-53310}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ptransacoes"]
+      interval: 2s
+      retries: 60
