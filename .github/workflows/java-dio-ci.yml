@@ -90,3 +90,9 @@ jobs:
       - name: Build and test PadroesProjeto improved version with 100% coverage gate
         working-directory: Java/DIO/PadroesProjeto/melhorando-repos
         run: mvn -B verify
+      - name: Build AcademiaDigital first delivery
+        working-directory: Java/DIO/AcademiaDigital/DesafioAcademia
+        run: mvn -B -q verify
+      - name: Build and test AcademiaDigital improved version with 100% coverage gate
+        working-directory: Java/DIO/AcademiaDigital/melhorando-repos
+        run: mvn -B verify

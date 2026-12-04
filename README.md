@@ -336,7 +336,10 @@ employer-specific system names, topology and deployment details.
       <a href="Java/DIO/PadroesProjeto/"><img src="docs/capas/65-padroes-projeto.png" width="100%" alt="Padrões de Projeto" /></a><br/>
       <b>Design Patterns</b> — Singleton, Strategy, Facade, Chain &amp; Spring Boot
     </td>
-    <td width="50%"></td>
+    <td width="50%" align="center">
+      <a href="Java/DIO/AcademiaDigital/"><img src="docs/capas/66-academia-digital.png" width="100%" alt="Academia Digital" /></a><br/>
+      <b>Digital Gym</b> — Spring Data JPA, DTOs, N+1-Free Queries &amp; Flyway
+    </td>
   </tr>
 </table>
 
@@ -527,6 +530,13 @@ employer-specific system names, topology and deployment details.
   (offline fictional source by default, ViaCEP by profile), a Chain of Responsibility validation chain, a
   caching Proxy, an Adapter for the ViaCEP response, H2, Problem Details and 13 network-free tests at 100%
   line and branch coverage enforced by JaCoCo. See its [README](Java/DIO/PadroesProjeto/README.md).
+- [`DIO/AcademiaDigital`](Java/DIO/AcademiaDigital/) — DIO Spring Data JPA challenge: a gym REST API faithful to
+  the expert project (`Aluno`, `AvaliacaoFisica`, `Matricula` with their JPA relationships, H2 instead of
+  PostgreSQL, context smoke test) + `melhorando-repos/` with Spring Boot 3 / Java 21, DTO records, correct
+  cascade/orphanRemoval and LAZY fetching, N+1 avoided with `@EntityGraph`/`join fetch` and proven by Hibernate
+  statistics, unique and check-digit-validated CPF, age and date rules, birth-date filters, pagination, Problem
+  Details (400/404/409/422), Flyway migrations validated by `ddl-auto=validate` and 18 tests at 100% line and
+  branch coverage enforced by JaCoCo. See its [README](Java/DIO/AcademiaDigital/README.md).
 
 ### `TypeScript`
 
@@ -933,6 +943,8 @@ Each project has its own requirements and run instructions:
 - **Java DIO `PadroesProjeto`:** run `mvn -B verify` and `java -cp target/classes one.digitalinnovation.gof.Main`
   inside `Java/DIO/PadroesProjeto/DesafioPadroes`, or `mvn -B verify` inside
   `Java/DIO/PadroesProjeto/melhorando-repos` ([`Java/DIO/PadroesProjeto/README.md`](Java/DIO/PadroesProjeto/README.md)).
+- **Java DIO `AcademiaDigital`:** run `mvn -B verify` inside `Java/DIO/AcademiaDigital/DesafioAcademia` or
+  `Java/DIO/AcademiaDigital/melhorando-repos` ([`Java/DIO/AcademiaDigital/README.md`](Java/DIO/AcademiaDigital/README.md)).
 - **TypeScript DIO `DioBank`:** run `npm ci` and `npm run dev` inside
   `TypeScript/DIO/DioBank/DesafioDioBank` for the challenge submission, or `npm ci` and `npm test`
   inside `TypeScript/DIO/DioBank/melhorando-repos` for the REST API version
