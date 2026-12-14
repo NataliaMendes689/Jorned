@@ -12,6 +12,10 @@ on:
       - ".github/workflows/javascript-dio-ci.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   pokedex:
     runs-on: ubuntu-latest
