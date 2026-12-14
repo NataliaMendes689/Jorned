@@ -18,6 +18,10 @@ on:
       - ".github/workflows/melhorando-repos-ci.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   js-logica-melhorando:
     runs-on: ubuntu-latest

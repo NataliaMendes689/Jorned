@@ -12,6 +12,10 @@ on:
       - ".github/workflows/html-dio-ci.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   audit-and-test:
     runs-on: ubuntu-latest
