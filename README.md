@@ -13,6 +13,16 @@ Oracle Next Education (ONE) and MCIO.
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
+**CI status**
+
+[![Java DIO](https://github.com/NataliaMendes689/Jorned/actions/workflows/java-dio-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/java-dio-ci.yml)
+[![.NET DIO](https://github.com/NataliaMendes689/Jorned/actions/workflows/dotnet-dio-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/dotnet-dio-ci.yml)
+[![Python DIO](https://github.com/NataliaMendes689/Jorned/actions/workflows/python-dio-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/python-dio-ci.yml)
+[![SQL DIO](https://github.com/NataliaMendes689/Jorned/actions/workflows/sql-dio-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/sql-dio-ci.yml)
+[![TypeScript DIO](https://github.com/NataliaMendes689/Jorned/actions/workflows/typescript-dio-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/typescript-dio-ci.yml)
+[![JavaScript DIO](https://github.com/NataliaMendes689/Jorned/actions/workflows/javascript-dio-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/javascript-dio-ci.yml)
+[![Improved repos](https://github.com/NataliaMendes689/Jorned/actions/workflows/melhorando-repos-ci.yml/badge.svg)](https://github.com/NataliaMendes689/Jorned/actions/workflows/melhorando-repos-ci.yml)
+
 ## WCS architecture and engineering experience
 
 Experience contributing to warehouse control system (WCS) software and its
